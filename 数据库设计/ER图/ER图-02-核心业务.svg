@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1340" viewBox="0 0 1200 1340">
+<rect width="1200" height="1340" fill="#ffffff"/>
+<text x="40" y="34" font-family="Microsoft YaHei" font-size="20" font-weight="500" fill="#1F3864">核心业务 E-R 图（含完整属性）</text>
+<text x="40" y="54" font-family="Microsoft YaHei" font-size="12" fill="#666666">字段格式：列名 : 类型 [PK/FK/UK]；FK 行末尾为外键目标说明</text>
+<path d="M 190.0 522 L 405.0 522 L 405.0 70 L 620.0 70" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="279.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">发布</text>
+<path d="M 190.0 522 L 620.0 522 L 620.0 70 L 1050.0 70" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="279.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="288.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">提交报名</text>
+<path d="M 190.0 522 L 190.0 522 L 190.0 568 L 190.0 568" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="528.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="537.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">加入</text>
+<path d="M 620.0 886 L 835.0 886 L 835.0 70 L 1050.0 70" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="461.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="470.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">收到申请</text>
+<path d="M 620.0 886 L 405.0 886 L 405.0 568 L 190.0 568" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="710.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="719.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">拥有成员</text>
+<path d="M 620.0 886 L 620.0 886 L 620.0 932 L 620.0 932" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="892.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="901.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">候补队列</text>
+<path d="M 620.0 886 L 835.0 886 L 835.0 438 L 1050.0 438" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="645.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="654.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">成团生成</text>
+<path d="M 1050.0 392 L 835.0 392 L 835.0 932 L 620.0 932" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="645.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="654.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">进入候补</text>
+<path d="M 1050.0 392 L 620.0 392 L 620.0 568 L 190.0 568" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="463.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="472.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">转为成员</text>
+<rect x="40" y="70" width="300" height="452" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">user</text>
+<text x="190.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">用户</text>
+<text x="48" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="48" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="48" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">phone : VARCHAR(20) UK</text>
+<text x="48" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">手机号，主标识，登录账号</text>
+<text x="48" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">email : VARCHAR(64) NULL</text>
+<text x="48" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">邮箱，用于验证与找回密码</text>
+<text x="48" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">password : VARCHAR(64)</text>
+<text x="48" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">密码哈希（BCrypt）</text>
+<text x="48" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">nickname : VARCHAR(32)</text>
+<text x="48" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">昵称，展示用</text>
+<text x="48" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">avatar : VARCHAR(255) NULL</text>
+<text x="48" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">头像地址</text>
+<text x="48" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">gender : TINYINT NULL</text>
+<text x="48" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">性别：1男 2女 0未填</text>
+<text x="48" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">age_range : VARCHAR(16) NULL</text>
+<text x="48" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">年龄段，如 20-25</text>
+<text x="48" y="320" font-family="Microsoft YaHei" font-size="11" fill="#333333">city : VARCHAR(32) NULL</text>
+<text x="48" y="333" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">常驻城市</text>
+<text x="48" y="346" font-family="Microsoft YaHei" font-size="11" fill="#333333">interest_tags : JSON NULL</text>
+<text x="48" y="359" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">兴趣主题标签列表</text>
+<text x="48" y="372" font-family="Microsoft YaHei" font-size="11" fill="#333333">role : VARCHAR(16)</text>
+<text x="48" y="385" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">全局角色：admin / user</text>
+<text x="48" y="398" font-family="Microsoft YaHei" font-size="11" fill="#333333">email_verified : TINYINT</text>
+<text x="48" y="411" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">邮箱是否已验证：0否 1是</text>
+<text x="48" y="424" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : TINYINT</text>
+<text x="48" y="437" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">账号状态：1正常 0禁用</text>
+<text x="48" y="450" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="48" y="463" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="48" y="476" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="48" y="489" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<text x="48" y="502" font-family="Microsoft YaHei" font-size="11" fill="#333333">deleted : TINYINT</text>
+<text x="48" y="515" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">逻辑删除：0正常 1已删</text>
+<rect x="470" y="70" width="300" height="816" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">recruit</text>
+<text x="620.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">招募</text>
+<text x="478" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="478" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="478" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">owner_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">团主标识，关联 user.id，可转让</text>
+<text x="478" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_type : VARCHAR(16)</text>
+<text x="478" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">类型：normal普通/explore探索式</text>
+<text x="478" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">title : VARCHAR(100)</text>
+<text x="478" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">标题。探索式不得含地名</text>
+<text x="478" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">description : TEXT NULL</text>
+<text x="478" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">描述文案</text>
+<text x="478" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">cover_url : VARCHAR(255) NULL</text>
+<text x="478" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">封面图。探索式揭晓前不公开</text>
+<text x="478" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">destination_id : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">目的地，关联 place.id。探索式存于私密区</text>
+<text x="478" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">destination_visible : TINYINT</text>
+<text x="478" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">目的地是否对外可见。探索式未揭晓为 0</text>
+<text x="478" y="320" font-family="Microsoft YaHei" font-size="11" fill="#333333">draft_itinerary : JSON NULL</text>
+<text x="478" y="333" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程草案快照。探索式未揭晓整体不可见</text>
+<text x="478" y="346" font-family="Microsoft YaHei" font-size="11" fill="#333333">draft_visible : TINYINT</text>
+<text x="478" y="359" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程草案是否对外可见</text>
+<text x="478" y="372" font-family="Microsoft YaHei" font-size="11" fill="#333333">budget_min : INT NULL</text>
+<text x="478" y="385" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">预算下限（元/人）</text>
+<text x="478" y="398" font-family="Microsoft YaHei" font-size="11" fill="#333333">budget_max : INT NULL</text>
+<text x="478" y="411" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">预算上限（元/人）</text>
+<text x="478" y="424" font-family="Microsoft YaHei" font-size="11" fill="#333333">budget_desc : VARCHAR(255) NULL</text>
+<text x="478" y="437" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">费用说明：是否含交通住宿、如何分摊</text>
+<text x="478" y="450" font-family="Microsoft YaHei" font-size="11" fill="#333333">days : INT NULL</text>
+<text x="478" y="463" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">天数，与起止日期一致</text>
+<text x="478" y="476" font-family="Microsoft YaHei" font-size="11" fill="#333333">start_date : DATE</text>
+<text x="478" y="489" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">出发日期</text>
+<text x="478" y="502" font-family="Microsoft YaHei" font-size="11" fill="#333333">end_date : DATE</text>
+<text x="478" y="515" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">结束日期，不早于出发日期</text>
+<text x="478" y="528" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_deadline : DATETIME</text>
+<text x="478" y="541" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">招募截止时间，早于出发日期</text>
+<text x="478" y="554" font-family="Microsoft YaHei" font-size="11" fill="#333333">quota : INT</text>
+<text x="478" y="567" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">名额，正式成员数不得超过此值</text>
+<text x="478" y="580" font-family="Microsoft YaHei" font-size="11" fill="#333333">backup_confirm_hours : INT</text>
+<text x="478" y="593" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">递补确认时限（小时），取值 6–72</text>
+<text x="478" y="606" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="478" y="619" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">招募状态，8 态</text>
+<text x="478" y="632" font-family="Microsoft YaHei" font-size="11" fill="#333333">gender_req : VARCHAR(16) NULL</text>
+<text x="478" y="645" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">同行要求：性别偏好，可空为不限制</text>
+<text x="478" y="658" font-family="Microsoft YaHei" font-size="11" fill="#333333">age_req : VARCHAR(16) NULL</text>
+<text x="478" y="671" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">同行要求：年龄段，可空为不限制</text>
+<text x="478" y="684" font-family="Microsoft YaHei" font-size="11" fill="#333333">fitness_req : VARCHAR(16) NULL</text>
+<text x="478" y="697" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">同行要求：体力要求，可空为不限制</text>
+<text x="478" y="710" font-family="Microsoft YaHei" font-size="11" fill="#333333">revealed : TINYINT</text>
+<text x="478" y="723" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">探索式是否已揭晓：0否 1是</text>
+<text x="478" y="736" font-family="Microsoft YaHei" font-size="11" fill="#333333">reveal_time : DATETIME NULL</text>
+<text x="478" y="749" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">揭晓时刻</text>
+<text x="478" y="762" font-family="Microsoft YaHei" font-size="11" fill="#333333">reveal_log : JSON NULL</text>
+<text x="478" y="775" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">揭晓日志：操作人与时刻</text>
+<text x="478" y="788" font-family="Microsoft YaHei" font-size="11" fill="#333333">view_count : INT</text>
+<text x="478" y="801" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">浏览次数</text>
+<text x="478" y="814" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="478" y="827" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="478" y="840" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="478" y="853" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<text x="478" y="866" font-family="Microsoft YaHei" font-size="11" fill="#333333">deleted : TINYINT</text>
+<text x="478" y="879" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">逻辑删除：0正常 1已删</text>
+<rect x="900" y="70" width="300" height="322" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">application</text>
+<text x="1050.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">报名申请</text>
+<text x="908" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="908" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="908" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_id : BIGINT UNSIGNED FK</text>
+<text x="908" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">招募标识，关联 recruit.id</text>
+<text x="908" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">user_id : BIGINT UNSIGNED FK</text>
+<text x="908" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">申请人标识，关联 user.id</text>
+<text x="908" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">reason : VARCHAR(500)</text>
+<text x="908" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">申请理由（必填，50 字内）</text>
+<text x="908" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">extra_pref : VARCHAR(255) NULL</text>
+<text x="908" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">同行偏好补充（选填）</text>
+<text x="908" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="908" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">申请状态，6 态</text>
+<text x="908" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">decided_at : DATETIME NULL</text>
+<text x="908" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">审批时刻</text>
+<text x="908" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">decided_by : BIGINT UNSIGNED NULL FK</text>
+<text x="908" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">审批人，关联 user.id</text>
+<text x="908" y="320" font-family="Microsoft YaHei" font-size="11" fill="#333333">reject_reason : VARCHAR(255) NULL</text>
+<text x="908" y="333" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">拒绝理由，随通知发给申请人</text>
+<text x="908" y="346" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="908" y="359" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">申请时间</text>
+<text x="908" y="372" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="908" y="385" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="40" y="568" width="300" height="296" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="568" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="583.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">member</text>
+<text x="190.0" y="599" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">成员</text>
+<text x="48" y="610" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="48" y="623" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="48" y="636" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="649" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">招募标识，关联 recruit.id</text>
+<text x="48" y="662" font-family="Microsoft YaHei" font-size="11" fill="#333333">user_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="675" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">成员标识，关联 user.id</text>
+<text x="48" y="688" font-family="Microsoft YaHei" font-size="11" fill="#333333">member_role : VARCHAR(16)</text>
+<text x="48" y="701" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">成员角色：owner团主/member正式成员/backup候补</text>
+<text x="48" y="714" font-family="Microsoft YaHei" font-size="11" fill="#333333">joined_at : DATETIME</text>
+<text x="48" y="727" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">加入时间</text>
+<text x="48" y="740" font-family="Microsoft YaHei" font-size="11" fill="#333333">left_at : DATETIME NULL</text>
+<text x="48" y="753" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">退出时间</text>
+<text x="48" y="766" font-family="Microsoft YaHei" font-size="11" fill="#333333">exit_type : VARCHAR(16)</text>
+<text x="48" y="779" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">退出类型，4 态</text>
+<text x="48" y="792" font-family="Microsoft YaHei" font-size="11" fill="#333333">left_reason : VARCHAR(255) NULL</text>
+<text x="48" y="805" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">退出原因。按 exit_type 决定是否公开</text>
+<text x="48" y="818" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="48" y="831" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="48" y="844" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="48" y="857" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="470" y="932" width="300" height="322" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="932" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="947.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">waitlist</text>
+<text x="620.0" y="963" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">候补队列</text>
+<text x="478" y="974" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="478" y="987" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="478" y="1000" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="1013" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">招募标识，关联 recruit.id</text>
+<text x="478" y="1026" font-family="Microsoft YaHei" font-size="11" fill="#333333">user_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="1039" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">候补用户标识，关联 user.id</text>
+<text x="478" y="1052" font-family="Microsoft YaHei" font-size="11" fill="#333333">application_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="1065" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">对应申请记录，关联 application.id</text>
+<text x="478" y="1078" font-family="Microsoft YaHei" font-size="11" fill="#333333">queue_no : INT</text>
+<text x="478" y="1091" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">候补顺位，按申请时间升序分配</text>
+<text x="478" y="1104" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="478" y="1117" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">候补状态，5 态</text>
+<text x="478" y="1130" font-family="Microsoft YaHei" font-size="11" fill="#333333">notify_time : DATETIME NULL</text>
+<text x="478" y="1143" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">递补通知发出时刻</text>
+<text x="478" y="1156" font-family="Microsoft YaHei" font-size="11" fill="#333333">expire_time : DATETIME NULL</text>
+<text x="478" y="1169" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">确认截止时刻</text>
+<text x="478" y="1182" font-family="Microsoft YaHei" font-size="11" fill="#333333">confirmed_at : DATETIME NULL</text>
+<text x="478" y="1195" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">确认时刻</text>
+<text x="478" y="1208" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="478" y="1221" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">入队时间</text>
+<text x="478" y="1234" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="478" y="1247" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="900" y="438" width="300" height="348" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="438" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="453.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip</text>
+<text x="1050.0" y="469" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程</text>
+<text x="908" y="480" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="908" y="493" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="908" y="506" font-family="Microsoft YaHei" font-size="11" fill="#333333">recruit_id : BIGINT UNSIGNED UK</text>
+<text x="908" y="519" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">来源招募标识，关联 recruit.id，一团一行</text>
+<text x="908" y="532" font-family="Microsoft YaHei" font-size="11" fill="#333333">title : VARCHAR(100)</text>
+<text x="908" y="545" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标题</text>
+<text x="908" y="558" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="908" y="571" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程状态，5 态</text>
+<text x="908" y="584" font-family="Microsoft YaHei" font-size="11" fill="#333333">version_seq : INT</text>
+<text x="908" y="597" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">当前版本号，每次保存递增</text>
+<text x="908" y="610" font-family="Microsoft YaHei" font-size="11" fill="#333333">current_version_id : BIGINT UNSIGNED NULL FK</text>
+<text x="908" y="623" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">当前版本，关联 trip_version.id</text>
+<text x="908" y="636" font-family="Microsoft YaHei" font-size="11" fill="#333333">locked_at : DATETIME NULL</text>
+<text x="908" y="649" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">锁定时刻</text>
+<text x="908" y="662" font-family="Microsoft YaHei" font-size="11" fill="#333333">locked_by : BIGINT UNSIGNED NULL FK</text>
+<text x="908" y="675" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">锁定操作人，关联 user.id</text>
+<text x="908" y="688" font-family="Microsoft YaHei" font-size="11" fill="#333333">started_at : DATETIME NULL</text>
+<text x="908" y="701" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">开始时刻</text>
+<text x="908" y="714" font-family="Microsoft YaHei" font-size="11" fill="#333333">ended_at : DATETIME NULL</text>
+<text x="908" y="727" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">结束时刻</text>
+<text x="908" y="740" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="908" y="753" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="908" y="766" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="908" y="779" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+</svg>

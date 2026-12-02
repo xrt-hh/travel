@@ -1,0 +1,3889 @@
+{
+  "content": {
+    "blocks": [
+      {
+        "id": "24338B3F",
+        "idx": 0,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 0,
+        "para_idx": 0,
+        "preview": "题目：基于SpringBoot+Vue的主题旅行社交与行程共建平台的设计与实现",
+        "range": {
+          "end": 40,
+          "start": 0
+        },
+        "runs": [
+          {
+            "id": "24338B3F:1",
+            "range": {
+              "end": 39,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "题目：基于SpringBoot+Vue的主题旅行社交与行程共建平台的设计与实现",
+            "type": "text"
+          }
+        ],
+        "text": "题目：基于SpringBoot+Vue的主题旅行社交与行程共建平台的设计与实现",
+        "type": "paragraph"
+      },
+      {
+        "id": "6871AFF3",
+        "idx": 40,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 40,
+        "para_idx": 1,
+        "preview": "要点：",
+        "range": {
+          "end": 44,
+          "start": 40
+        },
+        "runs": [
+          {
+            "id": "6871AFF3:1",
+            "range": {
+              "end": 3,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "要点：",
+            "type": "text"
+          }
+        ],
+        "text": "要点：",
+        "type": "paragraph"
+      },
+      {
+        "id": "6C77E2BA",
+        "idx": 44,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 42.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 37,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 840
+                    }
+                  },
+                  "rPr": {
+                    "rFonts": {
+                      "hint": "STHint_default"
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tplc": "DBDC24C6"
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2)"
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerLetter"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 1360
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "04090019"
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_right"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerRoman"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 1800
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "0409001B"
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 2240
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "0409000F"
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5)"
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerLetter"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 2680
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "04090019"
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_right"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerRoman"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 3120
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "0409001B"
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 3560
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "0409000F"
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8)"
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerLetter"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 4000
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "04090019"
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_right"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_lowerRoman"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 440,
+                      "left": 4440
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true,
+                  "tplc": "0409001B"
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_hybridMultilevel"
+              }
+            },
+            "numbering_source_id": "000037",
+            "restart": true
+          },
+          "page_break_before": false,
+          "pstyle": "List Paragraph",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 44,
+        "para_idx": 2,
+        "preview": "后端开发语言：Java，采用SpringBoot框架；",
+        "range": {
+          "end": 72,
+          "start": 44
+        },
+        "runs": [
+          {
+            "id": "6C77E2BA:1",
+            "range": {
+              "end": 27,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "后端开发语言：Java，采用SpringBoot框架；",
+            "type": "text"
+          }
+        ],
+        "text": "后端开发语言：Java，采用SpringBoot框架；",
+        "type": "paragraph"
+      },
+      {
+        "id": "2346D2EE",
+        "idx": 72,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 0.0,
+            "left_pt": 42.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "List Paragraph",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 72,
+        "para_idx": 3,
+        "preview": "前端技术：HTML5/CSS3/JavaScript/Vue.js；",
+        "range": {
+          "end": 107,
+          "start": 72
+        },
+        "runs": [
+          {
+            "id": "2346D2EE:1",
+            "range": {
+              "end": 34,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "前端技术：HTML5/CSS3/JavaScript/Vue.js；",
+            "type": "text"
+          }
+        ],
+        "text": "前端技术：HTML5/CSS3/JavaScript/Vue.js；",
+        "type": "paragraph"
+      },
+      {
+        "id": "41A264E1",
+        "idx": 107,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 107,
+        "para_idx": 4,
+        "preview": "2. 专业基础条件：使用IDEA、Maven、Node.js、Git、Postman、JUnit等开发与测试工具；采用前后端分离方式部署；AI接口密钥配置化。",
+        "range": {
+          "end": 187,
+          "start": 107
+        },
+        "runs": [
+          {
+            "id": "41A264E1:1",
+            "range": {
+              "end": 79,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "2. 专业基础条件：使用IDEA、Maven、Node.js、Git、Postman、JUnit等开发与测试工具；采用前后端分离方式部署；AI接口密钥配置化。",
+            "type": "text"
+          }
+        ],
+        "text": "2. 专业基础条件：使用IDEA、Maven、Node.js、Git、Postman、JUnit等开发与测试工具；采用前后端分离方式部署；AI接口密钥配置化。",
+        "type": "paragraph"
+      },
+      {
+        "id": "53C1B68E",
+        "idx": 187,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 187,
+        "para_idx": 5,
+        "preview": "3. 数据库：MySQL；核心表包括用户、招募、标签、报名申请、成员、候补队列、行程、行程天、地点、行程版本、编辑锁、投票、准备清单、通知、AI建议、操作日志、履约记录等。",
+        "range": {
+          "end": 274,
+          "start": 187
+        },
+        "runs": [
+          {
+            "id": "53C1B68E:1",
+            "range": {
+              "end": 13,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "3. 数据库：MySQL；",
+            "type": "text"
+          },
+          {
+            "id": "53C1B68E:2",
+            "range": {
+              "end": 86,
+              "start": 13
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "核心表包括用户、招募、标签、报名申请、成员、候补队列、行程、行程天、地点、行程版本、编辑锁、投票、准备清单、通知、AI建议、操作日志、履约记录等。",
+            "type": "text"
+          }
+        ],
+        "text": "3. 数据库：MySQL；核心表包括用户、招募、标签、报名申请、成员、候补队列、行程、行程天、地点、行程版本、编辑锁、投票、准备清单、通知、AI建议、操作日志、履约记录等。",
+        "type": "paragraph"
+      },
+      {
+        "id": "5CCA61D3",
+        "idx": 274,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 274,
+        "para_idx": 6,
+        "preview": "4. 实现主题旅行招募与社交模块：支持普通招募与探索式招募两种类型，探索式招募仅公开预算、天数、主题标签，成团后揭晓目的地, ，流团不揭晓；支持招募发布、标签筛选、收藏、报名申请、发起人审批、名额控制、候补队列与成员退出规则。招募状态包括：草稿、待审核、招募中、待成团、已成团、已结束；异常状态：已流团、已取消。行程状态单独为：未开始、共建中、已确认锁定、进行中、已结束。",
+        "range": {
+          "end": 461,
+          "start": 274
+        },
+        "runs": [
+          {
+            "id": "5CCA61D3:1",
+            "range": {
+              "end": 62,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "4. 实现主题旅行招募与社交模块：支持普通招募与探索式招募两种类型，探索式招募仅公开预算、天数、主题标签，成团后揭晓目的地,",
+            "type": "text"
+          },
+          {
+            "id": "5CCA61D3:2",
+            "range": {
+              "end": 63,
+              "start": 62
+            },
+            "rpr": {
+              "background_color": "FFFFFF",
+              "color": "0F1115",
+              "font_ascii": "Segoe UI",
+              "font_east_asia": "等线",
+              "font_family": "Segoe UI",
+              "font_size_pt": 10.5
+            },
+            "t": " ",
+            "type": "text"
+          },
+          {
+            "id": "5CCA61D3:3",
+            "range": {
+              "end": 70,
+              "start": 63
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "，流团不揭晓；",
+            "type": "text"
+          },
+          {
+            "id": "5CCA61D3:4",
+            "range": {
+              "end": 186,
+              "start": 70
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "支持招募发布、标签筛选、收藏、报名申请、发起人审批、名额控制、候补队列与成员退出规则。招募状态包括：草稿、待审核、招募中、待成团、已成团、已结束；异常状态：已流团、已取消。行程状态单独为：未开始、共建中、已确认锁定、进行中、已结束。",
+            "type": "text"
+          }
+        ],
+        "text": "4. 实现主题旅行招募与社交模块：支持普通招募与探索式招募两种类型，探索式招募仅公开预算、天数、主题标签，成团后揭晓目的地, ，流团不揭晓；支持招募发布、标签筛选、收藏、报名申请、发起人审批、名额控制、候补队列与成员退出规则。招募状态包括：草稿、待审核、招募中、待成团、已成团、已结束；异常状态：已流团、已取消。行程状态单独为：未开始、共建中、已确认锁定、进行中、已结束。",
+        "type": "paragraph"
+      },
+      {
+        "id": "6FEA97D5",
+        "idx": 461,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 461,
+        "para_idx": 7,
+        "preview": "成员退出规则：招募中/待成团阶段成员可申请退出，退出后触发候补递补；已成团未锁定阶段退出需发起人同意，有候补则递补，无候补记录空缺；行程锁定后/进行中原则上不允许退出，特殊情况需发起人确认并记录履约；发起人退出须转让发起人或取消招募，并通知全体成员。",
+        "range": {
+          "end": 587,
+          "start": 461
+        },
+        "runs": [
+          {
+            "id": "6FEA97D5:1",
+            "range": {
+              "end": 125,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "成员退出规则：招募中/待成团阶段成员可申请退出，退出后触发候补递补；已成团未锁定阶段退出需发起人同意，有候补则递补，无候补记录空缺；行程锁定后/进行中原则上不允许退出，特殊情况需发起人确认并记录履约；发起人退出须转让发起人或取消招募，并通知全体成员。",
+            "type": "text"
+          }
+        ],
+        "text": "成员退出规则：招募中/待成团阶段成员可申请退出，退出后触发候补递补；已成团未锁定阶段退出需发起人同意，有候补则递补，无候补记录空缺；行程锁定后/进行中原则上不允许退出，特殊情况需发起人确认并记录履约；发起人退出须转让发起人或取消招募，并通知全体成员。",
+        "type": "paragraph"
+      },
+      {
+        "id": "1F2F90CD",
+        "idx": 587,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 587,
+        "para_idx": 8,
+        "preview": "名额控制：正式成员数不得超过招募名额；审批通过后按名额进入正式成员或候补队列；候补按申请时间排序，有空位时通知递补，超时未确认则顺延；名额控制采用事务和乐观锁/唯一约束，防止并发超卖。",
+        "range": {
+          "end": 680,
+          "start": 587
+        },
+        "runs": [
+          {
+            "id": "1F2F90CD:1",
+            "range": {
+              "end": 92,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "名额控制：正式成员数不得超过招募名额；审批通过后按名额进入正式成员或候补队列；候补按申请时间排序，有空位时通知递补，超时未确认则顺延；名额控制采用事务和乐观锁/唯一约束，防止并发超卖。",
+            "type": "text"
+          }
+        ],
+        "text": "名额控制：正式成员数不得超过招募名额；审批通过后按名额进入正式成员或候补队列；候补按申请时间排序，有空位时通知递补，超时未确认则顺延；名额控制采用事务和乐观锁/唯一约束，防止并发超卖。",
+        "type": "paragraph"
+      },
+      {
+        "id": "1A20D047",
+        "idx": 680,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 680,
+        "para_idx": 9,
+        "preview": "5. 实现行程共建模块：支持团队成员多人协作编辑行程，按天编排、地点排序、备注；提供版本历史与回滚、编辑锁、争议地点投票决策、行程确认锁定；支持行前准备清单与分工认领、通知提醒；",
+        "range": {
+          "end": 770,
+          "start": 680
+        },
+        "runs": [
+          {
+            "id": "1A20D047:1",
+            "range": {
+              "end": 89,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "5. 实现行程共建模块：支持团队成员多人协作编辑行程，按天编排、地点排序、备注；提供版本历史与回滚、编辑锁、争议地点投票决策、行程确认锁定；支持行前准备清单与分工认领、通知提醒；",
+            "type": "text"
+          }
+        ],
+        "text": "5. 实现行程共建模块：支持团队成员多人协作编辑行程，按天编排、地点排序、备注；提供版本历史与回滚、编辑锁、争议地点投票决策、行程确认锁定；支持行前准备清单与分工认领、通知提醒；",
+        "type": "paragraph"
+      },
+      {
+        "id": "4FB5CE74",
+        "idx": 770,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 770,
+        "para_idx": 10,
+        "preview": "补充：",
+        "range": {
+          "end": 774,
+          "start": 770
+        },
+        "runs": [
+          {
+            "id": "4FB5CE74:1",
+            "range": {
+              "end": 3,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "补充：",
+            "type": "text"
+          }
+        ],
+        "text": "补充：",
+        "type": "paragraph"
+      },
+      {
+        "id": "756AFD55",
+        "idx": 774,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 774,
+        "para_idx": 11,
+        "preview": "每次保存生成版本，记录编辑人、时间、变更摘要;",
+        "range": {
+          "end": 798,
+          "start": 774
+        },
+        "runs": [
+          {
+            "id": "756AFD55:1",
+            "range": {
+              "end": 23,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "每次保存生成版本，记录编辑人、时间、变更摘要;",
+            "type": "text"
+          }
+        ],
+        "text": "每次保存生成版本，记录编辑人、时间、变更摘要;",
+        "type": "paragraph"
+      },
+      {
+        "id": "342A9D6E",
+        "idx": 798,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 798,
+        "para_idx": 12,
+        "preview": "回滚以旧版本生成新版本，不删除历史；",
+        "range": {
+          "end": 817,
+          "start": 798
+        },
+        "runs": [
+          {
+            "id": "342A9D6E:1",
+            "range": {
+              "end": 18,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "回滚以旧版本生成新版本，不删除历史；",
+            "type": "text"
+          }
+        ],
+        "text": "回滚以旧版本生成新版本，不删除历史；",
+        "type": "paragraph"
+      },
+      {
+        "id": "5EAD062F",
+        "idx": 817,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 817,
+        "para_idx": 13,
+        "preview": "行程确认锁定后只读，解锁需发起人操作并生成新版本；",
+        "range": {
+          "end": 843,
+          "start": 817
+        },
+        "runs": [
+          {
+            "id": "5EAD062F:1",
+            "range": {
+              "end": 25,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "行程确认锁定后只读，解锁需发起人操作并生成新版本；",
+            "type": "text"
+          }
+        ],
+        "text": "行程确认锁定后只读，解锁需发起人操作并生成新版本；",
+        "type": "paragraph"
+      },
+      {
+        "id": "76A85D37",
+        "idx": 843,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 843,
+        "para_idx": 14,
+        "preview": "编辑锁按天或地点加锁，超时自动释放；",
+        "range": {
+          "end": 862,
+          "start": 843
+        },
+        "runs": [
+          {
+            "id": "76A85D37:1",
+            "range": {
+              "end": 18,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "编辑锁按天或地点加锁，超时自动释放；",
+            "type": "text"
+          }
+        ],
+        "text": "编辑锁按天或地点加锁，超时自动释放；",
+        "type": "paragraph"
+      },
+      {
+        "id": "70586495",
+        "idx": 862,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 862,
+        "para_idx": 15,
+        "preview": "争议地点投票明确发起人、截止时间、参与范围和多数规则，结果确认后写入行程；",
+        "range": {
+          "end": 900,
+          "start": 862
+        },
+        "runs": [
+          {
+            "id": "70586495:1",
+            "range": {
+              "end": 37,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "争议地点投票明确发起人、截止时间、参与范围和多数规则，结果确认后写入行程；",
+            "type": "text"
+          }
+        ],
+        "text": "争议地点投票明确发起人、截止时间、参与范围和多数规则，结果确认后写入行程；",
+        "type": "paragraph"
+      },
+      {
+        "id": "6F67A9F1",
+        "idx": 900,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 900,
+        "para_idx": 16,
+        "preview": "准备清单支持条目、负责人、截止时间和提醒。",
+        "range": {
+          "end": 922,
+          "start": 900
+        },
+        "runs": [
+          {
+            "id": "6F67A9F1:1",
+            "range": {
+              "end": 21,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "准备清单支持条目、负责人、截止时间和提醒。",
+            "type": "text"
+          }
+        ],
+        "text": "准备清单支持条目、负责人、截止时间和提醒。",
+        "type": "paragraph"
+      },
+      {
+        "id": "22C58073",
+        "idx": 922,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 922,
+        "para_idx": 17,
+        "preview": "6. 实现社区与信用模块：系统根据报名通过、退出、成团、行程完成等事件自动生成记录，作为信用参考。",
+        "range": {
+          "end": 972,
+          "start": 922
+        },
+        "runs": [
+          {
+            "id": "22C58073:1",
+            "range": {
+              "end": 49,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "6. 实现社区与信用模块：系统根据报名通过、退出、成团、行程完成等事件自动生成记录，作为信用参考。",
+            "type": "text"
+          }
+        ],
+        "text": "6. 实现社区与信用模块：系统根据报名通过、退出、成团、行程完成等事件自动生成记录，作为信用参考。",
+        "type": "paragraph"
+      },
+      {
+        "id": "5916997C",
+        "idx": 972,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 972,
+        "para_idx": 18,
+        "preview": "7. 实现后台管理系统：支持管理员登录、招募审核、用户管理、数据统计（成团率、流团率、探索式招募揭晓率、热门标签、活跃用户）；",
+        "range": {
+          "end": 1036,
+          "start": 972
+        },
+        "runs": [
+          {
+            "id": "5916997C:1",
+            "range": {
+              "end": 63,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "7. 实现后台管理系统：支持管理员登录、招募审核、用户管理、数据统计（成团率、流团率、探索式招募揭晓率、热门标签、活跃用户）；",
+            "type": "text"
+          }
+        ],
+        "text": "7. 实现后台管理系统：支持管理员登录、招募审核、用户管理、数据统计（成团率、流团率、探索式招募揭晓率、热门标签、活跃用户）；",
+        "type": "paragraph"
+      },
+      {
+        "id": "696C81E1",
+        "idx": 1036,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1036,
+        "para_idx": 19,
+        "preview": "统计口径：成团率=进入已成团及以后状态的招募数/有效招募数；流团率=流团数/有效招募数；探索式招募揭晓率=已揭晓的探索式招募数/探索式有效招募数；有效招募指审核通过并进入招募中及以后状态的招募，排除草稿和待审核。",
+        "range": {
+          "end": 1143,
+          "start": 1036
+        },
+        "runs": [
+          {
+            "id": "696C81E1:1",
+            "range": {
+              "end": 106,
+              "start": 0
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "统计口径：成团率=进入已成团及以后状态的招募数/有效招募数；流团率=流团数/有效招募数；探索式招募揭晓率=已揭晓的探索式招募数/探索式有效招募数；有效招募指审核通过并进入招募中及以后状态的招募，排除草稿和待审核。",
+            "type": "text"
+          }
+        ],
+        "text": "统计口径：成团率=进入已成团及以后状态的招募数/有效招募数；流团率=流团数/有效招募数；探索式招募揭晓率=已揭晓的探索式招募数/探索式有效招募数；有效招募指审核通过并进入招募中及以后状态的招募，排除草稿和待审核。",
+        "type": "paragraph"
+      },
+      {
+        "id": "7DA2E4D2",
+        "idx": 1143,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1143,
+        "para_idx": 20,
+        "preview": "8. 集成AI辅助功能：发布招募时AI辅助生成文案与标签建议；共创过程中AI辅助检查行程合理性，如日程过满、地点跨度过大。AI不参与审批、名额控制、投票统计和版本选择，所有输出需用户确认后生效。AI输出进入建议表或草稿表，用户确认后才写入业务表；AI仅作为辅助建议，不影响核心业务流程。",
+        "range": {
+          "end": 1287,
+          "start": 1143
+        },
+        "runs": [
+          {
+            "id": "7DA2E4D2:1",
+            "range": {
+              "end": 143,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "8. 集成AI辅助功能：发布招募时AI辅助生成文案与标签建议；共创过程中AI辅助检查行程合理性，如日程过满、地点跨度过大。AI不参与审批、名额控制、投票统计和版本选择，所有输出需用户确认后生效。AI输出进入建议表或草稿表，用户确认后才写入业务表；AI仅作为辅助建议，不影响核心业务流程。",
+            "type": "text"
+          }
+        ],
+        "text": "8. 集成AI辅助功能：发布招募时AI辅助生成文案与标签建议；共创过程中AI辅助检查行程合理性，如日程过满、地点跨度过大。AI不参与审批、名额控制、投票统计和版本选择，所有输出需用户确认后生效。AI输出进入建议表或草稿表，用户确认后才写入业务表；AI仅作为辅助建议，不影响核心业务流程。",
+        "type": "paragraph"
+      },
+      {
+        "id": "68097BAE",
+        "idx": 1287,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1287,
+        "para_idx": 21,
+        "preview": "9. 测试要求：重点测试招募状态流转、并发报名与名额不超卖、候补递补与退出递补、探索式招募揭晓时机与权限、行程版本回滚、编辑锁冲突与超时释放、争议投票统计、角色权限、AI建议未确认不生效、后台统计口径。",
+        "range": {
+          "end": 1389,
+          "start": 1287
+        },
+        "runs": [
+          {
+            "id": "68097BAE:1",
+            "range": {
+              "end": 2,
+              "start": 0
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "9.",
+            "type": "text"
+          },
+          {
+            "id": "68097BAE:2",
+            "range": {
+              "end": 3,
+              "start": 2
+            },
+            "rpr": {
+              "background_color": "FFFFFF",
+              "color": "0F1115",
+              "font_ascii": "Segoe UI",
+              "font_east_asia": "等线",
+              "font_family": "Segoe UI",
+              "font_size_pt": 10.5
+            },
+            "t": " ",
+            "type": "text"
+          },
+          {
+            "id": "68097BAE:3",
+            "range": {
+              "end": 101,
+              "start": 3
+            },
+            "rpr": {
+              "color": "1F3864",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "测试要求：重点测试招募状态流转、并发报名与名额不超卖、候补递补与退出递补、探索式招募揭晓时机与权限、行程版本回滚、编辑锁冲突与超时释放、争议投票统计、角色权限、AI建议未确认不生效、后台统计口径。",
+            "type": "text"
+          }
+        ],
+        "text": "9. 测试要求：重点测试招募状态流转、并发报名与名额不超卖、候补递补与退出递补、探索式招募揭晓时机与权限、行程版本回滚、编辑锁冲突与超时释放、争议投票统计、角色权限、AI建议未确认不生效、后台统计口径。",
+        "type": "paragraph"
+      },
+      {
+        "id": "05FEEA16",
+        "idx": 1389,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": true,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1389,
+        "para_idx": 22,
+        "preview": "",
+        "range": {
+          "end": 1390,
+          "start": 1389
+        },
+        "runs": [],
+        "text": "",
+        "type": "paragraph"
+      },
+      {
+        "id": "5FFC5B4B",
+        "idx": 1390,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1390,
+        "para_idx": 23,
+        "preview": "修改说明",
+        "range": {
+          "end": 1395,
+          "start": 1390
+        },
+        "runs": [
+          {
+            "id": "5FFC5B4B:1",
+            "range": {
+              "end": 4,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "修改说明",
+            "type": "text"
+          }
+        ],
+        "text": "修改说明",
+        "type": "paragraph"
+      },
+      {
+        "id": "5AB892AA",
+        "idx": 1395,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 36.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 38,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 720
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 720,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  }
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 1440
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 1440,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2160
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2160,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2880
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2880,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 3600
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 3600,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 4320
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 4320,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5040
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5040,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5760
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5760,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 6480
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 6480,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_multilevel"
+              }
+            },
+            "numbering_source_id": "000038",
+            "restart": true
+          },
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [
+            {
+              "alignment": "start",
+              "leader": "spaces",
+              "position_pt": 36.0
+            }
+          ],
+          "widow_control": false
+        },
+        "para_begin": 1395,
+        "para_idx": 24,
+        "preview": "压缩功能范围。 以“招募组队+行程共建”为核心，社区与信用模块简化为系统自动生成履约记录；后台删除游记审核、举报处理，保留管理员登录、招募审核、用户管理和数据统计。AI仅保留文案标签建议和行程合理性检查，输出需用户确认后生效，不参与审批、名额控制、投票统计和版本选择。",
+        "range": {
+          "end": 1530,
+          "start": 1395
+        },
+        "runs": [
+          {
+            "id": "5AB892AA:1",
+            "range": {
+              "end": 7,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "压缩功能范围。",
+            "type": "text"
+          },
+          {
+            "id": "5AB892AA:2",
+            "range": {
+              "end": 134,
+              "start": 7
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": " 以“招募组队+行程共建”为核心，社区与信用模块简化为系统自动生成履约记录；后台删除游记审核、举报处理，保留管理员登录、招募审核、用户管理和数据统计。AI仅保留文案标签建议和行程合理性检查，输出需用户确认后生效，不参与审批、名额控制、投票统计和版本选择。",
+            "type": "text"
+          }
+        ],
+        "text": "压缩功能范围。 以“招募组队+行程共建”为核心，社区与信用模块简化为系统自动生成履约记录；后台删除游记审核、举报处理，保留管理员登录、招募审核、用户管理和数据统计。AI仅保留文案标签建议和行程合理性检查，输出需用户确认后生效，不参与审批、名额控制、投票统计和版本选择。",
+        "type": "paragraph"
+      },
+      {
+        "id": "75DF769F",
+        "idx": 1530,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 36.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 38,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 720
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 720,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  }
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 1440
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 1440,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2160
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2160,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2880
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2880,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 3600
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 3600,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 4320
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 4320,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5040
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5040,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5760
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5760,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 6480
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 6480,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_multilevel"
+              }
+            },
+            "numbering_source_id": "000038",
+            "restart": false
+          },
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [
+            {
+              "alignment": "start",
+              "leader": "spaces",
+              "position_pt": 36.0
+            }
+          ],
+          "widow_control": false
+        },
+        "para_begin": 1530,
+        "para_idx": 25,
+        "preview": "分开招募与行程状态。 招募状态为草稿、待审核、招募中、待成团、已成团、已结束，异常状态为已流团、已取消；行程状态单独为未开始、共建中、已确认锁定、进行中、已结束。探索式招募成团后揭晓目的地，流团不揭晓。",
+        "range": {
+          "end": 1632,
+          "start": 1530
+        },
+        "runs": [
+          {
+            "id": "75DF769F:1",
+            "range": {
+              "end": 10,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "分开招募与行程状态。",
+            "type": "text"
+          },
+          {
+            "id": "75DF769F:2",
+            "range": {
+              "end": 101,
+              "start": 10
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": " 招募状态为草稿、待审核、招募中、待成团、已成团、已结束，异常状态为已流团、已取消；行程状态单独为未开始、共建中、已确认锁定、进行中、已结束。探索式招募成团后揭晓目的地，流团不揭晓。",
+            "type": "text"
+          }
+        ],
+        "text": "分开招募与行程状态。 招募状态为草稿、待审核、招募中、待成团、已成团、已结束，异常状态为已流团、已取消；行程状态单独为未开始、共建中、已确认锁定、进行中、已结束。探索式招募成团后揭晓目的地，流团不揭晓。",
+        "type": "paragraph"
+      },
+      {
+        "id": "18D69D10",
+        "idx": 1632,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 36.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 38,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 720
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 720,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  }
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 1440
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 1440,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2160
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2160,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2880
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2880,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 3600
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 3600,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 4320
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 4320,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5040
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5040,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5760
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5760,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 6480
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 6480,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_multilevel"
+              }
+            },
+            "numbering_source_id": "000038",
+            "restart": false
+          },
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [
+            {
+              "alignment": "start",
+              "leader": "spaces",
+              "position_pt": 36.0
+            }
+          ],
+          "widow_control": false
+        },
+        "para_begin": 1632,
+        "para_idx": 26,
+        "preview": "补充成员退出和名额规则。 明确招募中、已成团未锁定、行程锁定后及发起人退出的处理方式；正式成员不超过名额，审批后进入正式成员或候补，候补按时间递补，超时顺延，并用事务和乐观锁/唯一约束防止超卖。",
+        "range": {
+          "end": 1730,
+          "start": 1632
+        },
+        "runs": [
+          {
+            "id": "18D69D10:1",
+            "range": {
+              "end": 12,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "补充成员退出和名额规则。",
+            "type": "text"
+          },
+          {
+            "id": "18D69D10:2",
+            "range": {
+              "end": 97,
+              "start": 12
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": " 明确招募中、已成团未锁定、行程锁定后及发起人退出的处理方式；正式成员不超过名额，审批后进入正式成员或候补，候补按时间递补，超时顺延，并用事务和乐观锁/唯一约束防止超卖。",
+            "type": "text"
+          }
+        ],
+        "text": "补充成员退出和名额规则。 明确招募中、已成团未锁定、行程锁定后及发起人退出的处理方式；正式成员不超过名额，审批后进入正式成员或候补，候补按时间递补，超时顺延，并用事务和乐观锁/唯一约束防止超卖。",
+        "type": "paragraph"
+      },
+      {
+        "id": "7C54267B",
+        "idx": 1730,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 36.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 38,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 720
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 720,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  }
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 1440
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 1440,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2160
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2160,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2880
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2880,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 3600
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 3600,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 4320
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 4320,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5040
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5040,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5760
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5760,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 6480
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 6480,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_multilevel"
+              }
+            },
+            "numbering_source_id": "000038",
+            "restart": false
+          },
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [
+            {
+              "alignment": "start",
+              "leader": "spaces",
+              "position_pt": 36.0
+            }
+          ],
+          "widow_control": false
+        },
+        "para_begin": 1730,
+        "para_idx": 27,
+        "preview": "明确行程协作规则。 每次保存生成版本，回滚生成新版本且不删历史；锁定后只读，解锁需发起人操作并生成新版本；编辑锁按天或地点加锁并超时释放；争议投票明确发起人、截止时间、参与范围和多数规则；准备清单支持负责人、截止时间和提醒。",
+        "range": {
+          "end": 1843,
+          "start": 1730
+        },
+        "runs": [
+          {
+            "id": "7C54267B:1",
+            "range": {
+              "end": 9,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "明确行程协作规则。",
+            "type": "text"
+          },
+          {
+            "id": "7C54267B:2",
+            "range": {
+              "end": 112,
+              "start": 9
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": " 每次保存生成版本，回滚生成新版本且不删历史；锁定后只读，解锁需发起人操作并生成新版本；编辑锁按天或地点加锁并超时释放；争议投票明确发起人、截止时间、参与范围和多数规则；准备清单支持负责人、截止时间和提醒。",
+            "type": "text"
+          }
+        ],
+        "text": "明确行程协作规则。 每次保存生成版本，回滚生成新版本且不删历史；锁定后只读，解锁需发起人操作并生成新版本；编辑锁按天或地点加锁并超时释放；争议投票明确发起人、截止时间、参与范围和多数规则；准备清单支持负责人、截止时间和提醒。",
+        "type": "paragraph"
+      },
+      {
+        "id": "43553B50",
+        "idx": 1843,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "hanging_pt": 18.0,
+            "left_pt": 36.0,
+            "right_pt": 0.0
+          },
+          "is_blank": false,
+          "keep_together": false,
+          "keep_with_next": false,
+          "numbering": {
+            "level": 1,
+            "num_id": 38,
+            "numbering_definition": {
+              "lvl": {
+                "0": {
+                  "ilvl": 0,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%1."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 720
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 720,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  }
+                },
+                "1": {
+                  "ilvl": 1,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%2."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 1440
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 1440,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "2": {
+                  "ilvl": 2,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%3."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2160
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2160,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "3": {
+                  "ilvl": 3,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%4."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 2880
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 2880,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "4": {
+                  "ilvl": 4,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%5."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 3600
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 3600,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "5": {
+                  "ilvl": 5,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%6."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 4320
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 4320,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "6": {
+                  "ilvl": 6,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%7."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5040
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5040,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "7": {
+                  "ilvl": 7,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%8."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 5760
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 5760,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                },
+                "8": {
+                  "ilvl": 8,
+                  "lvlJc": {
+                    "val": "STJcWml_left"
+                  },
+                  "lvlText": {
+                    "val": "%9."
+                  },
+                  "numFmt": {
+                    "val": "STNumberFormat_decimal"
+                  },
+                  "pPr": {
+                    "ind": {
+                      "hanging": 360,
+                      "left": 6480
+                    },
+                    "tabs": {
+                      "tab": [
+                        {
+                          "pos": 6480,
+                          "val": "STTabJc_num"
+                        }
+                      ]
+                    }
+                  },
+                  "start": {
+                    "val": 1
+                  },
+                  "tentative": true
+                }
+              },
+              "multiLevelType": {
+                "val": "STMultiLevelType_multilevel"
+              }
+            },
+            "numbering_source_id": "000038",
+            "restart": false
+          },
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [
+            {
+              "alignment": "start",
+              "leader": "spaces",
+              "position_pt": 36.0
+            }
+          ],
+          "widow_control": false
+        },
+        "para_begin": 1843,
+        "para_idx": 28,
+        "preview": "补充专业基础条件、测试要求和统计口径。 使用IDEA、Maven、Node.js、Git、Postman、JUnit等工具，前后端分离部署，AI密钥配置化；测试覆盖状态流转、并发名额、候补退出、揭晓权限、版本回滚、编辑锁、投票、权限、AI确认和统计口径；明确成团率、流团率、探索式揭晓率的计算口径。",
+        "range": {
+          "end": 1993,
+          "start": 1843
+        },
+        "runs": [
+          {
+            "id": "43553B50:1",
+            "range": {
+              "end": 19,
+              "start": 0
+            },
+            "rpr": {
+              "bold": true,
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": "补充专业基础条件、测试要求和统计口径。",
+            "type": "text"
+          },
+          {
+            "id": "43553B50:2",
+            "range": {
+              "end": 149,
+              "start": 19
+            },
+            "rpr": {
+              "color": "000000",
+              "font_ascii": "等线",
+              "font_east_asia": "等线",
+              "font_family": "等线",
+              "font_size_pt": 10.5
+            },
+            "t": " 使用IDEA、Maven、Node.js、Git、Postman、JUnit等工具，前后端分离部署，AI密钥配置化；测试覆盖状态流转、并发名额、候补退出、揭晓权限、版本回滚、编辑锁、投票、权限、AI确认和统计口径；明确成团率、流团率、探索式揭晓率的计算口径。",
+            "type": "text"
+          }
+        ],
+        "text": "补充专业基础条件、测试要求和统计口径。 使用IDEA、Maven、Node.js、Git、Postman、JUnit等工具，前后端分离部署，AI密钥配置化；测试覆盖状态流转、并发名额、候补退出、揭晓权限、版本回滚、编辑锁、投票、权限、AI确认和统计口径；明确成团率、流团率、探索式揭晓率的计算口径。",
+        "type": "paragraph"
+      },
+      {
+        "id": "4BB08149",
+        "idx": 1993,
+        "para": {
+          "adjust_right_indent": true,
+          "alignment": "left",
+          "indent": {
+            "first_line_pt": 24.0,
+            "left_pt": 0.0,
+            "right_pt": 0.0
+          },
+          "is_blank": true,
+          "keep_together": false,
+          "keep_with_next": false,
+          "page_break_before": false,
+          "pstyle": "Normal",
+          "snap_to_grid": true,
+          "spacing": {
+            "after_pt": 15.6,
+            "before_pt": 15.6,
+            "line": 1.0,
+            "line_rule": "auto"
+          },
+          "tab_stops": [],
+          "widow_control": false
+        },
+        "para_begin": 1993,
+        "para_idx": 29,
+        "preview": "",
+        "range": {
+          "end": 1994,
+          "start": 1993
+        },
+        "runs": [],
+        "text": "",
+        "type": "paragraph"
+      }
+    ]
+  },
+  "endnotes": [
+    {
+      "id": "000006",
+      "index": 2,
+      "range": {
+        "end": 2029,
+        "start": 2025
+      },
+      "runs": [
+        {
+          "type": "unknown"
+        }
+      ],
+      "text": "",
+      "type": "endnote"
+    },
+    {
+      "id": "000005",
+      "index": 3,
+      "range": {
+        "end": 2033,
+        "start": 2029
+      },
+      "runs": [
+        {
+          "type": "unknown"
+        }
+      ],
+      "text": "",
+      "type": "endnote"
+    }
+  ],
+  "file_id": "C:/Users/Hhxx/Desktop/谢汝婷-题目：基于SpringBoot+Vue的主题旅行社交与行程共建平台的设计与实现.docx",
+  "footnotes": [
+    {
+      "id": "000004",
+      "index": 0,
+      "range": {
+        "end": 2020,
+        "start": 2016
+      },
+      "runs": [
+        {
+          "type": "unknown"
+        }
+      ],
+      "text": "",
+      "type": "footnote"
+    },
+    {
+      "id": "000003",
+      "index": 1,
+      "range": {
+        "end": 2024,
+        "start": 2020
+      },
+      "runs": [
+        {
+          "type": "unknown"
+        }
+      ],
+      "text": "",
+      "type": "footnote"
+    }
+  ],
+  "header_footer": {
+    "even_and_odd_headers": false,
+    "footers": [
+      {
+        "alignment": "left",
+        "id": "00003a",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "footer",
+        "section_index": 0,
+        "type": "default"
+      },
+      {
+        "alignment": "left",
+        "id": "00003b",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "footer",
+        "section_index": 0,
+        "type": "even"
+      },
+      {
+        "alignment": "left",
+        "id": "000008",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "footer",
+        "section_index": 0,
+        "type": "first"
+      }
+    ],
+    "headers": [
+      {
+        "alignment": "center",
+        "id": "000001",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "header",
+        "section_index": 0,
+        "type": "default"
+      },
+      {
+        "alignment": "center",
+        "id": "000007",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "header",
+        "section_index": 0,
+        "type": "even"
+      },
+      {
+        "alignment": "center",
+        "id": "000039",
+        "paragraph_format": {
+          "indent_first_line": 18.0,
+          "indent_left": 0.0,
+          "indent_right": 0.0,
+          "spacing_after": 12.0,
+          "spacing_before": 12.0,
+          "spacing_line": 12.0,
+          "spacing_line_rule": "atLeast"
+        },
+        "pstyle": "header",
+        "section_index": 0,
+        "type": "first"
+      }
+    ],
+    "styles": {
+      "Default Paragraph Font": {
+        "name": "Default Paragraph Font",
+        "style_id": "00001d",
+        "type": "character"
+      },
+      "Normal": {
+        "name": "Normal",
+        "paragraph_property": {
+          "alignment": 4,
+          "spacing": {
+            "after": 0.0,
+            "line": 240.0,
+            "line_rule": 1
+          },
+          "widow_control": false
+        },
+        "style_id": "00000a",
+        "text_property": {
+          "font_size_twips": 210.0
+        },
+        "type": "paragraph"
+      },
+      "footer": {
+        "based_on": "00000a",
+        "link": "000032",
+        "name": "footer",
+        "paragraph_property": {
+          "alignment": 11,
+          "snap_to_grid": false,
+          "spacing": {
+            "line": 240.0,
+            "line_rule": 3
+          },
+          "tab_stops": [
+            {
+              "alignment": "center",
+              "leader": "spaces",
+              "position_pt": 207.65
+            },
+            {
+              "alignment": "right",
+              "leader": "spaces",
+              "position_pt": 415.3
+            }
+          ]
+        },
+        "style_id": "000009",
+        "text_property": {
+          "font_size_twips": 180.0
+        },
+        "type": "paragraph"
+      },
+      "header": {
+        "based_on": "00000a",
+        "link": "000031",
+        "name": "header",
+        "paragraph_property": {
+          "alignment": 2,
+          "snap_to_grid": false,
+          "spacing": {
+            "line": 240.0,
+            "line_rule": 3
+          },
+          "tab_stops": [
+            {
+              "alignment": "center",
+              "leader": "spaces",
+              "position_pt": 207.65
+            },
+            {
+              "alignment": "right",
+              "leader": "spaces",
+              "position_pt": 415.3
+            }
+          ]
+        },
+        "style_id": "000002",
+        "text_property": {
+          "font_size_twips": 180.0
+        },
+        "type": "paragraph"
+      },
+      "页眉 字符": {
+        "based_on": "00001d",
+        "link": "000002",
+        "name": "页眉 字符",
+        "style_id": "000031",
+        "text_property": {
+          "font_family": {
+            "ascii": "宋体",
+            "east_asia": "宋体",
+            "h_ansi": "宋体"
+          },
+          "font_size_twips": 180.0
+        },
+        "type": "character"
+      },
+      "页脚 字符": {
+        "based_on": "00001d",
+        "link": "000009",
+        "name": "页脚 字符",
+        "style_id": "000032",
+        "text_property": {
+          "font_family": {
+            "ascii": "宋体",
+            "east_asia": "宋体",
+            "h_ansi": "宋体"
+          },
+          "font_size_twips": 180.0
+        },
+        "type": "character"
+      }
+    }
+  },
+  "sections": [
+    {
+      "different_first_page_header_footer": false,
+      "page_margin": {
+        "bottom_dxa": 1440.0,
+        "footer_dxa": 992.0,
+        "gutter_dxa": 0.0,
+        "header_dxa": 851.0,
+        "left_dxa": 1800.0,
+        "right_dxa": 1800.0,
+        "top_dxa": 1440.0
+      },
+      "page_numbering": {
+        "continue_from_previous": true,
+        "format": "decimal"
+      },
+      "page_size": {
+        "h_dxa": 16838.0,
+        "orient": 0,
+        "orientation": "portrait",
+        "w_dxa": 11906.0
+      },
+      "range": {
+        "end": 1995,
+        "start": 0
+      },
+      "start_type": "new_page"
+    }
+  ],
+  "styles": {
+    "Default Paragraph Font": {
+      "name": "Default Paragraph Font",
+      "style_id": "00001d",
+      "type": "character"
+    },
+    "List Paragraph": {
+      "based_on": "00000a",
+      "name": "List Paragraph",
+      "paragraph_property": {
+        "indent": {
+          "left": 720.0
+        }
+      },
+      "style_id": "00002c",
+      "type": "paragraph"
+    },
+    "Normal": {
+      "name": "Normal",
+      "paragraph_property": {
+        "alignment": 4,
+        "spacing": {
+          "after": 0.0,
+          "line": 240.0,
+          "line_rule": 1
+        },
+        "widow_control": false
+      },
+      "style_id": "00000a",
+      "text_property": {
+        "font_size_twips": 210.0
+      },
+      "type": "paragraph"
+    },
+    "document_default": {
+      "paragraph_property": {
+        "spacing": {
+          "after": 160.0,
+          "line": 278.0,
+          "line_rule": 1
+        }
+      },
+      "text_property": {
+        "font_size_twips": 220.0
+      }
+    },
+    "footer": {
+      "based_on": "00000a",
+      "link": "000032",
+      "name": "footer",
+      "paragraph_property": {
+        "alignment": 11,
+        "snap_to_grid": false,
+        "spacing": {
+          "line": 240.0,
+          "line_rule": 3
+        },
+        "tab_stops": [
+          {
+            "alignment": "center",
+            "leader": "spaces",
+            "position_pt": 207.65
+          },
+          {
+            "alignment": "right",
+            "leader": "spaces",
+            "position_pt": 415.3
+          }
+        ]
+      },
+      "style_id": "000009",
+      "text_property": {
+        "font_size_twips": 180.0
+      },
+      "type": "paragraph"
+    },
+    "header": {
+      "based_on": "00000a",
+      "link": "000031",
+      "name": "header",
+      "paragraph_property": {
+        "alignment": 2,
+        "snap_to_grid": false,
+        "spacing": {
+          "line": 240.0,
+          "line_rule": 3
+        },
+        "tab_stops": [
+          {
+            "alignment": "center",
+            "leader": "spaces",
+            "position_pt": 207.65
+          },
+          {
+            "alignment": "right",
+            "leader": "spaces",
+            "position_pt": 415.3
+          }
+        ]
+      },
+      "style_id": "000002",
+      "text_property": {
+        "font_size_twips": 180.0
+      },
+      "type": "paragraph"
+    },
+    "页眉 字符": {
+      "based_on": "00001d",
+      "link": "000002",
+      "name": "页眉 字符",
+      "style_id": "000031",
+      "text_property": {
+        "font_family": {
+          "ascii": "宋体",
+          "east_asia": "宋体",
+          "h_ansi": "宋体"
+        },
+        "font_size_twips": 180.0
+      },
+      "type": "character"
+    },
+    "页脚 字符": {
+      "based_on": "00001d",
+      "link": "000009",
+      "name": "页脚 字符",
+      "style_id": "000032",
+      "text_property": {
+        "font_family": {
+          "ascii": "宋体",
+          "east_asia": "宋体",
+          "h_ansi": "宋体"
+        },
+        "font_size_twips": 180.0
+      },
+      "type": "character"
+    }
+  },
+  "version": 0
+}

@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+<rect width="1200" height="1500" fill="#ffffff"/>
+<text x="40" y="34" font-family="Microsoft YaHei" font-size="20" font-weight="500" fill="#1F3864">行程协作 E-R 图（含完整属性）</text>
+<text x="40" y="54" font-family="Microsoft YaHei" font-size="12" fill="#666666">字段格式：列名 : 类型 [PK/FK/UK]；FK 行末尾为外键目标说明</text>
+<path d="M 190.0 314 L 405.0 314 L 405.0 70 L 620.0 70" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="175.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="184.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">包含地点</text>
+<path d="M 190.0 314 L 190.0 314 L 190.0 360 L 190.0 360" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="320.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="329.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">锁定粒度</text>
+<path d="M 190.0 314 L 405.0 314 L 405.0 516 L 620.0 516" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="398.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="407.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">冲突时段</text>
+<path d="M 620.0 994 L 835.0 994 L 835.0 412 L 1050.0 412" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="686.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="695.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">候选地点</text>
+<path d="M 620.0 994 L 405.0 994 L 405.0 676 L 190.0 676" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="818.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="827.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">选票</text>
+<path d="M 1050.0 656 L 620.0 656 L 620.0 676 L 190.0 676" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="649.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="658.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">得票</text>
+<rect x="40" y="70" width="300" height="244" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_day</text>
+<text x="190.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程天</text>
+<text x="48" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="48" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="48" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="48" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">day_index : INT</text>
+<text x="48" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">第几天，从 1 起</text>
+<text x="48" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">title : VARCHAR(64) NULL</text>
+<text x="48" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">当天标题，如 Day1 桂林市区</text>
+<text x="48" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">remark : VARCHAR(255) NULL</text>
+<text x="48" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">当天备注</text>
+<text x="48" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">sort_order : INT</text>
+<text x="48" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">排序</text>
+<text x="48" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="48" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="48" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="48" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="470" y="70" width="300" height="400" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_item</text>
+<text x="620.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程地点项</text>
+<text x="478" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="478" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="478" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="478" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">day_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">所属天标识，关联 trip_day.id</text>
+<text x="478" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">place_id : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">关联地点库。为空表示自由输入，无法参与跨度检查</text>
+<text x="478" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">name : VARCHAR(100)</text>
+<text x="478" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">地点名称</text>
+<text x="478" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">item_type : VARCHAR(16)</text>
+<text x="478" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">类型：traffic/hotel/meal/spot/other</text>
+<text x="478" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">start_time : TIME NULL</text>
+<text x="478" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">开始时间，与 end_time 共同构成编辑锁时段键</text>
+<text x="478" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">end_time : TIME NULL</text>
+<text x="478" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">结束时间，不早于 start_time</text>
+<text x="478" y="320" font-family="Microsoft YaHei" font-size="11" fill="#333333">remark : VARCHAR(255) NULL</text>
+<text x="478" y="333" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">备注：门票、注意事项</text>
+<text x="478" y="346" font-family="Microsoft YaHei" font-size="11" fill="#333333">cost : INT NULL</text>
+<text x="478" y="359" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">预估费用（元）</text>
+<text x="478" y="372" font-family="Microsoft YaHei" font-size="11" fill="#333333">sort_order : INT</text>
+<text x="478" y="385" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">当日内排序，由拖拽维护</text>
+<text x="478" y="398" font-family="Microsoft YaHei" font-size="11" fill="#333333">source : VARCHAR(16)</text>
+<text x="478" y="411" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">来源：library地点库/custom自由输入</text>
+<text x="478" y="424" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="478" y="437" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="478" y="450" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="478" y="463" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="900" y="70" width="300" height="296" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_version</text>
+<text x="1050.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程版本</text>
+<text x="908" y="112" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="908" y="125" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="908" y="138" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="908" y="151" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="908" y="164" font-family="Microsoft YaHei" font-size="11" fill="#333333">version_no : INT</text>
+<text x="908" y="177" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">版本号，自 1 起递增</text>
+<text x="908" y="190" font-family="Microsoft YaHei" font-size="11" fill="#333333">snapshot : JSON</text>
+<text x="908" y="203" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">整份行程快照：天数与地点项</text>
+<text x="908" y="216" font-family="Microsoft YaHei" font-size="11" fill="#333333">editor_id : BIGINT UNSIGNED FK</text>
+<text x="908" y="229" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">编辑人标识，关联 user.id</text>
+<text x="908" y="242" font-family="Microsoft YaHei" font-size="11" fill="#333333">editor_name : VARCHAR(32)</text>
+<text x="908" y="255" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">编辑人昵称，冗余留痕</text>
+<text x="908" y="268" font-family="Microsoft YaHei" font-size="11" fill="#333333">change_summary : VARCHAR(255) NULL</text>
+<text x="908" y="281" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">变更摘要，一句话</text>
+<text x="908" y="294" font-family="Microsoft YaHei" font-size="11" fill="#333333">change_detail : JSON NULL</text>
+<text x="908" y="307" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">改动条目清单：新增/修改/删除，供并排对比</text>
+<text x="908" y="320" font-family="Microsoft YaHei" font-size="11" fill="#333333">rollback_from : INT NULL</text>
+<text x="908" y="333" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">若本版本由回滚生成，指向被回滚的源版本号</text>
+<text x="908" y="346" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="908" y="359" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">保存时刻</text>
+<rect x="40" y="360" width="300" height="270" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="360" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="375.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">edit_lock</text>
+<text x="190.0" y="391" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">编辑锁</text>
+<text x="48" y="402" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="48" y="415" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="48" y="428" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="441" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="48" y="454" font-family="Microsoft YaHei" font-size="11" fill="#333333">day_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="467" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">天标识，关联 trip_day.id</text>
+<text x="48" y="480" font-family="Microsoft YaHei" font-size="11" fill="#333333">time_slot : VARCHAR(16)</text>
+<text x="48" y="493" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">时段键，如 09:00-11:00</text>
+<text x="48" y="506" font-family="Microsoft YaHei" font-size="11" fill="#333333">user_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="519" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">持锁者标识，关联 user.id</text>
+<text x="48" y="532" font-family="Microsoft YaHei" font-size="11" fill="#333333">lock_time : DATETIME</text>
+<text x="48" y="545" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">加锁时刻</text>
+<text x="48" y="558" font-family="Microsoft YaHei" font-size="11" fill="#333333">expire_time : DATETIME</text>
+<text x="48" y="571" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">过期时刻，锁时间加 5 分钟</text>
+<text x="48" y="584" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="48" y="597" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="48" y="610" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="48" y="623" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="470" y="516" width="300" height="478" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="516" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="531.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote</text>
+<text x="620.0" y="547" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票</text>
+<text x="478" y="558" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="478" y="571" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="478" y="584" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="597" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="478" y="610" font-family="Microsoft YaHei" font-size="11" fill="#333333">day_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="623" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">冲突时段所属天标识，关联 trip_day.id</text>
+<text x="478" y="636" font-family="Microsoft YaHei" font-size="11" fill="#333333">initiator_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="649" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票发起人，关联 user.id</text>
+<text x="478" y="662" font-family="Microsoft YaHei" font-size="11" fill="#333333">need_approval : TINYINT</text>
+<text x="478" y="675" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">是否需要团主批准：成员发起为 1</text>
+<text x="478" y="688" font-family="Microsoft YaHei" font-size="11" fill="#333333">approval_status : VARCHAR(16)</text>
+<text x="478" y="701" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">批准状态，4 态</text>
+<text x="478" y="714" font-family="Microsoft YaHei" font-size="11" fill="#333333">approved_by : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="727" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">批准人，关联 user.id</text>
+<text x="478" y="740" font-family="Microsoft YaHei" font-size="11" fill="#333333">approved_at : DATETIME NULL</text>
+<text x="478" y="753" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">批准时刻</text>
+<text x="478" y="766" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="478" y="779" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票状态，5 态</text>
+<text x="478" y="792" font-family="Microsoft YaHei" font-size="11" fill="#333333">majority_rule : VARCHAR(32)</text>
+<text x="478" y="805" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">多数规则：相对多数</text>
+<text x="478" y="818" font-family="Microsoft YaHei" font-size="11" fill="#333333">tie_rule : VARCHAR(16)</text>
+<text x="478" y="831" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">平票规则：不生效/团主直接决定</text>
+<text x="478" y="844" font-family="Microsoft YaHei" font-size="11" fill="#333333">result_option_id : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="857" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">胜出的候选地点，关联 vote_option.id</text>
+<text x="478" y="870" font-family="Microsoft YaHei" font-size="11" fill="#333333">deadline : DATETIME</text>
+<text x="478" y="883" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">截止时刻，须晚于发起时刻</text>
+<text x="478" y="896" font-family="Microsoft YaHei" font-size="11" fill="#333333">confirmed_by : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="909" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">确认生效人，关联 user.id</text>
+<text x="478" y="922" font-family="Microsoft YaHei" font-size="11" fill="#333333">confirmed_at : DATETIME NULL</text>
+<text x="478" y="935" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">确认生效时刻</text>
+<text x="478" y="948" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="478" y="961" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">发起时刻</text>
+<text x="478" y="974" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="478" y="987" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+<rect x="900" y="412" width="300" height="244" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="412" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="427.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote_option</text>
+<text x="1050.0" y="443" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票候选地点</text>
+<text x="908" y="454" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="908" y="467" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="908" y="480" font-family="Microsoft YaHei" font-size="11" fill="#333333">vote_id : BIGINT UNSIGNED FK</text>
+<text x="908" y="493" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票标识，关联 vote.id</text>
+<text x="908" y="506" font-family="Microsoft YaHei" font-size="11" fill="#333333">place_id : BIGINT UNSIGNED NULL FK</text>
+<text x="908" y="519" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">关联地点库</text>
+<text x="908" y="532" font-family="Microsoft YaHei" font-size="11" fill="#333333">name : VARCHAR(100)</text>
+<text x="908" y="545" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">候选地点名称</text>
+<text x="908" y="558" font-family="Microsoft YaHei" font-size="11" fill="#333333">remark : VARCHAR(255) NULL</text>
+<text x="908" y="571" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">候选说明</text>
+<text x="908" y="584" font-family="Microsoft YaHei" font-size="11" fill="#333333">vote_count : INT</text>
+<text x="908" y="597" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">得票数，截止前不对外展示</text>
+<text x="908" y="610" font-family="Microsoft YaHei" font-size="11" fill="#333333">sort_order : INT</text>
+<text x="908" y="623" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">展示顺序</text>
+<text x="908" y="636" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="908" y="649" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<rect x="40" y="676" width="300" height="166" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="676" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="691.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote_ballot</text>
+<text x="190.0" y="707" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票记录</text>
+<text x="48" y="718" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="48" y="731" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="48" y="744" font-family="Microsoft YaHei" font-size="11" fill="#333333">vote_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="757" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票标识，关联 vote.id</text>
+<text x="48" y="770" font-family="Microsoft YaHei" font-size="11" fill="#333333">option_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="783" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">所选候选，关联 vote_option.id</text>
+<text x="48" y="796" font-family="Microsoft YaHei" font-size="11" fill="#333333">user_id : BIGINT UNSIGNED FK</text>
+<text x="48" y="809" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票人，关联 user.id</text>
+<text x="48" y="822" font-family="Microsoft YaHei" font-size="11" fill="#333333">voted_at : DATETIME</text>
+<text x="48" y="835" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">投票时刻</text>
+<rect x="470" y="1040" width="300" height="374" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="1040" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="1055.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">checklist_item</text>
+<text x="620.0" y="1071" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">准备清单条目</text>
+<text x="478" y="1082" font-family="Microsoft YaHei" font-size="11" fill="#333333">id : BIGINT UNSIGNED PK</text>
+<text x="478" y="1095" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">主键</text>
+<text x="478" y="1108" font-family="Microsoft YaHei" font-size="11" fill="#333333">trip_id : BIGINT UNSIGNED FK</text>
+<text x="478" y="1121" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">行程标识，关联 trip.id</text>
+<text x="478" y="1134" font-family="Microsoft YaHei" font-size="11" fill="#333333">name : VARCHAR(100)</text>
+<text x="478" y="1147" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">条目名称，如 租帐篷</text>
+<text x="478" y="1160" font-family="Microsoft YaHei" font-size="11" fill="#333333">category : VARCHAR(32) NULL</text>
+<text x="478" y="1173" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">分类：装备/证件/药品/其他</text>
+<text x="478" y="1186" font-family="Microsoft YaHei" font-size="11" fill="#333333">assign_mode : VARCHAR(16)</text>
+<text x="478" y="1199" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">负责人确定方式：claim认领/assign指派</text>
+<text x="478" y="1212" font-family="Microsoft YaHei" font-size="11" fill="#333333">assignee_id : BIGINT UNSIGNED NULL FK</text>
+<text x="478" y="1225" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">负责人，关联 user.id。指派制下为指定人</text>
+<text x="478" y="1238" font-family="Microsoft YaHei" font-size="11" fill="#333333">status : VARCHAR(16)</text>
+<text x="478" y="1251" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">状态，3 态</text>
+<text x="478" y="1264" font-family="Microsoft YaHei" font-size="11" fill="#333333">deadline : DATETIME NULL</text>
+<text x="478" y="1277" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">截止时刻</text>
+<text x="478" y="1290" font-family="Microsoft YaHei" font-size="11" fill="#333333">claimed_at : DATETIME NULL</text>
+<text x="478" y="1303" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">认领时刻</text>
+<text x="478" y="1316" font-family="Microsoft YaHei" font-size="11" fill="#333333">done_at : DATETIME NULL</text>
+<text x="478" y="1329" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">完成时刻</text>
+<text x="478" y="1342" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_by : BIGINT UNSIGNED FK</text>
+<text x="478" y="1355" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建人，关联 user.id</text>
+<text x="478" y="1368" font-family="Microsoft YaHei" font-size="11" fill="#333333">created_at : DATETIME</text>
+<text x="478" y="1381" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">创建时间</text>
+<text x="478" y="1394" font-family="Microsoft YaHei" font-size="11" fill="#333333">updated_at : DATETIME</text>
+<text x="478" y="1407" font-family="Microsoft YaHei" font-size="10" fill="#8a8a8a">更新时间</text>
+</svg>

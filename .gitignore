@@ -1,0 +1,104 @@
+# ============================================================
+# 毕业设计 · 主题旅行社交与行程共建平台
+# Git 忽略规则
+# 关键原则：任何含密钥的本地配置一律不入库
+# ============================================================
+
+# ---------- 密钥与本地配置（最高优先级，绝不能提交） ----------
+application-local.yml
+application-local.yaml
+application-local.properties
+*-local.yml
+*-local.yaml
+*-local.properties
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets.properties
+config-local.*
+
+# ---------- Maven ----------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+*.versionsBackup
+dependency-reduced-pom.xml
+release.properties
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+buildNumber.properties
+.mvn/timing.properties
+.flattened-pom.xml
+
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ---------- IDE ----------
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+!.vscode/extensions.json
+*.code-workspace
+.project
+.classpath
+.settings/
+.factorypath
+nbproject/
+*.swp
+*~
+
+# ---------- 运行产物与日志 ----------
+logs/
+*.log
+*.log.*
+log/
+tmp/
+temp/
+*.pid
+*.seed
+*.pid.lock
+
+# ---------- 数据库导出与备份 ----------
+*.sql.gz
+dump.sql
+backup/
+backups/
+*.ibd
+*.frm
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+Desktop.ini
+
+# ---------- 本地临时与工具产物 ----------
+.tmp_*
+_probe.docx
+_edge_tmp/
+EdgeTmp*/
+edge/
+
+# ---------- 工作目录记忆（含数据库明文密码等敏感信息，绝不入库） ----------
+.workbuddy/

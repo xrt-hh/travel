@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>数据库设计说明书</title>
+<style>
+:root {
+  --fs-h1: 17pt; --fs-h2: 14pt; --fs-h3: 12.5pt; --fs-body: 12pt; --fs-small: 10.5pt;
+  --fs-cover-title: 26pt; --fs-cover-subtitle: 14pt;
+  --ff-heading: "微软雅黑"; --ff-body: "宋体";
+  --lh-body: 1.6; --lh-heading: 1.4; --fw-bold: 700; --fw-normal: 400;
+  --color-primary: #1F4E79; --color-text: #212121; --color-muted: #5A5A5A;
+  --color-border: #C9D2DB; --color-bg: #F1F6FB; --color-callout-bg: #EEF4FB;
+  --color-warn-bg: #FDF4E8; --color-warn-border: #BA7517; --color-invert: #FFFFFF;
+  --color-row-alt: #F7FAFC;
+  --spacing-paragraph: 0.6em; --spacing-block: 1em; --spacing-section: 1.7em;
+  --page-content-width: 15.6cm;
+}
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body { max-width: var(--page-content-width); margin-left: auto; margin-right: auto;
+       font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-text); }
+p.body { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body);
+         text-indent: 2em; text-align: justify; margin: 0 0 var(--spacing-paragraph); }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold);
+     color: var(--color-primary); line-height: var(--lh-heading);
+     margin: var(--spacing-section) 0 var(--spacing-block); text-align: left; }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold);
+     color: var(--color-primary); line-height: var(--lh-heading);
+     margin: var(--spacing-block) 0 0.5em; text-align: left; }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold);
+     color: var(--color-text); line-height: var(--lh-heading);
+     margin: var(--spacing-block) 0 0.4em; text-align: left; }
+ul, ol { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body);
+         margin: 0 0 var(--spacing-paragraph); padding-left: 2.2em; }
+li { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body);
+     text-align: justify; margin-bottom: 0.25em; }
+table.data { width: 100%; border-collapse: collapse; font-family: var(--ff-body);
+             font-size: var(--fs-small); line-height: 1.45; margin: 0 0 var(--spacing-block); }
+table.data th { background: var(--color-primary); color: var(--color-invert);
+                font-family: var(--ff-heading); font-weight: var(--fw-bold);
+                padding: 5px 7px; border: 1px solid var(--color-border); text-align: left; }
+table.data td { padding: 5px 7px; border: 1px solid var(--color-border);
+                text-align: left; vertical-align: top; }
+table.data tbody tr:nth-child(even) td { background: var(--color-row-alt); }
+p.callout { border-left: 4px solid var(--color-primary); background: var(--color-callout-bg);
+             padding: 8px 11px; font-family: var(--ff-body); font-size: var(--fs-body);
+             line-height: var(--lh-body); text-indent: 2em; text-align: justify;
+             margin: 0 0 var(--spacing-block); }
+p.callout-warn { border-left: 4px solid var(--color-warn-border); background: var(--color-warn-bg);
+             padding: 8px 11px; font-family: var(--ff-body); font-size: var(--fs-body);
+             line-height: var(--lh-body); text-indent: 2em; text-align: justify;
+             margin: 0 0 var(--spacing-block); }
+p.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title);
+                font-weight: var(--fw-bold); color: var(--color-primary); text-align: center;
+                line-height: 1.35; margin: 0 0 0.5em; }
+p.cover-subtitle { font-family: var(--ff-heading); font-size: var(--fs-cover-subtitle);
+                   color: var(--color-muted); text-align: center; margin: 0 0 2.3em; }
+p.cover-meta { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-muted);
+               text-align: center; margin: 0.3em 0; }
+p.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold);
+               color: var(--color-primary); text-align: center; margin: 0 0 1em; }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li { font-family: var(--ff-body); font-size: var(--fs-body);
+               line-height: var(--lh-body); margin-bottom: 0.4em; }
+.toc-list ol { padding-left: 1.7em; margin-top: 0.4em; }
+.toc-list a { color: var(--color-text); text-decoration: none; }
+figure { margin: 0 0 var(--spacing-block); }
+figure p { text-align: center; }
+p.caption { font-family: var(--ff-body); font-size: var(--fs-small); color: var(--color-muted);
+            text-align: center; text-indent: 0; margin: 0.3em 0 0 0; }
+</style>
+</head>
+<body>
+<section role="cover">
+  <p style="font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);text-align:center;margin:0 0 3.2em;">毕业设计（论文）数据库设计</p>
+  <p class="cover-title">数据库设计说明书</p>
+  <p class="cover-subtitle">基于 SpringBoot+Vue 的主题旅行社交与行程共建平台的设计与实现</p>
+  <p class="cover-meta">表结构规模：24 张表 · 254 个字段 · 39 条关系</p>
+  <p class="cover-meta">数据库：MySQL 9.3.0　字符集：utf8mb4 / utf8mb4_general_ci</p>
+  <p class="cover-meta">编制日期：2026 年 11 月 20 日</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目 录</p>
+  <ol class="toc-list">
+    <li><a href="#s1">一、设计约定</a></li>
+    <li><a href="#s2">二、总体 E-R 图与分域图</a></li>
+    <li><a href="#s3">三、表结构设计</a></li>
+    <li><a href="#s4">四、关系清单</a></li>
+    <li><a href="#s5">五、完整性约束设计</a>
+      <ol>
+        <li><a href="#s5-1">（一）唯一约束</a></li>
+        <li><a href="#s5-2">（二）CHECK 约束</a></li>
+      </ol>
+    </li>
+    <li><a href="#s6">六、枚举取值</a></li>
+    <li><a href="#s7">七、数据库层验证结果</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1 id="s1">一、设计约定</h1>
+<p class="body">数据库设计围绕本课题的核心业务语义展开。任务书列定的 17 张核心表全部保留，另补充 7 张支撑表以支撑关联查询、投票选项存储与流程审批，共 24 张表。全部表结构、字段说明与本说明书由同一份数据源生成，保证图形、文档与建表脚本三者严格一致。</p>
+<table class="data">
+  <thead><tr><th>约定项</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>表名</td><td>小写下划线，单数名词</td></tr>
+    <tr><td>主键</td><td>id，BIGINT UNSIGNED AUTO_INCREMENT</td></tr>
+    <tr><td>外键</td><td>xxx_id，指向被引用表的主键</td></tr>
+    <tr><td>布尔值</td><td>TINYINT，0 表示否、1 表示是</td></tr>
+    <tr><td>枚举值</td><td>VARCHAR 加列注释，不使用 MySQL ENUM 类型，便于后续增改取值</td></tr>
+    <tr><td>金额</td><td>INT，单位为元</td></tr>
+    <tr><td>时间类型</td><td>DATETIME 用于时间点，DATE 仅用于纯日期，TIME 用于地点项时段</td></tr>
+    <tr><td>逻辑删除</td><td>deleted 字段，仅用于用户与招募这类主数据</td></tr>
+    <tr><td>字符集</td><td>utf8mb4 与 utf8mb4_general_ci。不使用 MySQL 9.x 默认的 utf8mb4_0900_ai_ci，以免与 Java 端字符串排序行为不一致</td></tr>
+    <tr><td>存储引擎</td><td>InnoDB，支持事务与行级锁，是名额并发控制的基础</td></tr>
+  </tbody>
+</table>
+<h1 id="s2">二、总体 E-R 图与分域图</h1>
+<p class="body">E-R 图分为四页：总体图展示全部 24 张表及其关系，按功能域分区块布置，使同一域内的表彼此相邻，从而显著减少连线交叉；三个分域图分别展开核心业务域、行程协作域与基础支撑域的完整字段属性，域外表以紧凑的虚线引用框呈现，便于定位跨域依赖。</p>
+<p class="body">图中实体以矩形表示，矩形上部为表名与中文名，下部为字段列表，字段末尾的方括号标注主键、外键与唯一键。关系以带箭头的连线表示，箭头采用鱼尾符号区分一对一与一对多，标注内容为关系名称与基数。</p>
+<figure>
+  <p><img src="D:/WorkBuddy/旅行毕设/ER图/ER图-01-总体.png" alt="总体 E-R 图" width="620"></p>
+  <p class="caption">图 3-1　总体 E-R 图（24 张表，按功能域分区）</p>
+</figure>
+<figure>
+  <p><img src="D:/WorkBuddy/旅行毕设/ER图/ER图-02-核心业务.png" alt="核心业务域 E-R 图" width="430"></p>
+  <p class="caption">图 3-2　核心业务域 E-R 图（含完整属性）</p>
+</figure>
+<figure>
+  <p><img src="D:/WorkBuddy/旅行毕设/ER图/ER图-03-行程协作.png" alt="行程协作域 E-R 图" width="430"></p>
+  <p class="caption">图 3-3　行程协作域 E-R 图（含完整属性）</p>
+</figure>
+<figure>
+  <p><img src="D:/WorkBuddy/旅行毕设/ER图/ER图-04-基础与支撑.png" alt="基础与支撑域 E-R 图" width="430"></p>
+  <p class="caption">图 3-4　基础与支撑域 E-R 图（含完整属性）</p>
+</figure>
+<h1 id="s3">三、表结构设计</h1>
+<p class="body">下表按功能域逐表列出字段定义。表名列标注主键、外键与唯一键；标注 FK 的列，其对应关系见第四章关系清单。</p>
+<h2>身份域</h2>
+<p class="body">身份域只含用户表一处。系统的全部角色判定都从这张表出发，但管理员是其中唯一的全局角色，其余身份由招募与成员两张表承载。</p>
+<h3>user（用户）</h3>
+<p class="body">系统主体。管理员是唯一的全局角色，其余身份（团主/正式成员/候补）均挂在招募上下文上。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>phone</td><td>VARCHAR(20)</td><td>UK</td><td>否</td><td>—</td><td>手机号，主标识，登录账号</td></tr>
+<tr><td>email</td><td>VARCHAR(64)</td><td>IDX</td><td>是</td><td>—</td><td>邮箱，用于验证与找回密码</td></tr>
+<tr><td>password</td><td>VARCHAR(64)</td><td>—</td><td>否</td><td>—</td><td>密码哈希（BCrypt）</td></tr>
+<tr><td>nickname</td><td>VARCHAR(32)</td><td>—</td><td>否</td><td>—</td><td>昵称，展示用</td></tr>
+<tr><td>avatar</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>头像地址</td></tr>
+<tr><td>gender</td><td>TINYINT</td><td>—</td><td>是</td><td>0</td><td>性别：1男 2女 0未填</td></tr>
+<tr><td>age_range</td><td>VARCHAR(16)</td><td>—</td><td>是</td><td>—</td><td>年龄段，如 20-25</td></tr>
+<tr><td>city</td><td>VARCHAR(32)</td><td>—</td><td>是</td><td>—</td><td>常驻城市</td></tr>
+<tr><td>interest_tags</td><td>JSON</td><td>—</td><td>是</td><td>NULL</td><td>兴趣主题标签列表</td></tr>
+<tr><td>role</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;user&#x27;</td><td>全局角色：admin / user</td></tr>
+<tr><td>email_verified</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>邮箱是否已验证：0否 1是</td></tr>
+<tr><td>status</td><td>TINYINT</td><td>—</td><td>否</td><td>1</td><td>账号状态：1正常 0禁用</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+<tr><td>deleted</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>逻辑删除：0正常 1已删</td></tr>
+</tbody>
+</table>
+<h2>基础数据域</h2>
+<p class="body">基础数据域存放被其他表引用的静态数据。地点库是行程合理性检查计算跨度的数据来源，标签体系同时充当列表页的筛选维度，招募标签关联表负责多对多挂接。</p>
+<h3>place（地点库）</h3>
+<p class="body">真实景点基础数据（全国著名景点 400+ 条）。行程地点项可引用本表以获得经纬度与建议游玩时长，供行程合理性检查计算跨度。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>name</td><td>VARCHAR(64)</td><td>IDX</td><td>否</td><td>—</td><td>景点名称</td></tr>
+<tr><td>city</td><td>VARCHAR(32)</td><td>IDX</td><td>否</td><td>—</td><td>所属城市</td></tr>
+<tr><td>province</td><td>VARCHAR(32)</td><td>—</td><td>是</td><td>—</td><td>所属省份</td></tr>
+<tr><td>lng</td><td>DECIMAL(10,7)</td><td>—</td><td>是</td><td>NULL</td><td>经度，用于大圆距离计算</td></tr>
+<tr><td>lat</td><td>DECIMAL(10,7)</td><td>—</td><td>是</td><td>NULL</td><td>纬度，用于大圆距离计算</td></tr>
+<tr><td>place_type</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;spot&#x27;</td><td>类型：traffic/hotel/meal/spot/other</td></tr>
+<tr><td>duration_min</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>建议游玩时长（分钟），用于日程过满检查</td></tr>
+<tr><td>avg_cost</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>人均参考费用（元）</td></tr>
+<tr><td>description</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>简介</td></tr>
+<tr><td>tags</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>标签，逗号分隔</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>tag（标签）</h3>
+<p class="body">主题标签体系。既是招募发布时的多选标签，也是列表页 6 维度筛选之一的维度来源。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>name</td><td>VARCHAR(32)</td><td>UK</td><td>否</td><td>—</td><td>标签名称</td></tr>
+<tr><td>tag_type</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;theme&#x27;</td><td>分类：theme主题/place类型</td></tr>
+<tr><td>color</td><td>VARCHAR(16)</td><td>—</td><td>是</td><td>—</td><td>展示颜色</td></tr>
+<tr><td>sort_order</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>排序权重</td></tr>
+<tr><td>status</td><td>TINYINT</td><td>—</td><td>否</td><td>1</td><td>状态：1启用 0停用</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+</tbody>
+</table>
+<h3>recruit_tag（招募标签关联）</h3>
+<p class="body">招募与标签的多对多关联表。一条招募可挂多个主题标签。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>tag_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>标签标识，关联 tag.id</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+</tbody>
+</table>
+<h2>招募域</h2>
+<p class="body">招募域的核心表一张。普通招募与探索式招募共用此表，通过类型字段区分；探索式的目的地、行程草案与封面在揭晓前不参与对外返回。</p>
+<h3>recruit（招募）</h3>
+<p class="body">系统核心业务对象。普通招募与探索式招募为两套独立表单；探索式的目的地、行程草案、封面在揭晓前不可对外可见。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>owner_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>团主标识，关联 user.id，可转让</td></tr>
+<tr><td>recruit_type</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;normal&#x27;</td><td>类型：normal普通/explore探索式</td></tr>
+<tr><td>title</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>标题。探索式不得含地名</td></tr>
+<tr><td>description</td><td>TEXT</td><td>—</td><td>是</td><td>—</td><td>描述文案</td></tr>
+<tr><td>cover_url</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>封面图。探索式揭晓前不公开</td></tr>
+<tr><td>destination_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>目的地，关联 place.id。探索式存于私密区</td></tr>
+<tr><td>destination_visible</td><td>TINYINT</td><td>—</td><td>否</td><td>1</td><td>目的地是否对外可见。探索式未揭晓为 0</td></tr>
+<tr><td>draft_itinerary</td><td>JSON</td><td>—</td><td>是</td><td>NULL</td><td>行程草案快照。探索式未揭晓整体不可见</td></tr>
+<tr><td>draft_visible</td><td>TINYINT</td><td>—</td><td>否</td><td>1</td><td>行程草案是否对外可见</td></tr>
+<tr><td>budget_min</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>预算下限（元/人）</td></tr>
+<tr><td>budget_max</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>预算上限（元/人）</td></tr>
+<tr><td>budget_desc</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>费用说明：是否含交通住宿、如何分摊</td></tr>
+<tr><td>days</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>天数，与起止日期一致</td></tr>
+<tr><td>start_date</td><td>DATE</td><td>—</td><td>否</td><td>—</td><td>出发日期</td></tr>
+<tr><td>end_date</td><td>DATE</td><td>—</td><td>否</td><td>—</td><td>结束日期，不早于出发日期</td></tr>
+<tr><td>recruit_deadline</td><td>DATETIME</td><td>—</td><td>否</td><td>—</td><td>招募截止时间，早于出发日期</td></tr>
+<tr><td>quota</td><td>INT</td><td>—</td><td>否</td><td>—</td><td>名额，正式成员数不得超过此值</td></tr>
+<tr><td>backup_confirm_hours</td><td>INT</td><td>—</td><td>否</td><td>24</td><td>递补确认时限（小时），取值 6–72</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;draft&#x27;</td><td>招募状态，8 态</td></tr>
+<tr><td>gender_req</td><td>VARCHAR(16)</td><td>—</td><td>是</td><td>—</td><td>同行要求：性别偏好，可空为不限制</td></tr>
+<tr><td>age_req</td><td>VARCHAR(16)</td><td>—</td><td>是</td><td>—</td><td>同行要求：年龄段，可空为不限制</td></tr>
+<tr><td>fitness_req</td><td>VARCHAR(16)</td><td>—</td><td>是</td><td>—</td><td>同行要求：体力要求，可空为不限制</td></tr>
+<tr><td>revealed</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>探索式是否已揭晓：0否 1是</td></tr>
+<tr><td>reveal_time</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>揭晓时刻</td></tr>
+<tr><td>reveal_log</td><td>JSON</td><td>—</td><td>是</td><td>NULL</td><td>揭晓日志：操作人与时刻</td></tr>
+<tr><td>view_count</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>浏览次数</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+<tr><td>deleted</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>逻辑删除：0正常 1已删</td></tr>
+</tbody>
+</table>
+<h2>成员域</h2>
+<p class="body">成员域三张表构成完整的组队流程。报名申请承载申请理由与审批结果，成员表统一表示团主、正式成员与候补三种身份，候补队列记录顺位与递补确认状态。</p>
+<h3>application（报名申请）</h3>
+<p class="body">报名记录。必填申请理由，选填同行偏好补充。审批通过时若名额已满则置为候补中并进入候补队列。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>申请人标识，关联 user.id</td></tr>
+<tr><td>reason</td><td>VARCHAR(500)</td><td>—</td><td>否</td><td>—</td><td>申请理由（必填，50 字内）</td></tr>
+<tr><td>extra_pref</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>同行偏好补充（选填）</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;pending&#x27;</td><td>申请状态，6 态</td></tr>
+<tr><td>decided_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>审批时刻</td></tr>
+<tr><td>decided_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>审批人，关联 user.id</td></tr>
+<tr><td>reject_reason</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>拒绝理由，随通知发给申请人</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>申请时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>member（成员）</h3>
+<p class="body">正式成员与候补的统一载体。member_role != 'backup' 即为正式成员，是名额判定（正式成员数不超过 quota）的唯一依据。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>成员标识，关联 user.id</td></tr>
+<tr><td>member_role</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;member&#x27;</td><td>成员角色：owner团主/member正式成员/backup候补</td></tr>
+<tr><td>joined_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>加入时间</td></tr>
+<tr><td>left_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>退出时间</td></tr>
+<tr><td>exit_type</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;none&#x27;</td><td>退出类型，4 态</td></tr>
+<tr><td>left_reason</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>退出原因。按 exit_type 决定是否公开</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>waitlist（候补队列）</h3>
+<p class="body">候补排序与递补状态机。按申请时间排序产生 queue_no；名额释放时通知队首，在 backup_confirm_hours 内未确认则顺延下一位。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>候补用户标识，关联 user.id</td></tr>
+<tr><td>application_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>对应申请记录，关联 application.id</td></tr>
+<tr><td>queue_no</td><td>INT</td><td>—</td><td>否</td><td>—</td><td>候补顺位，按申请时间升序分配</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;waiting&#x27;</td><td>候补状态，5 态</td></tr>
+<tr><td>notify_time</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>递补通知发出时刻</td></tr>
+<tr><td>expire_time</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>确认截止时刻</td></tr>
+<tr><td>confirmed_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>确认时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>入队时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h2>行程域</h2>
+<p class="body">行程域五张表支撑多人协作编辑。行程与行程天构成按天编排的骨架，行程地点项存放 6 个字段的地点信息，行程版本表以只追加方式保存历史快照，编辑锁表以双键唯一约束支撑时段级并发控制。</p>
+<h3>trip（行程）</h3>
+<p class="body">成团时创建。草案成为初始版本，或只建空的按天结构。锁定后转只读，解锁仅团主操作并生成新版本。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>UK</td><td>否</td><td>—</td><td>来源招募标识，关联 recruit.id，一团一行</td></tr>
+<tr><td>title</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>行程标题</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;not_started&#x27;</td><td>行程状态，5 态</td></tr>
+<tr><td>version_seq</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>当前版本号，每次保存递增</td></tr>
+<tr><td>current_version_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>当前版本，关联 trip_version.id</td></tr>
+<tr><td>locked_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>锁定时刻</td></tr>
+<tr><td>locked_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>锁定操作人，关联 user.id</td></tr>
+<tr><td>started_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>开始时刻</td></tr>
+<tr><td>ended_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>结束时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>trip_day（行程天）</h3>
+<p class="body">按天编排的载体。天数可增删但至少保留 1 天。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>day_index</td><td>INT</td><td>—</td><td>否</td><td>—</td><td>第几天，从 1 起</td></tr>
+<tr><td>title</td><td>VARCHAR(64)</td><td>—</td><td>是</td><td>—</td><td>当天标题，如 Day1 桂林市区</td></tr>
+<tr><td>remark</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>当天备注</td></tr>
+<tr><td>sort_order</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>排序</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>trip_item（行程地点项）</h3>
+<p class="body">行程中的一个地点。item_type 是行程合理性检查的规则输入，start_time/end_time 是编辑锁时段键的来源。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>day_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>所属天标识，关联 trip_day.id</td></tr>
+<tr><td>place_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>关联地点库。为空表示自由输入，无法参与跨度检查</td></tr>
+<tr><td>name</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>地点名称</td></tr>
+<tr><td>item_type</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;other&#x27;</td><td>类型：traffic/hotel/meal/spot/other</td></tr>
+<tr><td>start_time</td><td>TIME</td><td>—</td><td>是</td><td>NULL</td><td>开始时间，与 end_time 共同构成编辑锁时段键</td></tr>
+<tr><td>end_time</td><td>TIME</td><td>—</td><td>是</td><td>NULL</td><td>结束时间，不早于 start_time</td></tr>
+<tr><td>remark</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>备注：门票、注意事项</td></tr>
+<tr><td>cost</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>预估费用（元）</td></tr>
+<tr><td>sort_order</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>当日内排序，由拖拽维护</td></tr>
+<tr><td>source</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;custom&#x27;</td><td>来源：library地点库/custom自由输入</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>trip_version（行程版本）</h3>
+<p class="body">只追加的版本快照表。永不 UPDATE、绝不 DELETE。回滚以旧版本生成新版本，历史一条不少。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>version_no</td><td>INT</td><td>—</td><td>否</td><td>—</td><td>版本号，自 1 起递增</td></tr>
+<tr><td>snapshot</td><td>JSON</td><td>—</td><td>否</td><td>—</td><td>整份行程快照：天数与地点项</td></tr>
+<tr><td>editor_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>编辑人标识，关联 user.id</td></tr>
+<tr><td>editor_name</td><td>VARCHAR(32)</td><td>—</td><td>否</td><td>—</td><td>编辑人昵称，冗余留痕</td></tr>
+<tr><td>change_summary</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>变更摘要，一句话</td></tr>
+<tr><td>change_detail</td><td>JSON</td><td>—</td><td>是</td><td>NULL</td><td>改动条目清单：新增/修改/删除，供并排对比</td></tr>
+<tr><td>rollback_from</td><td>INT</td><td>—</td><td>是</td><td>NULL</td><td>若本版本由回滚生成，指向被回滚的源版本号</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>保存时刻</td></tr>
+</tbody>
+</table>
+<h3>edit_lock（编辑锁）</h3>
+<p class="body">双键编辑锁：同一 (trip_id, day_id, time_slot) 只允许一条有效锁。TTL 5 分钟，前端每 30 秒心跳续期。过期采用读取时判断加抢锁时顺手清理，不依赖定时任务。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>day_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>天标识，关联 trip_day.id</td></tr>
+<tr><td>time_slot</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>—</td><td>时段键，如 09:00-11:00</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>持锁者标识，关联 user.id</td></tr>
+<tr><td>lock_time</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>加锁时刻</td></tr>
+<tr><td>expire_time</td><td>DATETIME</td><td>—</td><td>否</td><td>—</td><td>过期时刻，锁时间加 5 分钟</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h2>协作域</h2>
+<p class="body">协作域覆盖争议裁决与行前准备两条辅助链路。投票主表记录发起、批准、进行与结果确认的完整状态机，投票选项与投票记录分别保存候选地点与选票，准备清单条目表支持认领制与指派制并存。</p>
+<h3>vote（投票）</h3>
+<p class="body">争议地点投票。团主或正式成员均可发起，成员发起需团主批准。投票期间只公示已投人数，各选项票数截止后揭晓。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>day_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>冲突时段所属天标识，关联 trip_day.id</td></tr>
+<tr><td>initiator_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>投票发起人，关联 user.id</td></tr>
+<tr><td>need_approval</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>是否需要团主批准：成员发起为 1</td></tr>
+<tr><td>approval_status</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;none&#x27;</td><td>批准状态，4 态</td></tr>
+<tr><td>approved_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>批准人，关联 user.id</td></tr>
+<tr><td>approved_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>批准时刻</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;voting&#x27;</td><td>投票状态，5 态</td></tr>
+<tr><td>majority_rule</td><td>VARCHAR(32)</td><td>—</td><td>否</td><td>&#x27;relative_plurality&#x27;</td><td>多数规则：相对多数</td></tr>
+<tr><td>tie_rule</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>&#x27;invalid&#x27;</td><td>平票规则：不生效/团主直接决定</td></tr>
+<tr><td>result_option_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>胜出的候选地点，关联 vote_option.id</td></tr>
+<tr><td>deadline</td><td>DATETIME</td><td>—</td><td>否</td><td>—</td><td>截止时刻，须晚于发起时刻</td></tr>
+<tr><td>confirmed_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>确认生效人，关联 user.id</td></tr>
+<tr><td>confirmed_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>确认生效时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>发起时刻</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h3>vote_option（投票候选地点）</h3>
+<p class="body">一次投票的两个以上候选地点，均来自地点库。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>vote_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>投票标识，关联 vote.id</td></tr>
+<tr><td>place_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>关联地点库</td></tr>
+<tr><td>name</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>候选地点名称</td></tr>
+<tr><td>remark</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>候选说明</td></tr>
+<tr><td>vote_count</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>得票数，截止前不对外展示</td></tr>
+<tr><td>sort_order</td><td>INT</td><td>—</td><td>否</td><td>0</td><td>展示顺序</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+</tbody>
+</table>
+<h3>vote_ballot（投票记录）</h3>
+<p class="body">一人一票，投票记录全程留存以备审计。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>vote_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>投票标识，关联 vote.id</td></tr>
+<tr><td>option_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>所选候选，关联 vote_option.id</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>投票人，关联 user.id</td></tr>
+<tr><td>voted_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>投票时刻</td></tr>
+</tbody>
+</table>
+<h3>checklist_item（准备清单条目）</h3>
+<p class="body">行前准备任务。支持开放认领（先到先得）与团主指派两种模式。完成不需团主确认，团主只看进度。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>name</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>条目名称，如 租帐篷</td></tr>
+<tr><td>category</td><td>VARCHAR(32)</td><td>—</td><td>是</td><td>—</td><td>分类：装备/证件/药品/其他</td></tr>
+<tr><td>assign_mode</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;claim&#x27;</td><td>负责人确定方式：claim认领/assign指派</td></tr>
+<tr><td>assignee_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>负责人，关联 user.id。指派制下为指定人</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;unclaimed&#x27;</td><td>状态，3 态</td></tr>
+<tr><td>deadline</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>截止时刻</td></tr>
+<tr><td>claimed_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>认领时刻</td></tr>
+<tr><td>done_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>完成时刻</td></tr>
+<tr><td>created_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>创建人，关联 user.id</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+<tr><td>updated_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP ON UPDATE</td><td>更新时间</td></tr>
+</tbody>
+</table>
+<h2>流程域</h2>
+<p class="body">流程域两张表承载需要他人同意的流程。回滚申请表让普通成员申请回滚到指定版本并由团主裁决，团主转让申请表要求受让人确认同意后完成发起人身份移交。</p>
+<h3>rollback_request（回滚申请）</h3>
+<p class="body">普通成员申请回滚到指定版本，须团主同意或驳回。申请 48 小时过期。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>trip_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>行程标识，关联 trip.id</td></tr>
+<tr><td>version_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>目标版本，关联 trip_version.id</td></tr>
+<tr><td>requester_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>申请人，关联 user.id</td></tr>
+<tr><td>reason</td><td>VARCHAR(255)</td><td>—</td><td>否</td><td>—</td><td>申请理由</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;pending&#x27;</td><td>状态：pending/approved/rejected</td></tr>
+<tr><td>decided_by</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>处理人，关联 user.id</td></tr>
+<tr><td>decided_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>处理时刻</td></tr>
+<tr><td>reject_reason</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>驳回理由</td></tr>
+<tr><td>expire_at</td><td>DATETIME</td><td>—</td><td>否</td><td>—</td><td>申请过期时刻，发起后 48 小时</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>申请时刻</td></tr>
+</tbody>
+</table>
+<h3>transfer_request（团主转让申请）</h3>
+<p class="body">团主将发起人身份转让给正式成员。须被让人同意，原团主降为普通成员但保留编辑权与投票权。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>from_user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>转让人，关联 user.id</td></tr>
+<tr><td>to_user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>受让人，关联 user.id</td></tr>
+<tr><td>status</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>&#x27;pending&#x27;</td><td>状态：pending/accepted/rejected</td></tr>
+<tr><td>responded_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>响应时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>发起时刻</td></tr>
+</tbody>
+</table>
+<h2>支撑域</h2>
+<p class="body">支撑域五张表不直接参与核心业务流转，而是提供可追溯性与参考。通知表承载 16 类站内提醒，AI 建议表保存大模型输出并等待用户确认，操作日志与履约记录构成审计与信用两条记录线，收藏表保存用户的招募收藏。</p>
+<h3>notification（通知）</h3>
+<p class="body">站内通知，覆盖 16 类业务事件。版本变更类折叠为「行程有更新」。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>接收人，关联 user.id</td></tr>
+<tr><td>notify_type</td><td>VARCHAR(32)</td><td>IDX</td><td>否</td><td>—</td><td>事件类型，16 态</td></tr>
+<tr><td>title</td><td>VARCHAR(100)</td><td>—</td><td>否</td><td>—</td><td>标题</td></tr>
+<tr><td>content</td><td>VARCHAR(500)</td><td>—</td><td>是</td><td>—</td><td>正文</td></tr>
+<tr><td>related_type</td><td>VARCHAR(32)</td><td>—</td><td>是</td><td>—</td><td>关联对象类型，如 recruit/trip/vote</td></tr>
+<tr><td>related_id</td><td>BIGINT UNSIGNED</td><td>—</td><td>是</td><td>NULL</td><td>关联对象标识</td></tr>
+<tr><td>is_read</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>是否已读：0否 1是</td></tr>
+<tr><td>read_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>已读时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时刻</td></tr>
+</tbody>
+</table>
+<h3>ai_suggestion（AI 建议）</h3>
+<p class="body">AI 输出的落库位置。用户确认后才写入业务表，未确认的业务表零变化。调用失败时降级，不阻断核心流程。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>发起用户，关联 user.id</td></tr>
+<tr><td>biz_type</td><td>VARCHAR(32)</td><td>IDX</td><td>否</td><td>—</td><td>业务类型，3 态</td></tr>
+<tr><td>biz_id</td><td>BIGINT UNSIGNED</td><td>—</td><td>是</td><td>NULL</td><td>关联业务对象标识</td></tr>
+<tr><td>content</td><td>JSON</td><td>—</td><td>否</td><td>—</td><td>建议内容，如 3 个风格候选</td></tr>
+<tr><td>adopted</td><td>TINYINT</td><td>—</td><td>否</td><td>0</td><td>是否已被用户采用：0否 1是</td></tr>
+<tr><td>adopted_at</td><td>DATETIME</td><td>—</td><td>是</td><td>NULL</td><td>采用时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>生成时刻</td></tr>
+</tbody>
+</table>
+<h3>operation_log（操作日志）</h3>
+<p class="body">关键操作留痕，含揭晓、回滚、投票确认等需审计的动作。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>是</td><td>NULL</td><td>操作人，关联 user.id</td></tr>
+<tr><td>action</td><td>VARCHAR(64)</td><td>IDX</td><td>否</td><td>—</td><td>操作标识，如 RECRUIT_REVEAL</td></tr>
+<tr><td>target_type</td><td>VARCHAR(32)</td><td>—</td><td>是</td><td>—</td><td>对象类型</td></tr>
+<tr><td>target_id</td><td>BIGINT UNSIGNED</td><td>—</td><td>是</td><td>NULL</td><td>对象标识</td></tr>
+<tr><td>detail</td><td>JSON</td><td>—</td><td>是</td><td>NULL</td><td>操作明细</td></tr>
+<tr><td>ip</td><td>VARCHAR(45)</td><td>—</td><td>是</td><td>—</td><td>来源 IP</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>操作时刻</td></tr>
+</tbody>
+</table>
+<h3>fulfillment_record（履约记录）</h3>
+<p class="body">按事件自动生成，作为信用参考。remark 仅团主可见；信用以事实描述呈现，不折算为积分。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>当事人，关联 user.id</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>关联招募，关联 recruit.id</td></tr>
+<tr><td>event_type</td><td>VARCHAR(16)</td><td>IDX</td><td>否</td><td>—</td><td>事件类型，5 态</td></tr>
+<tr><td>result_tag</td><td>VARCHAR(16)</td><td>—</td><td>否</td><td>—</td><td>结果标记，3 态</td></tr>
+<tr><td>remark</td><td>VARCHAR(255)</td><td>—</td><td>是</td><td>—</td><td>备注，仅团主可见</td></tr>
+<tr><td>occurred_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>发生时刻</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>创建时间</td></tr>
+</tbody>
+</table>
+<h3>favorite（收藏）</h3>
+<p class="body">用户收藏的招募。探索式未揭晓的收藏项仍显示脱敏态。</p>
+<table class="data">
+<thead><tr><th>字段</th><th>类型</th><th>键</th><th>空</th><th>默认值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>id</td><td>BIGINT UNSIGNED</td><td>PK</td><td>否</td><td>AUTO_INCREMENT</td><td>主键</td></tr>
+<tr><td>user_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>用户标识，关联 user.id</td></tr>
+<tr><td>recruit_id</td><td>BIGINT UNSIGNED</td><td>FK</td><td>否</td><td>—</td><td>招募标识，关联 recruit.id</td></tr>
+<tr><td>created_at</td><td>DATETIME</td><td>—</td><td>否</td><td>CURRENT_TIMESTAMP</td><td>收藏时间</td></tr>
+</tbody>
+</table>
+<h1 id="s4">四、关系清单</h1>
+<p class="body">全部 39 条关系如下。「外键」列指明该关系在目标表上对应的字段。</p>
+<table class="data">
+<thead><tr><th>源表</th><th>目标表</th><th>基数</th><th>关系</th><th>外键字段</th></tr></thead>
+<tbody>
+<tr><td>user</td><td>recruit</td><td>1:N</td><td>发布</td><td>owner_id</td></tr>
+<tr><td>user</td><td>application</td><td>1:N</td><td>提交报名</td><td>user_id</td></tr>
+<tr><td>user</td><td>member</td><td>1:N</td><td>加入</td><td>user_id</td></tr>
+<tr><td>user</td><td>notification</td><td>1:N</td><td>接收</td><td>user_id</td></tr>
+<tr><td>user</td><td>favorite</td><td>1:N</td><td>收藏</td><td>user_id</td></tr>
+<tr><td>user</td><td>fulfillment_record</td><td>1:N</td><td>产生</td><td>user_id</td></tr>
+<tr><td>user</td><td>ai_suggestion</td><td>1:N</td><td>发起</td><td>user_id</td></tr>
+<tr><td>user</td><td>vote</td><td>1:N</td><td>发起投票</td><td>initiator_id</td></tr>
+<tr><td>user</td><td>vote_ballot</td><td>1:N</td><td>投票</td><td>user_id</td></tr>
+<tr><td>user</td><td>edit_lock</td><td>1:N</td><td>持锁</td><td>user_id</td></tr>
+<tr><td>user</td><td>checklist_item</td><td>1:N</td><td>认领</td><td>assignee_id</td></tr>
+<tr><td>recruit</td><td>recruit_tag</td><td>1:N</td><td>挂标签</td><td>recruit_id</td></tr>
+<tr><td>tag</td><td>recruit_tag</td><td>1:N</td><td>被引用</td><td>tag_id</td></tr>
+<tr><td>recruit</td><td>application</td><td>1:N</td><td>收到申请</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>member</td><td>1:N</td><td>拥有成员</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>waitlist</td><td>1:N</td><td>候补队列</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>trip</td><td>1:1</td><td>成团生成</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>favorite</td><td>1:N</td><td>被收藏</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>transfer_request</td><td>1:N</td><td>转让申请</td><td>recruit_id</td></tr>
+<tr><td>recruit</td><td>fulfillment_record</td><td>1:N</td><td>履约来源</td><td>recruit_id</td></tr>
+<tr><td>place</td><td>recruit</td><td>1:N</td><td>目的地</td><td>destination_id</td></tr>
+<tr><td>place</td><td>trip_item</td><td>1:N</td><td>被引用</td><td>place_id</td></tr>
+<tr><td>place</td><td>vote_option</td><td>1:N</td><td>候选来源</td><td>place_id</td></tr>
+<tr><td>application</td><td>waitlist</td><td>1:1</td><td>进入候补</td><td>application_id</td></tr>
+<tr><td>application</td><td>member</td><td>1:1</td><td>转为成员</td><td>user_id</td></tr>
+<tr><td>trip</td><td>trip_day</td><td>1:N</td><td>按天编排</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>trip_item</td><td>1:N</td><td>包含地点</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>trip_version</td><td>1:N</td><td>版本历史</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>edit_lock</td><td>1:N</td><td>编辑锁</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>vote</td><td>1:N</td><td>争议投票</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>checklist_item</td><td>1:N</td><td>准备清单</td><td>trip_id</td></tr>
+<tr><td>trip</td><td>rollback_request</td><td>1:N</td><td>回滚申请</td><td>trip_id</td></tr>
+<tr><td>trip_day</td><td>trip_item</td><td>1:N</td><td>包含地点</td><td>day_id</td></tr>
+<tr><td>trip_day</td><td>edit_lock</td><td>1:N</td><td>锁定粒度</td><td>day_id</td></tr>
+<tr><td>trip_day</td><td>vote</td><td>1:N</td><td>冲突时段</td><td>day_id</td></tr>
+<tr><td>vote</td><td>vote_option</td><td>1:N</td><td>候选地点</td><td>vote_id</td></tr>
+<tr><td>vote</td><td>vote_ballot</td><td>1:N</td><td>选票</td><td>vote_id</td></tr>
+<tr><td>vote_option</td><td>vote_ballot</td><td>1:N</td><td>得票</td><td>option_id</td></tr>
+<tr><td>trip_version</td><td>rollback_request</td><td>1:N</td><td>被回滚到</td><td>version_id</td></tr>
+</tbody>
+</table>
+<h1 id="s5">五、完整性约束设计</h1>
+<p class="body">数据库的完整性约束分为唯一约束与检查约束两层。唯一约束承担「同一对象不得重复」的语义，是名额并发控制、编辑锁双键粒度与一人一票的直接保障；检查约束把业务规则下沉到数据库层，使数据合法性不依赖单一的应用层校验。</p>
+<h2 id="s5-1">（一）唯一约束</h2>
+<p class="body">全部 9 项唯一约束及其设计意图如下。其中前四项直接支撑本课题的三个核心机制。</p>
+<table class="data">
+<thead><tr><th>约束名</th><th>字段组合</th><th>设计意图</th></tr></thead>
+<tbody>
+<tr><td>member.uk_member_recruit_user</td><td>recruit_id、user_id</td><td>防重复报名。同一用户对同一招募只能有一条成员记录，这是名额控制不超卖的第一道防线</td></tr>
+<tr><td>application.uk_app_recruit_user</td><td>recruit_id、user_id</td><td>同一用户对同一招募只能提交一条有效申请</td></tr>
+<tr><td>waitlist.uk_waitlist_recruit_user</td><td>recruit_id、user_id</td><td>同一用户在同一招募的候补队列中只占一个位置</td></tr>
+<tr><td>edit_lock.uk_lock_slot</td><td>trip_id、day_id、time_slot</td><td>编辑锁双键唯一。同一行程同一天同一时段只允许一条锁，直接支撑「单点编辑锁时段」</td></tr>
+<tr><td>trip_version.uk_ver_trip_no</td><td>trip_id、version_no</td><td>版本号在行程内唯一，回滚生成新版本不会覆盖历史</td></tr>
+<tr><td>vote_ballot.uk_ballot_vote_user</td><td>vote_id、user_id</td><td>一人一票，投票记录不可重复</td></tr>
+<tr><td>trip_day.uk_day_trip_index</td><td>trip_id、day_index</td><td>行程内天序号唯一</td></tr>
+<tr><td>recruit_tag.uk_recruit_tag</td><td>recruit_id、tag_id</td><td>招募与标签的关联不重复</td></tr>
+<tr><td>favorite.uk_fav_user_recruit</td><td>user_id、recruit_id</td><td>同一用户对同一招募只能收藏一次</td></tr>
+</tbody>
+</table>
+<h2 id="s5-2">（二）CHECK 约束</h2>
+<p class="body">共 8 项检查约束，全部经真实 MySQL 9.3 执行验证。毕设注意事项明确要求「有日期的要注意做限制，前后日期不能调换，不能时间过了还能选择」，本设计将日期先后关系、预算上下限、名额为正、递补时限区间等规则统一下沉至数据库层，与前端的日期组件禁选构成前后端双重校验。</p>
+<table class="data">
+<thead><tr><th>所属表</th><th>约束名</th><th>条件</th><th>业务含义</th></tr></thead>
+<tbody>
+<tr><td>recruit</td><td>chk_recruit_date</td><td>end_date ≥ start_date</td><td>结束日期不早于出发日期</td></tr>
+<tr><td>recruit</td><td>chk_recruit_deadline</td><td>recruit_deadline ≤ start_date</td><td>招募截止不晚于出发日期</td></tr>
+<tr><td>recruit</td><td>chk_recruit_budget</td><td>budget_max ≥ budget_min</td><td>预算上限不低于下限</td></tr>
+<tr><td>recruit</td><td>chk_recruit_quota</td><td>quota &gt; 0</td><td>名额为正整数</td></tr>
+<tr><td>recruit</td><td>chk_recruit_backup_hours</td><td>6 ≤ backup_confirm_hours ≤ 72</td><td>递补确认时限在 6 至 72 小时之间</td></tr>
+<tr><td>recruit</td><td>chk_recruit_days</td><td>days &gt; 0</td><td>天数为正整数</td></tr>
+<tr><td>trip_day</td><td>chk_day_index</td><td>day_index ≥ 1</td><td>天序号从 1 起</td></tr>
+<tr><td>trip_item</td><td>chk_item_time</td><td>end_time ≥ start_time</td><td>地点项结束时间不早于开始时间</td></tr>
+<tr><td>trip_version</td><td>chk_version_no</td><td>version_no ≥ 1</td><td>版本号从 1 起递增</td></tr>
+<tr><td>vote</td><td>chk_vote_deadline</td><td>deadline ＞ created_at</td><td>投票截止时间晚于发起时刻</td></tr>
+<tr><td>edit_lock</td><td>chk_lock_expire</td><td>expire_time ＞ lock_time</td><td>锁过期时刻晚于加锁时刻</td></tr>
+<tr><td>waitlist</td><td>chk_waitlist_queue</td><td>queue_no ≥ 1</td><td>候补顺位从 1 起</td></tr>
+</tbody>
+</table>
+<h1 id="s6">六、枚举取值</h1>
+<p class="body">全部枚举型字段的取值与含义如下。取值以 VARCHAR 存储并在列注释中标注含义。</p>
+<h2>user.role</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>admin</td><td>管理员</td></tr>
+<tr><td>user</td><td>普通用户</td></tr>
+</tbody>
+</table>
+<h2>user.gender</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>男</td></tr>
+<tr><td>2</td><td>女</td></tr>
+<tr><td>0</td><td>未填写</td></tr>
+</tbody>
+</table>
+<h2>user.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>正常</td></tr>
+<tr><td>0</td><td>已禁用</td></tr>
+</tbody>
+</table>
+<h2>recruit.recruit_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>normal</td><td>普通招募</td></tr>
+<tr><td>explore</td><td>探索式招募</td></tr>
+</tbody>
+</table>
+<h2>recruit.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>draft</td><td>草稿</td></tr>
+<tr><td>pending</td><td>待审核</td></tr>
+<tr><td>recruiting</td><td>招募中</td></tr>
+<tr><td>waiting</td><td>待成团</td></tr>
+<tr><td>formed</td><td>已成团</td></tr>
+<tr><td>finished</td><td>已结束</td></tr>
+<tr><td>failed</td><td>已流团</td></tr>
+<tr><td>cancelled</td><td>已取消</td></tr>
+</tbody>
+</table>
+<h2>trip.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>not_started</td><td>未开始</td></tr>
+<tr><td>co_building</td><td>共建中</td></tr>
+<tr><td>locked</td><td>已确认锁定</td></tr>
+<tr><td>ongoing</td><td>进行中</td></tr>
+<tr><td>ended</td><td>已结束</td></tr>
+</tbody>
+</table>
+<h2>member.member_role</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>owner</td><td>团主</td></tr>
+<tr><td>member</td><td>正式成员</td></tr>
+<tr><td>backup</td><td>候补</td></tr>
+</tbody>
+</table>
+<h2>member.exit_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>none</td><td>未退出</td></tr>
+<tr><td>volunteer</td><td>主动退出</td></tr>
+<tr><td>approved</td><td>发起人同意退出</td></tr>
+<tr><td>special</td><td>锁定后特批退出</td></tr>
+</tbody>
+</table>
+<h2>application.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>pending</td><td>待审核</td></tr>
+<tr><td>approved</td><td>已通过</td></tr>
+<tr><td>rejected</td><td>已拒绝</td></tr>
+<tr><td>backup</td><td>候补中</td></tr>
+<tr><td>exited</td><td>已退出</td></tr>
+<tr><td>withdrawn</td><td>已撤回</td></tr>
+</tbody>
+</table>
+<h2>waitlist.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>waiting</td><td>排队中</td></tr>
+<tr><td>notified</td><td>已通知待确认</td></tr>
+<tr><td>confirmed</td><td>已确认</td></tr>
+<tr><td>expired</td><td>已超时顺延</td></tr>
+<tr><td>promoted</td><td>已递补</td></tr>
+</tbody>
+</table>
+<h2>vote.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>pending_approval</td><td>待团主批准</td></tr>
+<tr><td>voting</td><td>投票中</td></tr>
+<tr><td>closed</td><td>已截止</td></tr>
+<tr><td>effective</td><td>已生效</td></tr>
+<tr><td>invalid</td><td>已失效</td></tr>
+</tbody>
+</table>
+<h2>vote.approval_status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>none</td><td>无需批准</td></tr>
+<tr><td>pending</td><td>待批准</td></tr>
+<tr><td>approved</td><td>已批准</td></tr>
+<tr><td>rejected</td><td>已驳回</td></tr>
+</tbody>
+</table>
+<h2>vote.tie_rule</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>invalid</td><td>平票不生效</td></tr>
+<tr><td>owner_decides</td><td>团主直接决定</td></tr>
+</tbody>
+</table>
+<h2>checklist_item.assign_mode</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>claim</td><td>开放认领</td></tr>
+<tr><td>assign</td><td>指派</td></tr>
+</tbody>
+</table>
+<h2>checklist_item.status</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>unclaimed</td><td>待认领</td></tr>
+<tr><td>claimed</td><td>已认领</td></tr>
+<tr><td>done</td><td>已完成</td></tr>
+</tbody>
+</table>
+<h2>trip_item.item_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>traffic</td><td>交通</td></tr>
+<tr><td>hotel</td><td>住宿</td></tr>
+<tr><td>meal</td><td>餐饮</td></tr>
+<tr><td>spot</td><td>景点</td></tr>
+<tr><td>other</td><td>其他</td></tr>
+</tbody>
+</table>
+<h2>trip_item.source</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>library</td><td>来自地点库</td></tr>
+<tr><td>custom</td><td>自由输入</td></tr>
+</tbody>
+</table>
+<h2>ai_suggestion.biz_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>recruit_copy</td><td>招募文案</td></tr>
+<tr><td>recruit_tag</td><td>标签建议</td></tr>
+<tr><td>trip_check</td><td>行程合理性检查</td></tr>
+</tbody>
+</table>
+<h2>fulfillment_record.event_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>pass</td><td>报名通过</td></tr>
+<tr><td>exit</td><td>退出</td></tr>
+<tr><td>formed</td><td>成团</td></tr>
+<tr><td>finished</td><td>行程完成</td></tr>
+<tr><td>special_exit</td><td>特批退出</td></tr>
+</tbody>
+</table>
+<h2>fulfillment_record.result_tag</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>done</td><td>完成</td></tr>
+<tr><td>quit</td><td>中途退出</td></tr>
+<tr><td>breach</td><td>违约退出</td></tr>
+</tbody>
+</table>
+<h2>notification.notify_type</h2>
+<table class="data">
+<thead><tr><th>取值</th><th>含义</th></tr></thead>
+<tbody>
+<tr><td>apply_submitted</td><td>报名申请提交</td></tr>
+<tr><td>apply_approved</td><td>报名被批准</td></tr>
+<tr><td>apply_rejected</td><td>报名被拒绝</td></tr>
+<tr><td>backup_promoted</td><td>候补递补</td></tr>
+<tr><td>backup_confirmed</td><td>候补转正</td></tr>
+<tr><td>backup_skipped</td><td>候补顺延</td></tr>
+<tr><td>member_quit</td><td>成员退出</td></tr>
+<tr><td>seat_vacated</td><td>空缺产生</td></tr>
+<tr><td>destination_revealed</td><td>目的地揭晓</td></tr>
+<tr><td>trip_updated</td><td>行程版本变更</td></tr>
+<tr><td>vote_started</td><td>投票发起</td></tr>
+<tr><td>vote_closing</td><td>投票即将截止</td></tr>
+<tr><td>vote_result</td><td>投票结果</td></tr>
+<tr><td>checklist_claimed</td><td>清单条目被认领</td></tr>
+<tr><td>checklist_due</td><td>清单即将到期</td></tr>
+<tr><td>checklist_overdue</td><td>清单已到期</td></tr>
+</tbody>
+</table>
+<h1 id="s7">七、数据库层验证结果</h1>
+<p class="body">建表脚本与全部约束均在真实 MySQL 9.3 实例上执行验证，而非仅作纸面推演。验证内容与结果如下。</p>
+<table class="data">
+  <thead><tr><th>验证项</th><th>方法</th><th>结果</th></tr></thead>
+  <tbody>
+    <tr><td>建表脚本可执行性</td><td>在 MySQL 9.3 实例上执行完整建表脚本</td><td>执行成功，24 张表全部建立</td></tr>
+    <tr><td>索引与唯一约束</td><td>查询 information_schema 统计</td><td>9 个唯一约束、27 个普通索引全部落地</td></tr>
+    <tr><td>库字符集</td><td>查询 information_schema.schemata</td><td>utf8mb4 与 utf8mb4_general_ci</td></tr>
+    <tr><td>唯一约束实际行为</td><td>重复插入相同键值组合</td><td>成员、编辑锁、投票记录、版本号四项均被正确拒绝，且被拒数据确认未落库</td></tr>
+    <tr><td>编辑锁双键粒度</td><td>同一行程同一天的不同时段分别加锁</td><td>两名成员可同时持有不同时间段的锁，实测锁表 2 行，验证「单点编辑锁时段、整体重排锁整天」可行</td></tr>
+    <tr><td>检查约束实际行为</td><td>构造 8 类非法数据与 1 类合法数据</td><td>非法数据 8 项全部被拒，合法数据 1 项放行，表中仅存 1 行</td></tr>
+  </tbody>
+</table>
+<p class="callout">&nbsp;&nbsp;唯一约束与检查约束共同构成数据库层的完整性防线。应用层仍保留同样的校验逻辑并给出友好提示，两层职责不同：应用层负责交互体验，数据库层负责数据底线，即使应用层被绕过也不会写入非法数据。</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# ============================================================
+# 主配置文件（可提交入库，不含任何密钥）
+# 密钥与数据库口令在 application-local.yml（已被 .gitignore 排除）
+# ============================================================
+spring:
+  application:
+    name: travel-server
+  profiles:
+    active: local
+  jackson:
+    time-zone: Asia/Shanghai
+
+server:
+  port: 8080
+
+mybatis-plus:
+  configuration:
+    # 下划线字段映射为驼峰属性
+    map-underscore-to-camel-case: true
+    # 开发期打印 SQL 便于调试；生产可关闭
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+# JWT 配置：secret 与有效期走环境变量占位，默认值仅用于本地开发
+jwt:
+  secret: ${JWT_SECRET:travel-bishe-default-secret-key-for-jwt-hs256-0123456789}
+  expire-days: ${JWT_EXPIRE_DAYS:7}

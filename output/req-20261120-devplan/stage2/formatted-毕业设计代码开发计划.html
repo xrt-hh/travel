@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>毕业设计代码开发计划</title>
+<style>
+:root {
+  --fs-h1: 17pt;
+  --fs-h2: 14pt;
+  --fs-h3: 12.5pt;
+  --fs-body: 12pt;
+  --fs-small: 10.5pt;
+  --fs-cover-title: 26pt;
+  --fs-cover-subtitle: 14pt;
+  --ff-heading: "微软雅黑";
+  --ff-body: "宋体";
+  --lh-body: 1.6;
+  --lh-heading: 1.4;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #1F4E79;
+  --color-text: #212121;
+  --color-muted: #5A5A5A;
+  --color-border: #C9D2DB;
+  --color-bg: #F1F6FB;
+  --color-callout-bg: #EEF4FB;
+  --color-warn-bg: #FDF4E8;
+  --color-warn-border: #BA7517;
+  --color-danger-bg: #FCEBEB;
+  --color-danger-border: #A32D2D;
+  --color-invert: #FFFFFF;
+  --color-row-alt: #F7FAFC;
+  --spacing-paragraph: 0.6em;
+  --spacing-block: 1em;
+  --spacing-section: 1.7em;
+  --page-content-width: 15.6cm;
+}
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+p.body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-paragraph);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-section) 0 var(--spacing-block);
+  text-align: left;
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 0.5em;
+  text-align: left;
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 0.4em;
+  text-align: left;
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0 0 var(--spacing-paragraph);
+  padding-left: 2.2em;
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: justify;
+  margin-bottom: 0.25em;
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  margin: 0 0 var(--spacing-block);
+}
+table.data th {
+  background: var(--color-primary);
+  color: var(--color-invert);
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  padding: 5px 7px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+table.data td {
+  padding: 5px 7px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+table.data tbody tr:nth-child(even) td { background: var(--color-row-alt); }
+p.callout {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-callout-bg);
+  padding: 8px 11px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-block);
+}
+p.callout-warn {
+  border-left: 4px solid var(--color-warn-border);
+  background: var(--color-warn-bg);
+  padding: 8px 11px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-block);
+}
+p.callout-danger {
+  border-left: 4px solid var(--color-danger-border);
+  background: var(--color-danger-bg);
+  padding: 8px 11px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-block);
+}
+p.cover-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  line-height: 1.35;
+  margin: 0 0 0.5em;
+}
+p.cover-subtitle {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-subtitle);
+  color: var(--color-muted);
+  text-align: center;
+  margin: 0 0 2.3em;
+}
+p.cover-meta {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+  text-align: center;
+  margin: 0.3em 0;
+}
+p.toc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  margin: 0 0 1em;
+}
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin-bottom: 0.4em;
+}
+.toc-list ol { padding-left: 1.7em; margin-top: 0.4em; }
+.toc-list a { color: var(--color-text); text-decoration: none; }
+p.source-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 var(--spacing-block);
+}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p style="font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);text-align:center;margin:0 0 3.2em;">毕业设计（论文）开发规划</p>
+  <p class="cover-title">毕业设计代码开发计划</p>
+  <p class="cover-subtitle">基于 SpringBoot+Vue 的主题旅行社交与行程共建平台的设计与实现</p>
+  <p class="cover-meta">编制日期：2026 年 11 月 20 日</p>
+  <p class="cover-meta">任务粒度：57 项可跟踪任务 · 开发合计 230 小时</p>
+  <p class="cover-meta">关键路径：P0 → P1 → P2 → P3（占开发总量 76%）</p>
+  <p class="cover-meta">中期检查：2027 年 3 月 5 日　｜　答辩：2027 年 5 月 15 日</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目 录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">一、项目目标与范围</a>
+      <ol>
+        <li><a href="#section-1-1">（一）项目目标</a></li>
+        <li><a href="#section-1-2">（二）范围边界</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-2">二、技术栈与环境约束</a>
+      <ol>
+        <li><a href="#section-2-1">（一）选定技术栈</a></li>
+        <li><a href="#section-2-2">（二）环境约束</a></li>
+        <li><a href="#section-2-3">（三）可复用资产</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-3">三、关键假设</a></li>
+    <li><a href="#section-4">四、功能模块拆分与工时分布</a>
+      <ol>
+        <li><a href="#section-4-1">（一）阶段工时汇总</a></li>
+        <li><a href="#section-4-2">（二）关键任务粒度</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-5">五、核心数据结构与接口设计</a>
+      <ol>
+        <li><a href="#section-5-1">（一）实体关系总览</a></li>
+        <li><a href="#section-5-2">（二）关键表设计要点</a></li>
+        <li><a href="#section-5-3">（三）API 接口设计</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-6">六、开发阶段与里程碑</a>
+      <ol>
+        <li><a href="#section-6-1">（一）总体排布</a></li>
+        <li><a href="#section-6-2">（二）阶段准入条件</a></li>
+        <li><a href="#section-6-3">（三）关键路径</a></li>
+        <li><a href="#section-6-4">（四）可并行事项</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-7">七、任务优先级与依赖链</a>
+      <ol>
+        <li><a href="#section-7-1">（一）优先级分层</a></li>
+        <li><a href="#section-7-2">（二）依赖链</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-8">八、测试策略与验收标准</a>
+      <ol>
+        <li><a href="#section-8-1">（一）测试层次</a></li>
+        <li><a href="#section-8-2">（二）十项验收用例</a></li>
+        <li><a href="#section-8-3">（三）附加质量门禁</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-9">九、主要风险与应对</a></li>
+    <li><a href="#section-10">十、交付物清单</a>
+      <ol>
+        <li><a href="#section-10-1">（一）任务书要求的六项交付物</a></li>
+        <li><a href="#section-10-2">（二）过程与辅助交付物</a></li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1">一、项目目标与范围</h1>
+
+<h2 id="section-1-1">（一）项目目标</h2>
+
+<p class="body">交付一个可运行、可演示、可写论文的主题旅行社交与行程共建平台，覆盖从「发起招募 → 组队成团 → 行程共建 → 履约沉淀」的完整链路，并以三个机制类模块作为技术深度支撑。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>深档机制</th><th>论文技术论断</th><th>可验证证据</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>名额并发控制</td><td>用数据库事务与唯一约束保证并发场景下名额不超卖</td><td>名额为 1 时 100 并发请求，恰好 1 人进正式成员、99 人进候补</td></tr>
+    <tr><td>版本回滚与双键编辑锁</td><td>锁粒度与业务操作粒度对齐——单点编辑锁时段、整体重排锁整天；回滚以旧版本生成新版本且不删历史</td><td>锁冲突与超时释放用例；回滚后版本链完整、diff 可见</td></tr>
+    <tr><td>探索式揭晓</td><td>揭晓时点受控、权限可查、留痕可审计</td><td>揭晓日志；流团不揭晓；普通与探索式两套表单</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-1-2">（二）范围边界</h2>
+
+<p class="body">在范围内的功能域包括 F1 账号与身份、F2 招募发布（普通与探索式双表单）、F3 招募发现与筛选、F4 报名审批与名额控制、F5 成员与退出、F6 行程共建、F7 版本与编辑锁与投票、F8 行前准备清单、F9 通知提醒、F10 信用与履约、F11 AI 辅助、F12 后台管理。</p>
+
+<p class="body">明确不做的功能项如下。论文中需写明理由，这构成严谨性加分项而非减分项。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>不做项</th><th>理由</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>成员移除（踢人）</td><td>避免引入成员资格争议处理逻辑；退出采用双方协商与团主确认</td></tr>
+    <tr><td>信用积分与准入门槛</td><td>数字无法解释，且评分标准本身即争议点；履约记录定位为「参考」而非「裁决」</td></tr>
+    <tr><td>通知偏好设置</td><td>16 类事件中绝大多数必须知晓，唯一可关项本就不该关</td></tr>
+    <tr><td>社交动态、私信、关注</td><td>「社交」重新定义为陌生人组队协同过程本身，不新建社区模块</td></tr>
+    <tr><td>目的地候选池 AI 推荐</td><td>探索式目的地由团主自行指定，避免随机目的地与预算严重不符</td></tr>
+    <tr><td>真实短信推送</td><td>需实名加签名与模板审核并计费，答辩现场风险高；改用站内通知</td></tr>
+    <tr><td>真实地图 API 路网距离</td><td>引入外部服务削弱系统自包含性与可复现性；用本地 haversine 算直线距离</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-2">二、技术栈与环境约束</h1>
+
+<h2 id="section-2-1">（一）选定技术栈</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>层次</th><th>选定</th><th>版本</th><th>备注</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>后端框架</td><td>Spring Boot</td><td>3.x</td><td>全新项目无迁移成本，可用 JDK 21</td></tr>
+    <tr><td>JDK</td><td>OpenJDK</td><td>21.0.7（本机已装）</td><td>Spring Boot 3.x 要求 17 以上</td></tr>
+    <tr><td>构建</td><td>Maven</td><td>3.9.9（本机已装）</td><td>任务书指定</td></tr>
+    <tr><td>ORM</td><td>MyBatis-Plus</td><td>3.5.5 以上</td><td>3.5.3.2 及以下对 MySQL 8 的 utf8mb4 排序规则有已知 bug</td></tr>
+    <tr><td>数据库</td><td>MySQL</td><td>9.3.0（本机已装）</td><td>建表显式 utf8mb4 与 utf8mb4_general_ci</td></tr>
+    <tr><td>前端</td><td>Vue 3 与 Vite</td><td>—</td><td>任务书仅写 Vue.js</td></tr>
+    <tr><td>界面与状态</td><td>Element Plus 与 Pinia</td><td>—</td><td>Vue 3 生态主流组合</td></tr>
+    <tr><td>认证</td><td>JWT</td><td>—</td><td>复用既有项目 JwtUtil 与 JwtInterceptor 模式</td></tr>
+    <tr><td>序列化</td><td>Jackson</td><td>—</td><td>Spring Boot 3 默认集成，用于行程版本快照</td></tr>
+    <tr><td>AI 供应商</td><td>DeepSeek</td><td>OpenAI 兼容接口</td><td>国内直连、免实名审核、有免费额度</td></tr>
+    <tr><td>工程结构</td><td>单仓库双工程 server 与 web</td><td>—</td><td>前后端分离指部署分离</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-2-2">（二）环境约束</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>约束</th><th>应对</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>C 盘仅剩约 7.8GB</td><td>Maven 本地仓库置于 D:\maven-repo；npm 缓存置于 D:\npm-cache；项目本体置于 D:\WorkBuddy\旅行毕设</td></tr>
+    <tr><td>前后端跨域</td><td>开发期用 Vite proxy；生产期后端配 CORS 白名单</td></tr>
+    <tr><td>数据库口令不在本机</td><td>MySQL 账号口令用环境变量占位，不入库</td></tr>
+    <tr><td>密钥零容忍</td><td>AI 密钥、SMTP 授权码、数据库口令全部以环境变量占位，本地配置文件由 .gitignore 排除</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-2-3">（三）可复用资产</h2>
+
+<p class="body">既有项目 campus-market 二手交易后台采用 Spring Boot 加 MyBatis-Plus 加 JWT 加 PageHelper 加事务注解的三层架构，共 4766 行代码。其中可直接复用的部分为：统一响应体包装、JWT 工具与拦截器、分页插件配置、全局异常处理、Controller 与 Service 与 Mapper 分层范式，以及站内消息模块（消息实体、未读数接口、前端消息页三件套）——后者可直接作为 F9 通知模块的模板。</p>
+
+<h1 id="section-3">三、关键假设</h1>
+
+<p class="body">信息不足处按下列假设推进，标注需确认的项目须在对应阶段开始前向导师核实。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>编号</th><th>假设</th><th>依据</th><th>若不成立的影响</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A1</td><td>每周可投入开发 8 至 15 小时，取规划基线 13 小时每周</td><td>用户 2026-11-19 确认</td><td>排期整体后移，触发 3/5 止损点</td></tr>
+    <tr><td>A2</td><td>2026 年 12 月至 2027 年 3 月期间，秋招面试占用不超过每周 4 小时</td><td>未知</td><td>需下调同期开发投入至 9 小时每周</td></tr>
+    <tr><td>A3</td><td>中期检查要求可运行系统与阶段报告，不要求当场演示</td><td>任务书未写明交付形态，需确认</td><td>若要求论文初稿，需从 P3 抽出约 20 小时给写作</td></tr>
+    <tr><td>A4</td><td>2026-12-20 前完成开题报告，可直接由任务书五栏扩写而不需重新构思</td><td>任务书已定稿，开题报告结构与其对齐</td><td>需额外 6 至 10 小时构思时间</td></tr>
+    <tr><td>A5</td><td>地点库 400 条按分省分批、优先一线景点录入，单条 3 至 5 分钟</td><td>手工录入经验估计</td><td>工时超支，压缩为 200 条核心景点</td></tr>
+    <tr><td>A6</td><td>地点经纬度按公开资料填大致值，不必精确到分，但必须真实存在</td><td>毕设注意事项要求系统内容真实</td><td>需逐条核对，工作量翻倍</td></tr>
+    <tr><td>A7</td><td>DeepSeek 接口密钥与个人邮箱 SMTP 授权码在 2026-11-30 前申请到位</td><td>需确认</td><td>AI 功能降级为本地规则模板，邮箱改为伪验证</td></tr>
+    <tr><td>A8</td><td>答辩采用本地双机演示加录屏兜底</td><td>用户 2026-11-19 确认</td><td>若要求公网可访问，需额外部署与域名配置</td></tr>
+    <tr><td>A9</td><td>探索式封面可上传，审核通过后仍不公开，揭晓时才展示</td><td>用户 2026-11-19 确认</td><td>需补建系统通用封面图库</td></tr>
+    <tr><td>A10</td><td>单人开发，无并行人力投入</td><td>用户独立完成毕设</td><td>若有同伴，地点录入与前端可并行压缩约 30 小时</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-4">四、功能模块拆分与工时分布</h1>
+
+<h2 id="section-4-1">（一）阶段工时汇总</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>阶段</th><th>名称</th><th>任务数</th><th>工时</th><th>深度档</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P0</td><td>地基与数据库</td><td>9</td><td>33h</td><td>深</td></tr>
+    <tr><td>P1</td><td>招募链路</td><td>11</td><td>50h</td><td>深（F2）加浅（F1、F3）</td></tr>
+    <tr><td>P2</td><td>报名审批与名额控制</td><td>7</td><td>33h</td><td>深</td></tr>
+    <tr><td>P3</td><td>行程共建与版本锁投票</td><td>13</td><td>58h</td><td>深</td></tr>
+    <tr><td>P4</td><td>清单、通知、信用、AI</td><td>7</td><td>33h</td><td>中</td></tr>
+    <tr><td>P5</td><td>后台管理</td><td>6</td><td>23h</td><td>中</td></tr>
+    <tr><td>P6</td><td>集成、种子数据、演示固化</td><td>4</td><td>22h</td><td>—</td></tr>
+    <tr><td>—</td><td>开发合计</td><td>57</td><td>230h</td><td>—</td></tr>
+    <tr><td>—</td><td>地点库录入 400 条（并行，可穿插）</td><td>—</td><td>25h</td><td>—</td></tr>
+    <tr><td>—</td><td>毕业论文写作（并行）</td><td>—</td><td>60h</td><td>—</td></tr>
+    <tr><td>—</td><td>总投入</td><td>—</td><td>约 315h</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-4-2">（二）关键任务粒度</h2>
+
+<p class="body">任务粒度控制在 2 至 8 小时，均标注依赖关系，可直接进入任务管理系统跟踪。</p>
+
+<h3>1. P0 地基与数据库（33 小时，9 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T0.1</td><td>建 server 工程骨架（Spring Boot 3.3 加 MP 3.5.5 加 Lombok）</td><td>3h</td><td>—</td></tr>
+    <tr><td>T0.2</td><td>建 web 工程骨架（Vite 加 Vue3 加 Element Plus 加 Pinia 加 Axios）</td><td>4h</td><td>—</td></tr>
+    <tr><td>T0.3</td><td>统一响应体与全局异常处理与错误码枚举</td><td>3h</td><td>T0.1</td></tr>
+    <tr><td>T0.4</td><td>JWT 工具与拦截器与用户上下文</td><td>3h</td><td>T0.1</td></tr>
+    <tr><td>T0.5</td><td>MP 配置：分页插件、自动填充、逻辑删除</td><td>2h</td><td>T0.1</td></tr>
+    <tr><td>T0.6</td><td>设计 24 张表 ER 图（实体、属性、关系三要素齐全）</td><td>4h</td><td>—</td></tr>
+    <tr><td>T0.7</td><td>写建表 SQL 加索引加唯一约束</td><td>6h</td><td>T0.6</td></tr>
+    <tr><td>T0.8</td><td>Vite proxy 加跨域加环境变量文件加 .gitignore</td><td>3h</td><td>T0.2</td></tr>
+    <tr><td>T0.9</td><td>MySQL 账号申请加 D 盘 Maven 与 npm 缓存配置</td><td>2h</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h3>2. P1 招募链路（50 小时，11 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T1.1</td><td>注册、登录、个人资料 6 字段 CRUD</td><td>5h</td><td>T0.3、T0.4</td></tr>
+    <tr><td>T1.2</td><td>邮箱验证（真实验证码加未验证限制）</td><td>3h</td><td>T1.1、A7</td></tr>
+    <tr><td>T1.3</td><td>密码强度校验加手机号验证码找回密码</td><td>2h</td><td>T1.1</td></tr>
+    <tr><td>T1.4</td><td>地点库表加搜索接口（按名称、城市、类型）</td><td>4h</td><td>T0.7</td></tr>
+    <tr><td>T1.5</td><td>招募发布接口，两套表单分别为普通与探索式</td><td>6h</td><td>T1.1、T1.4</td></tr>
+    <tr><td>T1.6</td><td>探索式脱敏拦截器，覆盖目的地、草案、封面三处</td><td>5h</td><td>T1.5</td></tr>
+    <tr><td>T1.7</td><td>草稿、提交审核、驳回重提、取消招募</td><td>4h</td><td>T1.5</td></tr>
+    <tr><td>T1.8</td><td>列表接口：6 维度筛选加 3 种排序加搜索（不搜目的地）</td><td>5h</td><td>T1.5、T1.6</td></tr>
+    <tr><td>T1.9</td><td>收藏功能</td><td>2h</td><td>T1.5</td></tr>
+    <tr><td>T1.10</td><td>前端：发布页（两套表单加行程草案编辑器）</td><td>7h</td><td>T1.5</td></tr>
+    <tr><td>T1.11</td><td>前端：列表页（筛选器加排序加卡片）加详情页（三段式）</td><td>7h</td><td>T1.8</td></tr>
+  </tbody>
+</table>
+
+<h3>3. P2 报名审批与名额控制（33 小时，7 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T2.1</td><td>报名申请接口（必填理由加选填补充）</td><td>3h</td><td>T1.5</td></tr>
+    <tr><td>T2.2</td><td>审批接口（通过、拒绝附理由）加申请状态机</td><td>3h</td><td>T2.1</td></tr>
+    <tr><td>T2.3</td><td>名额控制核心：事务加行锁加唯一索引</td><td>6h</td><td>T2.2</td></tr>
+    <tr><td>T2.4</td><td>候补队列：入队、按申请时间排序、名额满时按钮不禁用</td><td>3h</td><td>T2.3</td></tr>
+    <tr><td>T2.5</td><td>递补：通知加时限内确认（6 至 72 小时）加超时顺延（懒触发）</td><td>4h</td><td>T2.4</td></tr>
+    <tr><td>T2.6</td><td>成员列表：空缺占位卡加原因分层公开加中性转正表述</td><td>3h</td><td>T2.2</td></tr>
+    <tr><td>T2.7</td><td>前端：申请页加审批页加候补队列页</td><td>7h</td><td>T2.2、T2.4</td></tr>
+    <tr><td>T2.8</td><td>并发测试：100 并发抢 1 名额断言</td><td>4h</td><td>T2.3</td></tr>
+  </tbody>
+</table>
+
+<h3>4. P3 行程共建与版本锁投票（58 小时，13 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T3.1</td><td>行程初始化（草案转首版或空按天结构）加按天编排</td><td>5h</td><td>T2.2</td></tr>
+    <tr><td>T3.2</td><td>地点项 CRUD（6 字段）加拖拽排序加序号持久化</td><td>6h</td><td>T3.1</td></tr>
+    <tr><td>T3.3</td><td>地点库选择器加自由输入（未关联时提示无法判断跨度）</td><td>3h</td><td>T3.2、T1.4</td></tr>
+    <tr><td>T3.4</td><td>版本快照：每次保存追加版本表（JSON 加编辑人加摘要）</td><td>4h</td><td>T3.2</td></tr>
+    <tr><td>T3.5</td><td>编辑锁：双键加五分钟存活期加心跳续期加过期懒清理</td><td>6h</td><td>T3.2</td></tr>
+    <tr><td>T3.6</td><td>时段级只读反馈加倒计时本地递减加保存时过期兜底校验</td><td>4h</td><td>T3.5</td></tr>
+    <tr><td>T3.7</td><td>版本历史列表加并排差异后端（对齐列表加字段级标记）</td><td>5h</td><td>T3.4</td></tr>
+    <tr><td>T3.8</td><td>回滚申请流程（成员申请加团主同意或驳回加 48 小时过期）</td><td>4h</td><td>T3.7</td></tr>
+    <tr><td>T3.9</td><td>投票发起（成员发起需团主批准）加候选地点录入</td><td>4h</td><td>T3.1</td></tr>
+    <tr><td>T3.10</td><td>投票进行：时段冻结加仅公示已投人数（票数截止后揭晓）</td><td>4h</td><td>T3.9</td></tr>
+    <tr><td>T3.11</td><td>投票结果：相对多数加平票不生效加发起人确认写入加生成新版本</td><td>5h</td><td>T3.10</td></tr>
+    <tr><td>T3.12</td><td>前端：行程编辑页（按天分组卡片流加拖拽加时段只读）</td><td>8h</td><td>T3.2、T3.5</td></tr>
+    <tr><td>T3.13</td><td>前端：版本历史页（并排对比加字段级高亮）</td><td>6h</td><td>T3.7</td></tr>
+  </tbody>
+</table>
+
+<h3>5. P4 清单、通知、信用、AI（33 小时，7 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T4.1</td><td>准备清单：条目加认领制加指派制加先到先得</td><td>5h</td><td>T3.1</td></tr>
+    <tr><td>T4.2</td><td>清单提醒（截止前 24 小时与当天，懒触发）加完成流转（不需团主确认）</td><td>3h</td><td>T4.1</td></tr>
+    <tr><td>T4.3</td><td>站内通知：16 类事件分发加未读徽标加版本变更折叠</td><td>6h</td><td>T0.4</td></tr>
+    <tr><td>T4.4</td><td>履约记录自动生成（5 类事件）加信用事实描述聚合</td><td>4h</td><td>T2.6</td></tr>
+    <tr><td>T4.5</td><td>AI 文案生成（3 风格候选加标识）加标签建议</td><td>5h</td><td>T1.5、A7</td></tr>
+    <tr><td>T4.6</td><td>行程合理性检查规则引擎（日程过满、跨度大、时段冲突）加条目打标</td><td>6h</td><td>T3.2、T4.5</td></tr>
+    <tr><td>T4.7</td><td>前端：清单页加通知中心加成员档案卡</td><td>4h</td><td>T4.1、T4.3</td></tr>
+  </tbody>
+</table>
+
+<h3>6. P5 后台管理（23 小时，6 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T5.1</td><td>管理员登录加独立权限拦截</td><td>3h</td><td>T0.4</td></tr>
+    <tr><td>T5.2</td><td>招募审核（只审形式项：字段空、敏感词、封面合规）加驳回理由</td><td>3h</td><td>T5.1、T1.7</td></tr>
+    <tr><td>T5.3</td><td>用户管理（查看加禁用，不做删除、改资料、重置密码）</td><td>3h</td><td>T5.1</td></tr>
+    <tr><td>T5.4</td><td>数据统计：三率口径加热门标签前十加活跃用户前十加状态分布</td><td>6h</td><td>T1.8、T2.6</td></tr>
+    <tr><td>T5.5</td><td>统计明细表加 CSV 导出</td><td>2h</td><td>T5.4</td></tr>
+    <tr><td>T5.6</td><td>前端：后台三页（审核、用户、统计图表）</td><td>6h</td><td>T5.2、T5.3、T5.4</td></tr>
+  </tbody>
+</table>
+
+<h3>7. P6 集成、种子数据、演示固化（22 小时，4 项）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>ID</th><th>任务</th><th>工时</th><th>依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T6.1</td><td>种子数据：15 至 20 用户、15 至 20 招募（普通与探索式混合）、3 至 5 成团行程，覆盖全部状态</td><td>8h</td><td>T5.4</td></tr>
+    <tr><td>T6.2</td><td>端到端联调：全流程走查加修复加敏感词词库接入</td><td>8h</td><td>全部</td></tr>
+    <tr><td>T6.3</td><td>演示数据包加一键启动脚本（4 月 15 日前必须固化）</td><td>4h</td><td>T6.2</td></tr>
+    <tr><td>T6.4</td><td>3 分钟演示录屏制作</td><td>2h</td><td>T6.2</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-5">五、核心数据结构与接口设计</h1>
+
+<h2 id="section-5-1">（一）实体关系总览</h2>
+
+<p class="body">系统共 24 张表，涵盖任务书列定的 17 张核心表，另加 7 张支撑表（地点库、招募标签关联、投票候选地点、投票记录、收藏、回滚申请、团主转让申请）。实体关系如下：用户表是唯一的身份主体，团主身份挂在招募表上，正式成员与候补挂在成员表上。招募表向下派生报名申请、成员、行程三层；行程表向下派生行程天、地点项、版本三类；投票独立于行程但关联到具体冲突时段。地点库供行程地点项引用，同时支撑行程合理性检查的跨度判定。AI 建议表作为旁路，只写草稿，用户确认后才写入业务表。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>表组</th><th>表</th><th>职责</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>身份</td><td>user</td><td>用户主体，含角色、资料 6 字段、邮箱验证状态</td></tr>
+    <tr><td>基础数据</td><td>place、tag、recruit_tag</td><td>地点库（真实景点 400 条）、标签及其关联</td></tr>
+    <tr><td>招募</td><td>recruit</td><td>招募主体，含类型、两套表单字段、8 种状态、揭晓标记</td></tr>
+    <tr><td>成员</td><td>application、member、waitlist</td><td>报名申请、成员（三种角色）、候补队列</td></tr>
+    <tr><td>行程</td><td>trip、trip_day、trip_item、trip_version、edit_lock</td><td>行程主体、按天编排、地点项、只追加版本、编辑锁</td></tr>
+    <tr><td>协作</td><td>vote、vote_option、vote_ballot、checklist_item</td><td>投票及其选项与选票、准备清单</td></tr>
+    <tr><td>流程</td><td>rollback_request、transfer_request</td><td>回滚申请、团主转让申请</td></tr>
+    <tr><td>支撑</td><td>notification、ai_suggestion、operation_log、fulfillment_record、favorite</td><td>16 类通知、AI 建议草稿、操作日志、履约记录、收藏</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-5-2">（二）关键表设计要点</h2>
+
+<p class="body">本节说明四张承担核心业务语义的表的设计要点，其余表按标准字段与索引规则处理，详见第四章任务 T0.7。</p>
+
+<h3>1. recruit 招募（核心表）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>字段</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>id</td><td>主键</td></tr>
+    <tr><td>owner_id</td><td>团主，可转让</td></tr>
+    <tr><td>recruit_type</td><td>枚举：普通、探索式</td></tr>
+    <tr><td>title</td><td>探索式标题不得含地名</td></tr>
+    <tr><td>destination_id</td><td>探索式存于私密区，未揭晓前接口脱敏</td></tr>
+    <tr><td>draft_itinerary</td><td>行程草案；探索式未揭晓时整体不可见</td></tr>
+    <tr><td>cover_url</td><td>探索式在揭晓后才对外展示</td></tr>
+    <tr><td>budget_min、budget_max</td><td>预算区间；探索式只公开预算</td></tr>
+    <tr><td>days、start_date、end_date</td><td>天数与起止日期，需做前后校验</td></tr>
+    <tr><td>recruit_deadline</td><td>招募截止时间，与出发日期做前后校验</td></tr>
+    <tr><td>quota</td><td>名额</td></tr>
+    <tr><td>backup_confirm_hours</td><td>递补确认时限 6 至 72 小时，默认 24</td></tr>
+    <tr><td>status</td><td>枚举 8 态：草稿、待审核、招募中、待成团、已成团、已结束、已流团、已取消</td></tr>
+    <tr><td>gender_req、age_req、fitness_req</td><td>同行要求三项，可空表示不限制</td></tr>
+    <tr><td>revealed、reveal_time</td><td>探索式揭晓标记与揭晓时刻</td></tr>
+  </tbody>
+</table>
+
+<p class="callout">&nbsp;&nbsp;索引与约束要点：成员表对（招募标识，用户标识）建唯一索引防重复报名；招募表对（状态，招募截止时间）与（招募类型，状态）建索引；行程版本表只允许插入，永不更新与删除；编辑锁表对（行程标识，天标识，时段）建唯一索引，保证同键仅一条有效锁。</p>
+
+<h3>2. member 成员</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>字段</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>member_role</td><td>枚举：团主、正式成员、候补。正式成员的判定条件为角色不等于候补</td></tr>
+    <tr><td>joined_at、left_at</td><td>加入与退出时刻</td></tr>
+    <tr><td>exit_type</td><td>枚举：无、主动退出、发起人同意、特批退出，决定原因是否公开</td></tr>
+    <tr><td>left_reason</td><td>主动与同意退出时对全体成员公开；特批退出仅团主可见</td></tr>
+  </tbody>
+</table>
+
+<h3>3. trip_version 行程版本（只追加）</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>字段</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>version_no</td><td>递增序号</td></tr>
+    <tr><td>snapshot</td><td>JSON，整份行程快照（天与地点项）</td></tr>
+    <tr><td>editor_id、editor_name</td><td>编辑人</td></tr>
+    <tr><td>change_summary</td><td>一句话摘要，由前端填写</td></tr>
+    <tr><td>change_detail</td><td>JSON，改动条目清单（新增、修改、删除），供并排差异展示</td></tr>
+    <tr><td>rollback_from</td><td>可空，指向被回滚的源版本；回滚生成新版本，不删历史</td></tr>
+  </tbody>
+</table>
+
+<h3>4. vote 投票</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>字段</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>initiator_id</td><td>投票发起人，可为团主或正式成员</td></tr>
+    <tr><td>need_approval、approval_status</td><td>成员发起需团主批准；团主发起无需批准</td></tr>
+    <tr><td>status</td><td>枚举：待批准、投票中、已截止、已生效、已失效</td></tr>
+    <tr><td>majority_rule</td><td>固定为相对多数</td></tr>
+    <tr><td>tie_rule</td><td>枚举：不生效、团主决定。成员发起平票则不生效；团主发起平票可由团主直接决定</td></tr>
+    <tr><td>result_option_id</td><td>胜出的候选地点</td></tr>
+    <tr><td>deadline</td><td>截止时间，前后端双重校验</td></tr>
+    <tr><td>confirmed_by、confirmed_at</td><td>投票发起人确认写入的时刻</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-5-3">（三）API 接口设计</h2>
+
+<p class="body">统一约定：RESTful 风格，路径前缀为 /api；统一响应体为 code、message、data 三字段，复用 campus-market 范式；认证采用请求头携带 Bearer 令牌；分页参数为 pageNum 与 pageSize；所有写接口执行日期前后校验与过期不可选规则。</p>
+
+<h3>1. 账号与用户</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>POST</td><td>/auth/register</td><td>手机号加密码加验证码注册</td><td>游客</td></tr>
+    <tr><td>POST</td><td>/auth/login</td><td>手机号加密码登录，返回令牌</td><td>游客</td></tr>
+    <tr><td>POST</td><td>/auth/email/code</td><td>发送邮箱验证码</td><td>游客</td></tr>
+    <tr><td>POST</td><td>/auth/email/verify</td><td>校验邮箱验证码</td><td>登录</td></tr>
+    <tr><td>POST</td><td>/auth/password/forgot</td><td>手机号验证码找回密码</td><td>游客</td></tr>
+    <tr><td>GET</td><td>/user/profile</td><td>获取个人资料 6 字段</td><td>登录</td></tr>
+    <tr><td>PUT</td><td>/user/profile</td><td>修改个人资料</td><td>登录</td></tr>
+    <tr><td>PUT</td><td>/user/password</td><td>修改密码（需旧密码加强度校验）</td><td>登录</td></tr>
+  </tbody>
+</table>
+
+<h3>2. 招募</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET</td><td>/recruit/list</td><td>列表：6 维度筛选加 3 排序加搜索（不搜目的地）</td><td>游客</td></tr>
+    <tr><td>GET</td><td>/recruit/{id}</td><td>详情三段式；探索式未揭晓自动脱敏</td><td>游客</td></tr>
+    <tr><td>POST</td><td>/recruit</td><td>创建（草稿或直接提交）</td><td>登录</td></tr>
+    <tr><td>PUT</td><td>/recruit/{id}</td><td>编辑</td><td>团主</td></tr>
+    <tr><td>DELETE</td><td>/recruit/{id}</td><td>删除草稿</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/recruit/{id}/submit</td><td>提交审核</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/recruit/{id}/cancel</td><td>取消招募（申请记录保留为已取消）</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/recruit/{id}/favorite</td><td>收藏</td><td>登录</td></tr>
+    <tr><td>DELETE</td><td>/recruit/{id}/favorite</td><td>取消收藏</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/recruit/favorites</td><td>我的收藏</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/recruit/mine</td><td>我发布的</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/place/search</td><td>地点库搜索（名称、城市、类型）</td><td>登录</td></tr>
+    <tr><td>POST</td><td>/ai/copywriting</td><td>AI 文案 3 候选（写建议表，用户确认后写入）</td><td>登录</td></tr>
+    <tr><td>POST</td><td>/ai/tags</td><td>AI 标签建议</td><td>登录</td></tr>
+  </tbody>
+</table>
+
+<h3>3. 报名与审批</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>POST</td><td>/recruit/{id}/apply</td><td>报名（必填理由加选填补充）</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/recruit/{id}/applications</td><td>申请列表（资料卡加留言加信用事实描述）</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/application/{id}/approve</td><td>审批通过（事务加悲观锁加唯一约束）</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/application/{id}/reject</td><td>拒绝（附理由）</td><td>团主</td></tr>
+    <tr><td>GET</td><td>/application/mine</td><td>我的申请</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/recruit/{id}/members</td><td>成员列表（含空缺占位卡）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/recruit/{id}/transfer</td><td>发起团主转让</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/transfer/{id}/accept</td><td>同意受让</td><td>正式成员</td></tr>
+    <tr><td>POST</td><td>/member/{id}/quit</td><td>申请退出</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/quit/{id}/approve</td><td>同意退出（触发递补）</td><td>团主</td></tr>
+  </tbody>
+</table>
+
+<h3>4. 行程共建</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET</td><td>/trip/{id}</td><td>行程详情</td><td>成员或候补（只读）</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/day</td><td>新增天</td><td>成员</td></tr>
+    <tr><td>PUT</td><td>/trip/{id}/day/{dayId}</td><td>修改天</td><td>成员</td></tr>
+    <tr><td>DELETE</td><td>/trip/{id}/day/{dayId}</td><td>删除天（至少保留 1 天）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/item</td><td>新增地点项（6 字段）</td><td>成员</td></tr>
+    <tr><td>PUT</td><td>/trip/{id}/item/{itemId}</td><td>修改地点项</td><td>成员</td></tr>
+    <tr><td>DELETE</td><td>/trip/{id}/item/{itemId}</td><td>删除地点项</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/items/reorder</td><td>拖拽排序（序号持久化）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/lock</td><td>获取编辑锁（天标识加时段）</td><td>成员</td></tr>
+    <tr><td>PUT</td><td>/trip/{id}/lock/{lockId}</td><td>心跳续期</td><td>持锁者</td></tr>
+    <tr><td>DELETE</td><td>/trip/{id}/lock/{lockId}</td><td>释放锁</td><td>持锁者</td></tr>
+    <tr><td>GET</td><td>/trip/{id}/locks?dayId=</td><td>查询某天各时段占用情况</td><td>成员</td></tr>
+    <tr><td>GET</td><td>/trip/{id}/versions</td><td>版本历史列表</td><td>成员</td></tr>
+    <tr><td>GET</td><td>/trip/{id}/versions/{v1}/diff</td><td>并排差异（字段级标记）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/version/{versionId}/rollback-request</td><td>提交回滚申请</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/rollback/{id}/approve</td><td>同意回滚</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/rollback/{id}/reject</td><td>驳回回滚（附理由）</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/vote</td><td>发起投票（成员发起需团主批准）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/vote/{id}/approve</td><td>团主批准成员发起的投票</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/vote/{id}/ballot</td><td>投票（截止前；不公示各选项票数）</td><td>成员</td></tr>
+    <tr><td>POST</td><td>/vote/{id}/confirm</td><td>发起人确认结果写入行程（生成新版本）</td><td>投票发起人</td></tr>
+    <tr><td>GET</td><td>/trip/{id}/check</td><td>合理性检查（规则引擎，返回条目级标记）</td><td>成员</td></tr>
+  </tbody>
+</table>
+
+<h3>5. 清单、通知、信用与后台</h3>
+
+<table class="data">
+  <thead>
+    <tr><th>方法</th><th>路径</th><th>说明</th><th>权限</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>GET</td><td>/trip/{id}/checklist</td><td>准备清单</td><td>正式成员</td></tr>
+    <tr><td>POST</td><td>/trip/{id}/checklist</td><td>新增条目（认领制或指派制）</td><td>团主</td></tr>
+    <tr><td>POST</td><td>/checklist/{id}/claim</td><td>认领（先到先得）</td><td>正式成员</td></tr>
+    <tr><td>DELETE</td><td>/checklist/{id}/claim</td><td>放弃认领</td><td>认领者</td></tr>
+    <tr><td>POST</td><td>/checklist/{id}/complete</td><td>标记完成（不需团主确认）</td><td>认领者</td></tr>
+    <tr><td>GET</td><td>/notification/list</td><td>通知列表（16 类）</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/notification/unread-count</td><td>未读数</td><td>登录</td></tr>
+    <tr><td>PUT</td><td>/notification/{id}/read</td><td>标记已读</td><td>登录</td></tr>
+    <tr><td>GET</td><td>/user/{id}/credit</td><td>信用事实描述（发起人视角）</td><td>团主</td></tr>
+    <tr><td>GET</td><td>/user/me/fulfillment</td><td>我的履约记录</td><td>登录</td></tr>
+    <tr><td>POST</td><td>/admin/login</td><td>管理员登录</td><td>游客</td></tr>
+    <tr><td>GET</td><td>/admin/recruit/pending</td><td>待审核列表</td><td>管理员</td></tr>
+    <tr><td>POST</td><td>/admin/recruit/{id}/approve</td><td>审核通过（形式项）</td><td>管理员</td></tr>
+    <tr><td>POST</td><td>/admin/recruit/{id}/reject</td><td>审核驳回（附具体原因）</td><td>管理员</td></tr>
+    <tr><td>GET</td><td>/admin/user/list</td><td>用户列表</td><td>管理员</td></tr>
+    <tr><td>POST</td><td>/admin/user/{id}/ban</td><td>禁用用户</td><td>管理员</td></tr>
+    <tr><td>GET</td><td>/admin/stats/overview</td><td>三率加热门标签加活跃用户加状态分布</td><td>管理员</td></tr>
+    <tr><td>GET</td><td>/admin/stats/recruits</td><td>明细表（可导出 CSV）</td><td>管理员</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-6">六、开发阶段与里程碑</h1>
+
+<h2 id="section-6-1">（一）总体排布</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>阶段</th><th>起止</th><th>周期</th><th>工时</th><th>强度</th><th>交付成果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P0 地基与数据库</td><td>11/20 至 12/06</td><td>2.3 周</td><td>33h</td><td>14.4</td><td>双工程可启动；24 张表建表脚本与 ER 图；统一响应体与鉴权</td></tr>
+    <tr><td>P1 招募链路</td><td>12/07 至 01/03</td><td>3.9 周</td><td>50h</td><td>13.0</td><td>注册登录加两套招募表单加探索式脱敏加列表筛选详情；开题报告完成</td></tr>
+    <tr><td>P2 报名审批与名额控制</td><td>01/04 至 01/24</td><td>2.9 周</td><td>33h</td><td>11.5</td><td>报名审批加名额并发控制加候补递补加并发测试通过</td></tr>
+    <tr><td>P3 行程与版本锁投票</td><td>01/25 至 03/05</td><td>5.6 周</td><td>58h</td><td>10.4</td><td>行程共建加版本回滚加双键锁加投票裁决；中期检查</td></tr>
+    <tr><td>P4 清单通知信用 AI</td><td>03/06 至 03/26</td><td>2.9 周</td><td>33h</td><td>11.5</td><td>清单认领加 16 类通知加履约信用加 AI 建议与规则检查</td></tr>
+    <tr><td>P5 后台管理</td><td>03/27 至 04/10</td><td>2.0 周</td><td>23h</td><td>11.5</td><td>审核加用户管理加统计图表加 CSV 导出</td></tr>
+    <tr><td>P6 集成种子演示固化</td><td>04/11 至 04/20</td><td>1.3 周</td><td>22h</td><td>17.1</td><td>全状态种子数据加一键启动脚本加录屏；论文成稿</td></tr>
+    <tr><td>缓冲 论文收尾与答辩准备</td><td>04/21 至 05/15</td><td>3.4 周</td><td>—</td><td>—</td><td>查重通过加答辩演示彩排</td></tr>
+  </tbody>
+</table>
+
+<p class="callout-warn">&nbsp;&nbsp;P6 阶段强度 17.1 小时每周已超出预算上沿，故将一键启动脚本与录屏前移至 P5 末（3 月 27 日至 4 月 10 日期间每周分出 2 小时），P6 只保留种子数据与联调（16 小时 / 1.3 周 = 12.3 小时每周）。</p>
+
+<h2 id="section-6-2">（二）阶段进入下一阶段的前置条件</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>阶段</th><th>准入条件（全部满足方可进入）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P0 至 P1</td><td>① 双工程编译与打包均成功<br>② 24 张表在 MySQL 9.3 建表成功，ER 图三要素齐全并已存档<br>③ 统一响应体与令牌拦截器联通，携带令牌可访问受保护接口<br>④ Vite proxy 联通后端，跨域无报错<br>⑤ D 盘 Maven 与 npm 缓存生效，C 盘未新增占用</td></tr>
+    <tr><td>P1 至 P2</td><td>① 普通与探索式两套表单均可完整提交并落库<br>② 探索式脱敏验证通过：以游客身份调用详情接口，响应中目的地为未揭晓、草案不可见、封面不可见；用 Postman 直调接口同样不泄露<br>③ 6 维度筛选加 3 排序加搜索结果正确<br>④ 开题报告已提交<br>⑤ 前端列表页与详情页可在移动端宽度正常浏览</td></tr>
+    <tr><td>P2 至 P3</td><td>① 并发测试通过：名额为 1 时 100 并发请求，断言恰好 1 人进正式成员、99 人进候补<br>② 候补递补与超时顺延在测试环境可完整走通<br>③ 成员列表空缺占位与原因分层公开符合规则<br>④ 拒绝附理由、团主转让需同意、取消招募保留申请记录三条流程验证通过<br>⑤ 止损点检查：本阶段应已完成八成以上</td></tr>
+    <tr><td>P3 至 P4</td><td>① 每次保存生成版本，历史不被覆盖，可回滚且回滚生成新版本<br>② 编辑锁同键第二人拿不到锁，5 分钟后可抢，锁超时后旧持有者保存被拦截并提示<br>③ 时段级只读生效：占用的时段变只读并显示持有者与倒计时，同一天其他时段可正常编辑<br>④ 投票成员发起需团主批准，票数在截止前不公示，截止后揭晓，相对多数与平票不生效均符合规则<br>⑤ 中期检查通过：系统可运行，能演示招募到名额到行程到版本与锁的主链路</td></tr>
+    <tr><td>P4 至 P5</td><td>① 清单认领制与指派制均可用，先到先得冲突处理正确<br>② 16 类通知全部可触发，未读数准确，版本变更折叠为行程有更新<br>③ 履约记录随事件自动生成，信用为事实描述而非积分<br>④ AI 文案返回 3 个风格候选且带标识；调用失败时降级为手动填写，不阻断发布流程<br>⑤ 合理性检查能标出日程过满、跨度大、时段冲突三种问题</td></tr>
+    <tr><td>P5 至 P6</td><td>① 管理员登录与权限拦截生效，普通用户无法访问后台接口<br>② 招募审核为形式项，驳回给出具体原因<br>③ 三项统计口径与公式一致：成团率为已成团及以后状态数除以有效招募数，有效招募排除草稿与待审核；流团率为流团数除以有效招募数；探索式揭晓率为已揭晓探索式数除以探索式有效招募数<br>④ CSV 导出数据与页面统计一致<br>⑤ 一键启动脚本与录屏已固化</td></tr>
+    <tr><td>P6 至 论文收尾</td><td>① 种子数据覆盖全部状态（招募 8 态、行程 5 态、候补、投票中与已截止、清单待认领与已认领）<br>② 端到端全流程走查无阻断缺陷<br>③ 演示数据包可在一台干净机器上跑起<br>④ 全部 10 类测试记录整理完毕<br>⑤ 论文 4 月 20 日前成稿</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-6-3">（三）关键路径</h2>
+
+<p class="body">关键路径为 P0 地基、P1 招募链路、P2 报名与名额、P3 行程与版本锁投票，四段串联，总长 174 小时，占开发总量的 76%。任一阶段延期即直接推迟中期检查。其中 P0 是全局前置，ER 图与建表未定稿则后续所有开发无法展开。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>环节</th><th>关键约束</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P0 地基 33h</td><td>ER 图与建表 SQL 是全局前置</td></tr>
+    <tr><td>P1 招募 50h</td><td>探索式脱敏必须在列表与详情接口之前完成</td></tr>
+    <tr><td>P2 名额 33h</td><td>名额控制实现完成才能写并发测试</td></tr>
+    <tr><td>P3 行程版本锁投票 58h</td><td>3 月 5 日中期检查的达标依据</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-6-4">（四）可并行事项</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>并行项</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>地点库 400 条录入 25h</td><td>与开发完全解耦，可利用编译等待与调试间隙；建议每开发日末尾固定 30 分钟录入</td></tr>
+    <tr><td>论文背景与文献综述 约 15h</td><td>已有 42 篇文献速读与任务书成稿素材，可提前动笔</td></tr>
+    <tr><td>论文第四章技术章节 约 20h</td><td>依赖 P2 与 P3 实现细节，可在阶段内同步写</td></tr>
+    <tr><td>前端页面开发</td><td>与后端接口并行，先用模拟数据搭页面骨架，接口就绪后联调</td></tr>
+    <tr><td>种子数据编写</td><td>依赖全部表结构，P0 完成后即可起草内容</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-7">七、任务优先级与依赖链</h1>
+
+<h2 id="section-7-1">（一）优先级分层</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>级别</th><th>定义</th><th>范围</th><th>占比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>P0 关键路径</td><td>延期即推迟中期检查，且被下游依赖</td><td>T0 全部、T1.5、T1.6、T2.3、T3.1、T3.2、T3.4、T3.5、T3.11</td><td>约 90h（39%）</td></tr>
+    <tr><td>P1 重要</td><td>影响功能完整性但可压缩范围</td><td>P1 其余、P2 其余、T3.7 至 T3.10、P4 全部</td><td>约 85h（37%）</td></tr>
+    <tr><td>P2 可延后</td><td>可降级实现或后置到 4 月 20 日后</td><td>P5 全部、T6.4 录屏</td><td>约 23h（10%）</td></tr>
+    <tr><td>P3 缓冲</td><td>进度富余时补充</td><td>行程合理性检查的进阶规则、敏感词词库扩充</td><td>约 32h（14%）</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-7-2">（二）依赖链</h2>
+
+<p class="body">下列依赖为硬依赖，不可乱序执行。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>链</th><th>依赖序列</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>地基链</td><td>T0.1 至 T0.3 至 T0.4 至 T1.1 至 T1.5 至 T1.6 至 T1.8 至 T1.11</td></tr>
+    <tr><td>报名链</td><td>T1.5 至 T2.1 至 T2.2 至 T2.3 至 T2.4 至 T2.5</td></tr>
+    <tr><td>行程链</td><td>T0.6 至 T0.7 至 T1.4 至 T3.1 至 T3.2 至 T3.4 至 T3.7 至 T3.8</td></tr>
+    <tr><td>锁链</td><td>T3.2 至 T3.5 至 T3.6</td></tr>
+    <tr><td>投票链</td><td>T3.1 至 T3.9 至 T3.10 至 T3.11</td></tr>
+    <tr><td>检查链</td><td>T3.2 与 T4.5 至 T4.6</td></tr>
+  </tbody>
+</table>
+
+<p class="callout-danger">&nbsp;&nbsp;三条不可违反的顺序约束：第一，ER 图未定稿不得写建表 SQL，毕设注意事项要求 ER 图含实体、属性、关系三要素，表结构必须与图一致；第二，探索式脱敏必须在列表与详情接口之前完成，先出接口后补脱敏等于留下泄露窗口；第三，名额控制实现完成才能写并发测试，顺序反之则测试无效。</p>
+
+<h1 id="section-8">八、测试策略与验收标准</h1>
+
+<h2 id="section-8-1">（一）测试层次</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>层次</th><th>工具</th><th>覆盖</th><th>工时</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>单元测试</td><td>JUnit 5 加 Mockito</td><td>服务层规则：名额判定、相对多数、平票、超时顺延、日期校验</td><td>12h（计入各阶段）</td></tr>
+    <tr><td>集成测试</td><td>JUnit 5 加真实 MySQL</td><td>事务边界、唯一约束、悲观锁并发</td><td>6h</td></tr>
+    <tr><td>接口测试</td><td>Postman</td><td>全部 API 正常流与异常流，导出集合存档</td><td>4h</td></tr>
+    <tr><td>前端测试</td><td>手工走查</td><td>页面流程、响应式（375、768、1280 三档宽度）</td><td>4h</td></tr>
+    <tr><td>并发测试</td><td>JUnit 加线程池</td><td>名额不超卖专项</td><td>4h（T2.8）</td></tr>
+    <tr><td>论文配套验证</td><td>手工加脚本</td><td>统计口径对照公式、差异前后一致性</td><td>4h</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-8-2">（二）十项验收用例</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>编号</th><th>验收用例</th><th>通过标准</th><th>对应任务书要求</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>并发名额不超卖</td><td>名额为 1 时 100 并发请求，正式成员恰好 1 人、候补恰好 99 人、无重复报名记录、无超卖</td><td>测试要求 1</td></tr>
+    <tr><td>2</td><td>状态流转</td><td>招募 8 态与行程 5 态全部可达，不可逆路径正确</td><td>测试要求 2</td></tr>
+    <tr><td>3</td><td>候补递补与退出递补</td><td>有人退出则候补首位收到递补通知，时限内确认转正，超时顺延下一位</td><td>测试要求 3</td></tr>
+    <tr><td>4</td><td>编辑锁冲突与超时释放</td><td>同键第二人拿不到锁，5 分钟后原锁可被抢，锁超时后原持有者保存被拦截并提示</td><td>测试要求 4</td></tr>
+    <tr><td>5</td><td>版本回滚</td><td>回滚后生成新版本、历史版本一条不少、差异对比正确显示字段级改动</td><td>测试要求 5</td></tr>
+    <tr><td>6</td><td>争议投票统计</td><td>相对多数正确；平票时团主发起可由团主直接决定、成员发起则不生效；票数在截止前不公示</td><td>测试要求 6</td></tr>
+    <tr><td>7</td><td>AI 建议未确认不生效</td><td>AI 输出仅落建议表，业务表零变化；未点确认前行程与招募内容不变</td><td>测试要求 7</td></tr>
+    <tr><td>8</td><td>后台统计口径</td><td>成团率、流团率、探索式揭晓率与公式逐项一致；有效招募排除草稿与待审核；CSV 导出与页面一致</td><td>测试要求 8</td></tr>
+    <tr><td>9</td><td>探索式揭晓权限</td><td>未揭晓时游客、成员、团主均看不到目的地、草案、封面；Postman 直调接口同样不泄露；流团永不揭晓；揭晓日志记录时刻与操作人</td><td>任务书要点文档</td></tr>
+    <tr><td>10</td><td>日期限制</td><td>所有日期字段前后校验（结束早于开始则拦截、已过期则不可选），前后端双重校验</td><td>毕设注意事项</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-8-3">（三）附加质量门禁</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>门禁</th><th>标准</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>密码强度</td><td>长度不少于 8 位且含字母与数字；一位数密码不可设置</td></tr>
+    <tr><td>邮箱验证</td><td>注册后未验证可浏览但不可报名</td></tr>
+    <tr><td>敏感词过滤</td><td>AI 生成文案、招募标题与描述、成员昵称，命中即拦截或掩码</td></tr>
+    <tr><td>日期一致性</td><td>前端日期组件禁选过期日期，后端二次校验，双层防护</td></tr>
+    <tr><td>密钥扫描</td><td>交付前全仓扫描密钥前缀、密码字段、授权码字样，零命中</td></tr>
+    <tr><td>ER 图规范</td><td>实体、属性、关系三要素齐全，论文用图与实际表结构一致</td></tr>
+    <tr><td>截图真实性</td><td>论文所有界面截图来自本系统真实运行数据</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-9">九、主要风险与应对</h1>
+
+<table class="data">
+  <thead>
+    <tr><th>编号</th><th>风险</th><th>触发信号</th><th>影响</th><th>应对措施</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>R1</td><td>工时不足</td><td>1 月 15 日核心链路未跑通</td><td>全线延期</td><td>止损点：降级为核心链路完整加其余模块简化，同步缩减论文章节承诺，不硬撑</td></tr>
+    <tr><td>R2</td><td>秋招面试挤占开发时间</td><td>连续两周实际投入低于 8 小时</td><td>排期整体后移</td><td>每周固定两个半天为开发保护时段，面试安排避开；触发 R1 条件时立即降级</td></tr>
+    <tr><td>R3</td><td>中期检查要求未知</td><td>导师答复需提交论文初稿</td><td>P3 需抽 20 小时给写作</td><td>本周内必须问导师；本计划已按可运行系统加阶段报告的严标准排，可满足最严要求</td></tr>
+    <tr><td>R4</td><td>地点库录入超支</td><td>11 月 30 日未录够 100 条</td><td>行程编排无法演示</td><td>优先录有代表性的一线景点；必要时压缩至 200 条核心景点</td></tr>
+    <tr><td>R5</td><td>AI 密钥与 SMTP 授权码未到位</td><td>12 月 5 日前仍未申请到</td><td>AI 与邮箱功能不可演示</td><td>降级路径已设计：文案手填加标签手选；邮箱改验证码存库加后台可见的伪验证；核心流程不依赖 AI</td></tr>
+    <tr><td>R6</td><td>密钥入库</td><td>交付前扫描有命中</td><td>毕设源码含凭据</td><td>本地配置文件不入库；交付前全仓扫描</td></tr>
+    <tr><td>R7</td><td>MyBatis-Plus 与 MySQL 9.3 兼容</td><td>首次启动即报错</td><td>阻塞开发</td><td>MP 锁定 3.5.5 以上；建表显式指定 utf8mb4_general_ci</td></tr>
+    <tr><td>R8</td><td>并发场景现场演示失败</td><td>答辩现场网络抖动</td><td>演示环节卡住</td><td>提前写好压测脚本与断言输出，结果同时放入录屏</td></tr>
+    <tr><td>R9</td><td>论文与代码脱节</td><td>3 月时技术章节无素材</td><td>论文无法收尾</td><td>各阶段同步产出论文素材；1 月起随实现同步写第四章</td></tr>
+    <tr><td>R10</td><td>演示数据包失效</td><td>4 月 15 日后环境变更未同步</td><td>答辩演示失败</td><td>一键启动脚本与演示数据包 4 月 15 日前固化并单独验证一次</td></tr>
+  </tbody>
+</table>
+
+<p class="callout">&nbsp;&nbsp;风险分级：R1 与 R3 为高风险，直接决定中期检查是否合格；R2 与 R5 为中风险；其余为低风险。</p>
+
+<h1 id="section-10">十、交付物清单</h1>
+
+<h2 id="section-10-1">（一）任务书要求的六项交付物</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>编号</th><th>交付物</th><th>形式</th><th>负责阶段</th><th>完成时点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>可运行的软件系统</td><td>后端 jar 包加前端 dist 产物加一键启动脚本</td><td>P6</td><td>4 月 15 日前固化</td></tr>
+    <tr><td>2</td><td>源代码</td><td>Git 管理（单仓库双工程），交付前密钥扫描</td><td>全程</td><td>4 月 20 日</td></tr>
+    <tr><td>3</td><td>数据库脚本</td><td>建表 SQL（24 张表）加种子数据 SQL（地点库 400 条加业务数据全状态）</td><td>P0 与 P6</td><td>4 月 20 日</td></tr>
+    <tr><td>4</td><td>配置与数据说明</td><td>《配置说明》文档：AI 密钥、SMTP 授权码、MySQL 账号（均环境变量占位）加数据字典说明</td><td>P6</td><td>4 月 20 日</td></tr>
+    <tr><td>5</td><td>测试记录</td><td>10 类验收用例记录加 Postman 集合加并发测试断言输出加统计口径对照表</td><td>全程</td><td>4 月 20 日</td></tr>
+    <tr><td>6</td><td>毕业论文</td><td>正文加承诺书（知网版）</td><td>全程并行</td><td>4 月 20 日成稿，4 月 30 日查重，5 月 15 日答辩</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-10-2">（二）过程与辅助交付物</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>交付物</th><th>说明</th><th>时点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>ER 图</td><td>24 张表，实体、属性、关系三要素齐全，论文用图</td><td>P0 末（12 月 6 日）</td></tr>
+    <tr><td>开题报告</td><td>选题背景与意义搬任务书一栏，加工作目标及内容，加参考文献，加预期论文进展</td><td>12 月 20 日前</td></tr>
+    <tr><td>中期检查材料</td><td>可运行系统加阶段报告加进度对照表</td><td>3 月 5 日前</td></tr>
+    <tr><td>设计文档</td><td>三张图：角色权限模型图、招募与行程状态机图、编辑锁与版本协作时序图</td><td>随各阶段</td></tr>
+    <tr><td>一键启动脚本</td><td>全新环境一键拉起，含数据库初始化、后端与前端</td><td>4 月 15 日前</td></tr>
+    <tr><td>3 分钟演示录屏</td><td>答辩兜底</td><td>4 月 15 日前</td></tr>
+    <tr><td>答辩演示文稿</td><td>12 至 15 页，含三张核心机制演示截图</td><td>5 月 5 日前</td></tr>
+    <tr><td>指导记录</td><td>至少 6 次：论文准备、任务书、开题报告、中期检查、论文修改、答辩前</td><td>全程</td></tr>
+  </tbody>
+</table>
+
+<p class="source-note">本文档依据需求确认清单（技术层）、功能需求明细清单（功能层）编制。工时经自底向上任务分解核算，与顶层模块估算相互印证。关键假设 A3 与 A7 需在 2026 年 11 月底前核实。</p>
+
+</section>
+
+</body>
+</html>

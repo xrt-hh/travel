@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="766" viewBox="0 0 1200 766">
+<rect width="1200" height="766" fill="#ffffff"/>
+<text x="40" y="34" font-family="Microsoft YaHei" font-size="20" font-weight="500" fill="#1F3864">总体 E-R 图（24 张表）</text>
+<text x="40" y="54" font-family="Microsoft YaHei" font-size="12" fill="#666666">任务书列定核心表 17 张，本设计另加支撑表 7 张；分域图见后续三页（含完整属性）</text>
+<path d="M 190.0 106 L 405.0 106 L 405.0 152 L 620.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="112.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">发布</text>
+<path d="M 190.0 106 L 620.0 106 L 620.0 152 L 1050.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="112.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">提交报名</text>
+<path d="M 190.0 106 L 190.0 106 L 190.0 234 L 190.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="153.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="162.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">加入</text>
+<path d="M 190.0 106 L 405.0 106 L 405.0 562 L 620.0 562" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="317.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="326.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">接收</text>
+<path d="M 190.0 106 L 620.0 106 L 620.0 644 L 1050.0 644" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="358.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">收藏</text>
+<path d="M 190.0 106 L 405.0 106 L 405.0 644 L 620.0 644" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="358.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">产生</text>
+<path d="M 190.0 106 L 620.0 106 L 620.0 562 L 1050.0 562" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="317.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="326.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">发起</text>
+<path d="M 190.0 106 L 405.0 106 L 405.0 398 L 620.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="235.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="244.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">发起投票</text>
+<path d="M 190.0 106 L 190.0 106 L 190.0 480 L 190.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="276.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="285.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">投票</text>
+<path d="M 190.0 106 L 190.0 106 L 190.0 398 L 190.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="235.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="244.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">持锁</text>
+<path d="M 190.0 106 L 405.0 106 L 405.0 480 L 620.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="276.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="285.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">认领</text>
+<path d="M 620.0 188 L 405.0 188 L 405.0 152 L 190.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="153.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="162.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">挂标签</text>
+<path d="M 1050.0 106 L 620.0 106 L 620.0 152 L 190.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="112.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">被引用</text>
+<path d="M 620.0 188 L 835.0 188 L 835.0 152 L 1050.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="153.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="162.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">收到申请</text>
+<path d="M 620.0 188 L 405.0 188 L 405.0 234 L 190.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="194.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">拥有成员</text>
+<path d="M 620.0 188 L 620.0 188 L 620.0 234 L 620.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="194.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">候补队列</text>
+<path d="M 620.0 188 L 835.0 188 L 835.0 234 L 1050.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="194.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">成团生成</text>
+<path d="M 620.0 188 L 835.0 188 L 835.0 644 L 1050.0 644" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="399.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">被收藏</text>
+<path d="M 620.0 188 L 405.0 188 L 405.0 562 L 190.0 562" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="358.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">转让申请</text>
+<path d="M 620.0 188 L 620.0 188 L 620.0 644 L 620.0 644" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="399.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">履约来源</text>
+<path d="M 620.0 106 L 620.0 106 L 620.0 152 L 620.0 152" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="112.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="121.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">目的地</text>
+<path d="M 620.0 106 L 620.0 106 L 620.0 316 L 620.0 316" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="194.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">被引用</text>
+<path d="M 620.0 106 L 835.0 106 L 835.0 398 L 1050.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="235.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="244.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">候选来源</text>
+<path d="M 1050.0 188 L 835.0 188 L 835.0 234 L 620.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="194.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">进入候补</text>
+<path d="M 1050.0 188 L 620.0 188 L 620.0 234 L 190.0 234" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="194.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="203.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">转为成员</text>
+<path d="M 1050.0 270 L 620.0 270 L 620.0 316 L 190.0 316" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="276.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="285.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">按天编排</text>
+<path d="M 1050.0 270 L 835.0 270 L 835.0 316 L 620.0 316" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="276.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="285.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">包含地点</text>
+<path d="M 1050.0 270 L 1050.0 270 L 1050.0 316 L 1050.0 316" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="1046.0" y="276.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="1050.0" y="285.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">版本历史</text>
+<path d="M 1050.0 270 L 620.0 270 L 620.0 398 L 190.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="317.0" width="43" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="326.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">编辑锁</text>
+<path d="M 1050.0 270 L 835.0 270 L 835.0 398 L 620.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="317.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="326.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">争议投票</text>
+<path d="M 1050.0 270 L 835.0 270 L 835.0 480 L 620.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="358.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">准备清单</text>
+<path d="M 1050.0 270 L 1050.0 270 L 1050.0 480 L 1050.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="1046.0" y="358.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="1050.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">回滚申请</text>
+<path d="M 190.0 352 L 405.0 352 L 405.0 316 L 620.0 316" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="317.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="326.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">包含地点</text>
+<path d="M 190.0 352 L 190.0 352 L 190.0 398 L 190.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="186.0" y="358.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="190.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">锁定粒度</text>
+<path d="M 190.0 352 L 405.0 352 L 405.0 398 L 620.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="358.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="367.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">冲突时段</text>
+<path d="M 620.0 434 L 835.0 434 L 835.0 398 L 1050.0 398" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="831.0" y="399.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="835.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">候选地点</text>
+<path d="M 620.0 434 L 405.0 434 L 405.0 480 L 190.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="401.0" y="440.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="405.0" y="449.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">选票</text>
+<path d="M 1050.0 434 L 620.0 434 L 620.0 480 L 190.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="616.0" y="440.0" width="32" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="620.0" y="449.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">得票</text>
+<path d="M 1050.0 352 L 1050.0 352 L 1050.0 480 L 1050.0 480" stroke="#b3b3b3" stroke-width="1.3" fill="none"/>
+
+
+<rect x="1046.0" y="399.0" width="54" height="17" fill="#ffffff" opacity="0.92" rx="2"/>
+<text x="1050.0" y="408.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#4d4d4d">被回滚到</text>
+<rect x="40" y="70" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">user</text>
+<text x="190.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">用户</text>
+<rect x="470" y="70" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">place</text>
+<text x="620.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">地点库</text>
+<rect x="900" y="70" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="70" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="85.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">tag</text>
+<text x="1050.0" y="101" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">标签</text>
+<rect x="40" y="152" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="152" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="167.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">recruit_tag</text>
+<text x="190.0" y="183" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">招募标签关联</text>
+<rect x="470" y="152" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="152" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="167.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">recruit</text>
+<text x="620.0" y="183" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">招募</text>
+<rect x="900" y="152" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="152" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="167.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">application</text>
+<text x="1050.0" y="183" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">报名申请</text>
+<rect x="40" y="234" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="234" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="249.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">member</text>
+<text x="190.0" y="265" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">成员</text>
+<rect x="470" y="234" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="234" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="249.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">waitlist</text>
+<text x="620.0" y="265" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">候补队列</text>
+<rect x="900" y="234" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="234" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="249.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip</text>
+<text x="1050.0" y="265" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程</text>
+<rect x="40" y="316" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="316" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="331.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_day</text>
+<text x="190.0" y="347" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程天</text>
+<rect x="470" y="316" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="316" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="331.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_item</text>
+<text x="620.0" y="347" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程地点项</text>
+<rect x="900" y="316" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="316" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="331.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">trip_version</text>
+<text x="1050.0" y="347" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">行程版本</text>
+<rect x="40" y="398" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="398" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="413.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">edit_lock</text>
+<text x="190.0" y="429" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">编辑锁</text>
+<rect x="470" y="398" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="398" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="413.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote</text>
+<text x="620.0" y="429" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票</text>
+<rect x="900" y="398" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="398" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="413.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote_option</text>
+<text x="1050.0" y="429" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票候选地点</text>
+<rect x="40" y="480" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="480" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="495.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">vote_ballot</text>
+<text x="190.0" y="511" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">投票记录</text>
+<rect x="470" y="480" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="480" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="495.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">checklist_item</text>
+<text x="620.0" y="511" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">准备清单条目</text>
+<rect x="900" y="480" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="480" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="495.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">rollback_request</text>
+<text x="1050.0" y="511" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">回滚申请</text>
+<rect x="40" y="562" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="562" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="577.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">transfer_request</text>
+<text x="190.0" y="593" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">团主转让申请</text>
+<rect x="470" y="562" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="562" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="577.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">notification</text>
+<text x="620.0" y="593" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">通知</text>
+<rect x="900" y="562" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="562" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="577.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">ai_suggestion</text>
+<text x="1050.0" y="593" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">AI 建议</text>
+<rect x="40" y="644" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="40" y="644" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="190.0" y="659.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">operation_log</text>
+<text x="190.0" y="675" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">操作日志</text>
+<rect x="470" y="644" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="470" y="644" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="620.0" y="659.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">fulfillment_record</text>
+<text x="620.0" y="675" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">履约记录</text>
+<rect x="900" y="644" width="300" height="36" rx="4" fill="#ffffff" stroke="#6c8ebf" stroke-width="1"/>
+<rect x="900" y="644" width="300" height="30" rx="4" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+<text x="1050.0" y="659.0" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="15" font-weight="500" fill="#1F3864">favorite</text>
+<text x="1050.0" y="675" text-anchor="middle" dominant-baseline="central" font-family="Microsoft YaHei" font-size="11" fill="#666666">收藏</text>
+</svg>

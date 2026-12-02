@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>毕业设计需求确认结果与初步开发计划</title>
+<style>
+:root {
+  --fs-h1: 18pt;
+  --fs-h2: 15pt;
+  --fs-h3: 13pt;
+  --fs-body: 12pt;
+  --fs-small: 10.5pt;
+  --fs-cover-title: 26pt;
+  --fs-cover-subtitle: 14pt;
+  --ff-heading: "微软雅黑";
+  --ff-body: "宋体";
+  --lh-body: 1.65;
+  --lh-heading: 1.4;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #1F4E79;
+  --color-text: #212121;
+  --color-muted: #5A5A5A;
+  --color-border: #C9D2DB;
+  --color-bg: #F1F6FB;
+  --color-callout-bg: #EEF4FB;
+  --color-warn-bg: #FDF4E8;
+  --color-warn-border: #BA7517;
+  --color-invert: #FFFFFF;
+  --color-row-alt: #F7FAFC;
+  --spacing-paragraph: 0.65em;
+  --spacing-block: 1.1em;
+  --spacing-section: 1.8em;
+  --page-content-width: 15.6cm;
+}
+@page { @bottom-center { content: counter(page); } }
+@page cover { @bottom-center { content: none; } }
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-text);
+}
+p.body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-paragraph);
+}
+p.body-flush {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 0;
+  text-align: justify;
+  margin: 0 0 var(--spacing-paragraph);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-section) 0 var(--spacing-block);
+  text-align: left;
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 0.55em;
+  text-align: left;
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 0.45em;
+  text-align: left;
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin: 0 0 var(--spacing-paragraph);
+  padding-left: 2.2em;
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: justify;
+  margin-bottom: 0.3em;
+}
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  margin: 0 0 var(--spacing-block);
+}
+table.data th {
+  background: var(--color-primary);
+  color: var(--color-invert);
+  font-family: var(--ff-heading);
+  font-weight: var(--fw-bold);
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+table.data td {
+  padding: 6px 8px;
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+table.data tbody tr:nth-child(even) td { background: var(--color-row-alt); }
+table.abstract-card {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--spacing-block);
+}
+table.abstract-card td {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 14px 18px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-align: justify;
+  vertical-align: top;
+}
+table.abstract-card p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 0.6em;
+}
+p.callout {
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-callout-bg);
+  padding: 9px 12px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-block);
+}
+p.callout-warn {
+  border-left: 4px solid var(--color-warn-border);
+  background: var(--color-warn-bg);
+  padding: 9px 12px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-indent: 2em;
+  text-align: justify;
+  margin: 0 0 var(--spacing-block);
+}
+p.cover-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  line-height: 1.35;
+  margin: 0 0 0.5em;
+}
+p.cover-subtitle {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-subtitle);
+  color: var(--color-muted);
+  text-align: center;
+  margin: 0 0 2.4em;
+}
+p.cover-meta {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--color-muted);
+  text-align: center;
+  margin: 0.35em 0;
+}
+p.toc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: center;
+  margin: 0 0 1.1em;
+}
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  margin-bottom: 0.45em;
+}
+.toc-list ol { padding-left: 1.8em; margin-top: 0.45em; }
+.toc-list a { color: var(--color-text); text-decoration: none; }
+p.source-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-indent: 0;
+  text-align: left;
+  margin: 0 0 var(--spacing-block);
+}
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p style="font-family:var(--ff-body);font-size:var(--fs-body);color:var(--color-muted);text-align:center;margin:0 0 3.5em;">毕业设计（论文）前期成果</p>
+  <p class="cover-title">毕业设计需求确认结果<br>与初步开发计划</p>
+  <p class="cover-subtitle">基于 SpringBoot+Vue 的主题旅行社交与行程共建平台的设计与实现</p>
+  <p class="cover-meta">编制日期：2026 年 11 月 19 日</p>
+  <p class="cover-meta">需求确认轮次：11 轮分轮追问，覆盖六大分支</p>
+  <p class="cover-meta">文档性质：任务书与开题报告已定稿后的开发范围与实施规划</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目 录</p>
+  <ol class="toc-list">
+    <li><a href="#section-0">摘要</a></li>
+    <li><a href="#section-1">一、项目定位</a>
+      <ol>
+        <li><a href="#section-1-1">（一）课题名称与核心链路</a></li>
+        <li><a href="#section-1-2">（二）选题要解决的四类困难</a></li>
+        <li><a href="#section-1-3">（三）「社交」的重新定义</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-2">二、用户角色与权限模型</a>
+      <ol>
+        <li><a href="#section-2-1">（一）角色划分原则</a></li>
+        <li><a href="#section-2-2">（二）可见范围</a></li>
+        <li><a href="#section-2-3">（三）联系方式与通知</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-3">三、功能模块与深度分层</a>
+      <ol>
+        <li><a href="#section-3-1">（一）分层原则</a></li>
+        <li><a href="#section-3-2">（二）深档：三个核心机制</a></li>
+        <li><a href="#section-3-3">（三）中档：功能完整且流程可写</a></li>
+        <li><a href="#section-3-4">（四）浅档：能跑通不出错</a></li>
+        <li><a href="#section-3-5">（五）AI 集成的边界设计</a></li>
+        <li><a href="#section-3-6">（六）超时语义统一策略</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-4">四、技术选型与工程约束</a>
+      <ol>
+        <li><a href="#section-4-1">（一）选型结果</a></li>
+        <li><a href="#section-4-2">（二）开工前必须知道的四个技术坑</a></li>
+        <li><a href="#section-4-3">（三）凭据安全</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-5">五、数据真实性与内容源</a>
+      <ol>
+        <li><a href="#section-5-1">（一）地点数据方案</a></li>
+        <li><a href="#section-5-2">（二）种子数据</a></li>
+        <li><a href="#section-5-3">（三）敏感词过滤</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-6">六、阶段里程碑</a>
+      <ol>
+        <li><a href="#section-6-1">（一）时间锚点</a></li>
+        <li><a href="#section-6-2">（二）工作量与排期可行性</a></li>
+        <li><a href="#section-6-3">（三）止损点</a></li>
+        <li><a href="#section-6-4">（四）论文与开发的并行安排</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-7">七、交付物</a></li>
+    <li><a href="#section-8">八、风险与预案</a>
+      <ol>
+        <li><a href="#section-8-1">（一）主要风险</a></li>
+        <li><a href="#section-8-2">（二）下一步行动</a></li>
+      </ol>
+    </li>
+    <li><a href="#section-9">附录一、17 张核心表清单</a></li>
+    <li><a href="#section-10">附录二、工时与容量计算口径</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-0">摘要</h1>
+
+<table class="abstract-card">
+  <tbody>
+  <tr><td>
+    <p>本文档是毕业设计前期需求澄清的最终结论汇总。课题名称、任务书内容与开题报告框架已于 2026 年 11 月 18 日定稿，不再变更；因此本轮工作的重点不是重新选题，而是把任务书中已承诺的功能清单，落到可执行的深度分层、机制选型与工程排期上。</p>
+    <p>本文档基于 11 轮分轮追问完成，覆盖六大分支：范围基线与优先级、角色与权限模型、核心机制实现路线、技术选型与外部依赖、数据真实性与内容源、里程碑与交付。</p>
+    <p>关键结论有五项。其一，9 个功能模块全部保留不砍，但按深度分三档——深档三块（名额并发控制、版本回滚与编辑锁、探索式揭晓）对应论文章节有实质内容与实验数据；中档四块（审批退出、行程共建、投票与锁定、准备清单与后台统计、AI 辅助）；浅档为标签收藏、成员档案卡、站内通知与邮箱验证。其二，用户角色不进入用户表：管理员是唯一的全局角色，发起人、成员、候补均为相对于招募或行程的上下文角色。其三，四个深点均采用零外部依赖的实现方案——名额控制用悲观锁加唯一约束，版本用只追加的 JSON 快照表，编辑锁用数据库表加过期判断，行程合理性检查用规则引擎而非大语言模型。其四，「社交」不通过新建社区模块兑现，而是重新定义为陌生人组队协同过程本身，配合成员档案卡作为可视证据。其五，全量功能需在 2027 年 3 月 5 日中期检查前完成，需处于每周 13 至 15 小时的时间预算上沿，因此设 2027 年 1 月 15 日为止损点。</p>
+    <p>按每周 8 至 15 小时的投入计，扣除论文写作后的编码净容量约为 130 至 260 小时，全量功能估算需 200 至 230 小时，时间处于紧平衡状态。主要风险集中在工时不足、开题报告与开发并行、地点数据录入被低估、凭据未就位四方面，第八章给出对应预案与止损判据。</p>
+  </td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-1">一、项目定位</h1>
+
+<h2 id="section-1-1">（一）课题名称与核心链路</h2>
+
+<p class="body">课题名称为「基于 SpringBoot+Vue 的主题旅行社交与行程共建平台的设计与实现」，包含两条核心链路。</p>
+
+<p class="body"><strong>招募组队链路</strong>——招募发布、标签筛选、报名申请、发起人审批、名额控制、候补递补、成员退出、发起人转让，成团后进入行程共建。</p>
+
+<p class="body"><strong>行程共建链路</strong>——团队成员多人协作编辑行程，按天编排、地点排序、备注，每次保存生成版本，提供版本历史与回滚、编辑锁、争议地点投票、行程确认锁定、行前准备清单与分工认领，最终沉淀履约记录。</p>
+
+<p class="body">两条链路互为因果：招募解决「与谁同行」，行程共建解决「同行之后怎么定」，履约记录则是对整个过程的信用沉淀。</p>
+
+<h2 id="section-1-2">（二）选题要解决的四类困难</h2>
+
+<p class="body">任务书已在选题目的与意义中确立四类具体困难，本课题的功能设计逐条对应：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>困难</th><th>平台层面的应对机制</th><th>对应功能模块</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>信息不对称导致组队效率低</td><td>标签体系 + 目的地库 + 履约记录前置展示</td><td>M1 招募发布、M11 标签筛选、M12 成员档案卡</td></tr>
+    <tr><td>名额与退出缺乏确定性</td><td>事务 + 唯一约束防超卖，候补队列按时间递补，分阶段退出规则</td><td>M2 报名审批、M3 退出与递补</td></tr>
+    <tr><td>多人共建行程缺少协作规则</td><td>只追加版本快照 + 双键编辑锁 + 投票裁决</td><td>M4 行程共建、M5 版本、M6 编辑锁、M7 投票</td></tr>
+    <tr><td>生成式人工智能的应用边界尚未厘清</td><td>AI 输出入建议表，用户确认后才写业务表；合理性检查用规则引擎</td><td>M9 履约记录与 AI 辅助</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-1-3">（三）「社交」的重新定义</h2>
+
+<p class="body">课题名称含「社交」二字，但任务书的修改说明已将社区与信用模块压缩为「系统自动生成履约记录」，游记审核与举报处理全部删除，导致功能清单中不存在任何可称为社交的功能。这是选题定位上必须解决的一处内在矛盾。</p>
+
+<p class="body">处理结论是：题目不动，把「社交」重新定义为<strong>陌生人组队协同过程本身</strong>——从招募协商、行程共建、争议投票到履约信任，是一个结构化、有规则、可追溯的社交过程，而非社区灌水。相应地，履约记录与信用展示从后台统计附属品升级为前台可见功能，通过行程成员列表中的成员档案卡（头像、主题标签、履约记录摘要）落地。手机号作为联系方式而非通知通道，在成员间分摊车费、确认集合点、临时改行程等真实场景中直接承载这一社交属性。</p>
+
+<p class="body">该定位在开题报告与论文中需要论证充分：论文正文已有「在低可解释性条件下，个体更倾向于将判断任务外包给算法，弱化对自身责任的归因；而在高可解释性条件下则更倾向于审查算法依据并强化对自身责任的归因」这一心理学依据，可支撑「社交发生于规则化的协同过程之中」这一论点。</p>
+
+<h1 id="section-2">二、用户角色与权限模型</h1>
+
+<h2 id="section-2-1">（一）角色划分原则</h2>
+
+<p class="body">用户表的 role 字段只存 admin 与 user 两个取值。<strong>发起人、成员、候补都不进入用户表</strong>，它们是相对于某个招募或行程的上下文角色。</p>
+
+<p class="body">这一设计的依据来自任务书中「发起人退出须转让发起人」这条规则。若发起人是用户表的全局角色，一个人同时是甲团的发起人和乙团的普通成员时，权限将无法判定。因此发起人身份必须挂在上下文上，由招募表的 owner_id 承载；成员身份由成员表的 member_role 枚举承载。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>层次</th><th>载体</th><th>取值</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>全局身份</td><td>用户表 role</td><td>admin / user</td><td>管理员是唯一的全局角色</td></tr>
+    <tr><td>招募上下文</td><td>招募表 owner_id</td><td>用户 ID</td><td>发起人，可转让</td></tr>
+    <tr><td>招募上下文</td><td>成员表 member_role</td><td>owner / member / backup</td><td>正式成员即 role 不为 backup 的行</td></tr>
+    <tr><td>招募上下文</td><td>报名申请表 status</td><td>待审 / 通过 / 候补 / 拒绝 / 已退出</td><td>候补是申请状态，不是角色</td></tr>
+    <tr><td>行程上下文</td><td>行程成员表</td><td>成团时由正式成员继承</td><td>锁定后转只读，解锁仅发起人且生成新版本</td></tr>
+  </tbody>
+</table>
+
+<p class="callout">&nbsp;&nbsp;这一划分与深档模块 M2 直接联动：名额约束「正式成员数不超过名额」的判定条件即统计 member_role 不为 backup 的行数。角色枚举明确后该 SQL 约束写得干净，答辩时可完整讲出。</p>
+
+<h2 id="section-2-2">（二）可见范围</h2>
+
+<p class="body">未登录访客可浏览公开招募列表与详情，不可报名、不可收藏、不可进入任何协作页面。</p>
+
+<p class="body">探索式招募在成团前，未登录访客与普通用户均只能看到脱敏后的目的地。此处有一个必须落实的安全要求：<strong>脱敏必须在后端 API 返回前完成</strong>，不能只靠前端不显示。任务书已将 Postman 列入开发与测试工具，评审者可能直接调用接口验证，接口层泄露会直接暴露设计缺陷。</p>
+
+<p class="body">登录前后可见性的差异使「脱敏与揭晓」的权限控制肉眼可验证，这是 M1 深度档的落地形式之一。</p>
+
+<h2 id="section-2-3">（三）联系方式与通知</h2>
+
+<p class="body">采用零外部依赖方案，三项能力分别由不同技术路径承担：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>用途</th><th>方案</th><th>外部依赖</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>手机号</td><td>注册时填写，做格式校验与唯一性约束；同团成员列表中可见，同团之外脱敏显示为 138****5678；用于找回密码；不发送短信</td><td>无</td></tr>
+    <tr><td>业务提醒</td><td>站内通知：通知表加未读徽标加轮询</td><td>无</td></tr>
+    <tr><td>邮箱验证</td><td>个人邮箱 SMTP 授权码发送真实验证码</td><td>无（个人邮箱）</td></tr>
+  </tbody>
+</table>
+
+<p class="body">站内通知可直接复用既有项目 campus-market 的实现：Message 实体、/api/messages/unread-count 未读数接口、前端 Messages.vue 三件套均为现成模板。</p>
+
+<p class="body">手机号作为联系方式而非通知通道是有意选择。国内个人短信服务需实名认证并通过签名与模板审核，且按条计费，答辩现场的余额或网络问题会导致通知静默失效；而邮件侧的个人邮箱 SMTP 授权码免费、免资质审核、几小时内即可取得。承担全部业务提醒的站内通知反而是最稳定的方案。</p>
+
+<p class="body">SMTP 授权码与 AI 密钥按同一规格处理：环境变量占位、配置文件不入版本库、交付时附配置说明。</p>
+
+<h1 id="section-3">三、功能模块与深度分层</h1>
+
+<h2 id="section-3-1">（一）分层原则</h2>
+
+<p class="body">9 个模块全部保留不砍，但全量实现量达 200 至 230 小时，超出可用编码净容量的舒适区间。真正的风险不是缺模块，而是每个模块都做到七成、答辩时无深点可讲。</p>
+
+<p class="body">因此按深度分三档，深度直接映射论文写法：深档对应论文章节有实质内容与实验数据；中档对应功能完整且流程图与时序图可写；浅档对应能跑通即可。</p>
+
+<h2 id="section-3-2">（二）深档：三个核心机制</h2>
+
+<p class="body">深档三块是本课题在答辩中最能扛住追问的部分，也是论文章节中技术含量最高的来源。三者的共同特征是：有明确的设计取舍、有可复现的验证方式、有可写入论文的论证材料。</p>
+
+<h3>1. M2 名额并发控制（估算 30 至 40 小时）</h3>
+
+<p class="body">机制为悲观锁加唯一约束：审批事务内对招募行执行 SELECT ... FOR UPDATE，统计正式成员数判定名额；成员表对 (recruit_id, user_id) 建唯一索引防重复报名。</p>
+
+<p class="body">该方案直白、易写对、答辩好讲，本科并发规模下性能足够。核心证据是一组可量化的测试数据——构造 100 个并发请求打同一个名额为 1 的招募，断言恰好 1 人进入正式成员、其余 99 人进入候补。这直接对应任务书测试要求的第一条，也是全系统唯一能拿出客观实验数据的模块。</p>
+
+<h3>2. M5 版本回滚与 M6 编辑锁（合计估算 30 至 40 小时）</h3>
+
+<p class="body">版本模型采用「当前态表加只追加快照表」分离：行程天表与地点表为当前态可编辑，行程版本表每次保存追加一行，存整份行程的 JSON 快照加编辑人、时间与变更摘要，永不 UPDATE、永不 DELETE。</p>
+
+<p class="body">任务书硬性要求「回滚以旧版本生成新版本，不删除历史」，在快照模型下是最自然的实现：回滚即读取目标版本 JSON、覆盖当前态两张表、再追加一个新版本，历史一条不少，回滚本身也留下了痕迹。对比行级版本链方案，回滚需按版本号反向拼装，容易漏字段或漏删，变更摘要还需额外实现差异比对，快照模型则只需 JSON 反序列化，实现成本更低、正确性更高。代价是版本表体积增长，本科数据量（数十个团、每团数十次保存）完全可接受。</p>
+
+<p class="body">变更摘要可直接存文本字段由前端填写，若需自动生成则由两个版本的 JSON 做集合差异比对得出新增、修改、删除的条目数量，成本约 1 小时。</p>
+
+<p class="body">编辑锁粒度定为 trip_id 加 day_id 加 time_slot 的双键结构：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>要素</th><th>取值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>锁什么</td><td>trip_id + day_id + time_slot</td></tr>
+    <tr><td>锁多久</td><td>TTL 为 5 分钟</td></tr>
+    <tr><td>何时释放</td><td>保存成功即主动释放，异常退出靠超时</td></tr>
+    <tr><td>续期</td><td>前端每 30 秒心跳续期</td></tr>
+  </tbody>
+</table>
+
+<p class="body">双键的含义是：时段不重叠则互不阻塞，满足单点编辑场景；保留 day_id 一层则可支持「整天重排」这类整体操作，此时锁整天。三种候选粒度的对比结论是——按天锁过粗（整天只能一人修改），纯按地点锁无法表达跨条目操作，纯按时间片锁无法表达整天重排且跨天相同时段会误判冲突。</p>
+
+<p class="body">新增条目时按拟插入时段抢锁，即前端填完时间、点击添加前先获取锁，解决新条目尚无 ID 不可锁的问题。</p>
+
+<p class="body">编辑锁不使用 Redis，也不依赖定时任务。锁记录存于编辑锁表，含 trip_id、day_id、time_slot、user_id、lock_time、expire_time；过期判断采用读取时判断加获取锁时顺手清理过期行的方式，即使定时任务失效也不会造成锁永久占用。此处的答辩论断是「锁粒度与业务操作粒度对齐——单点编辑锁时段，整体重排锁整天」。</p>
+
+<h3>3. M1 探索式招募的揭晓机制（估算 15 至 20 小时）</h3>
+
+<p class="body">探索式招募仅公开预算、天数与主题标签，成团后揭晓目的地，流团不予揭晓。揭晓触发方式与「待成团到已成团」的状态迁移绑定：发起人点击「确认成团」时，在同一事务内完成写入已成团状态、揭晓目的地、记录揭晓日志三件事。</p>
+
+<p class="body">这一设计的收益是揭晓时点唯一、明确、可审计，同时使「待成团」状态获得明确语义——名额已满或招募截止后，等待发起人决定是否成团。流团场景下目的地字段保持脱敏且不写入揭晓日志。</p>
+
+<h2 id="section-3-3">（三）中档：功能完整且流程可写</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>模块</th><th>估算</th><th>论文可写内容</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>M1 普通招募发布</td><td>10–15h</td><td>发布流程、字段设计</td></tr>
+    <tr><td>M3 成员退出与候补递补</td><td>20–25h</td><td>状态转移表、退出规则分支覆盖；与 M2 共用状态机，边际成本低</td></tr>
+    <tr><td>M4 行程共建</td><td>15–20h</td><td>数据模型、协作界面流程</td></tr>
+    <tr><td>M7 争议投票与行程确认锁定</td><td>15–20h</td><td>投票规则、多数规则、平票处理</td></tr>
+    <tr><td>M8 行前准备清单</td><td>10–12h</td><td>分工认领模型、截止提醒</td></tr>
+    <tr><td>M9 履约记录与 AI 文案标签建议</td><td>12–15h</td><td>AI 边界设计、失败降级</td></tr>
+    <tr><td>M10 后台管理与数据统计</td><td>12–15h</td><td>三项统计口径的公式化定义与验证</td></tr>
+  </tbody>
+</table>
+
+<p class="body">投票规则的完整设计如下：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>项</th><th>规则</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>发起人</td><td>行程发起人或被授权成员</td></tr>
+    <tr><td>投票对象</td><td>一个争议地点，即两个以上候选地点中选一个（单选）</td></tr>
+    <tr><td>参与范围</td><td>该行程全体正式成员（含发起人），一人一票</td></tr>
+    <tr><td>截止时间</td><td>发起时必填，前端与后端双重校验</td></tr>
+    <tr><td>多数规则</td><td>相对多数，即得票最高者胜出</td></tr>
+    <tr><td>平票处理</td><td>发起人决定，可指定其一或发起新一轮投票</td></tr>
+    <tr><td>生效路径</td><td>截止时间到后由发起人确认，结果写入行程并生成新版本，投票记录留存</td></tr>
+  </tbody>
+</table>
+
+<p class="body">采用相对多数而非过半数的理由是：六名成员、四个候选地点、每人投一票时，得票最高者可能仅得两票，二比六远未过半；若要求过半才生效，该情形下永远选不出结果，投票机制失效。相对多数保证任何情况下都有收敛结果。</p>
+
+<p class="body">采用候选地点单选而非多选偏好的理由是：多选无法收敛到单一结果，不构成争议裁决。采用候选地点单选而非提案同意或反对的理由是：真实场景中成员的分歧是「想去哪个」而非「支不支持加这个」。平票交由发起人处理，使多数规则具备完整答案。</p>
+
+<h2 id="section-3-4">（四）浅档：能跑通不出错</h2>
+
+<p class="body">标签筛选与收藏、成员档案卡、站内通知、邮箱验证、密码强度校验，合计估算 25 至 35 小时。其中成员档案卡是社交重新定义方案下的新增项，约 5 小时，作用是把履约记录从后台附属表变成用户可见的信任可视化。</p>
+
+<h2 id="section-3-5">（五）AI 集成的边界设计</h2>
+
+<p class="body">AI 仅设两个入口。其一是发布招募时辅助生成文案与标签建议；其二是共建行程时的合理性检查。</p>
+
+<p class="body">行程合理性检查采用规则引擎而非大语言模型，这是本设计的一项主动取舍。校验对象为结构化数据（每天地点数量、相邻地点距离与耗时估计、地点时段重叠情况），规则校验具备确定性与可解释性，结果可复现，且更快更稳定；交由生成式模型反而引入不稳定与错误结论的风险。对应到答辩的表述是：该模块采用规则引擎而非大语言模型，原因是校验对象为结构化数据，规则校验具备确定性与可解释性，优于生成式模型。三条检查项分别为日程过满（单日地点数超阈值）、地点跨度过大（相邻地点大圆距离结合预估耗时超阈值）、时间冲突（两个地点时段重叠）。</p>
+
+<p class="body">AI 的边界按任务书要求写进代码：输出写入建议表或草稿表，经用户确认后才写入业务表；不参与审批、名额控制、投票统计与版本选择；调用失败时向用户提示并降级为手动填写文案或手动选择标签，绝不阻断招募、审批、名额、投票等核心流程。行程合理性检查的输出同样属于建议性质，用户确认后才生效。</p>
+
+<h2 id="section-3-6">（六）超时语义统一策略</h2>
+
+<p class="body">候补超时顺延、投票截止、准备清单到期、编辑锁过期四类超时需求，统一采用惰性触发实现，不设置定时任务：在用户读取列表或执行操作时判断是否已超时并顺手更新状态。这一取舍消除了一个能在答辩现场失效的依赖点，论文中可专门讨论主动定时与惰性触发的对比。</p>
+
+<h1 id="section-4">四、技术选型与工程约束</h1>
+
+<h2 id="section-4-1">（一）选型结果</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>层次</th><th>选定</th><th>依据</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>后端框架</td><td>Spring Boot 3.x</td><td>全新项目无迁移成本，可用本机 JDK 21，毕设呈现较新技术栈加分</td></tr>
+    <tr><td>JDK</td><td>21.0.7（本机已装）</td><td>Spring Boot 3.x 要求 17 以上</td></tr>
+    <tr><td>构建工具</td><td>Maven 3.9.9（本机已装）</td><td>任务书指定</td></tr>
+    <tr><td>ORM</td><td>MyBatis-Plus 3.5.5 以上</td><td>与既有项目一致，实体与 Mapper 模板可直接迁移</td></tr>
+    <tr><td>数据库</td><td>MySQL 9.3.0（本机已装）</td><td>任务书指定</td></tr>
+    <tr><td>前端</td><td>Vue 3 + Vite</td><td>任务书仅写 Vue.js，Vue 3 为当前主流</td></tr>
+    <tr><td>工程结构</td><td>单仓库双工程：server 目录与 web 目录</td><td>与既有项目结构一致；前后端分离指部署分离，前端打包独立部署、后端提供接口</td></tr>
+    <tr><td>认证</td><td>JWT</td><td>既有项目已有 JwtUtil 与 JwtInterceptor 可迁移</td></tr>
+    <tr><td>AI 供应商</td><td>DeepSeek（OpenAI 兼容接口）</td><td>国内直连、有免费额度、免实名审核即可申请密钥</td></tr>
+    <tr><td>序列化</td><td>Jackson</td><td>Spring Boot 3 默认集成，无额外依赖</td></tr>
+    <tr><td>前端 UI 与状态</td><td>Element Plus + Pinia</td><td>Vue 3 生态主流组合</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-4-2">（二）开工前必须知道的四个技术坑</h2>
+
+<ul>
+  <li>MyBatis-Plus 3.5.3.2 及以下版本对 MySQL 8 的 utf8mb4 排序规则处理存在已知问题，须使用 3.5.5 以上版本。</li>
+  <li>建表时显式指定字符集与排序规则为 utf8mb4 与 utf8mb4_general_ci，不要使用 MySQL 9.x 默认的 utf8mb4_0900_ai_ci，以免与 Java 端字符串排序行为不一致。</li>
+  <li>Spring Boot 3.x 使用 jakarta 命名空间而非 javax，从既有项目迁移代码时依赖包名需要调整。既有项目的架构思路（三层结构、统一响应体、JWT 拦截器）可直接复用，需要改动的仅在依赖部分。</li>
+  <li>C 盘可用空间仅剩约 7.8GB，Maven 本地仓库、npm 缓存与项目本体均须落在 D 盘，建议 Maven 仓库设为 D:\maven-repo、npm 缓存设为 D:\npm-cache。</li>
+</ul>
+
+<h2 id="section-4-3">（三）凭据安全</h2>
+
+<p class="body">任务书明确要求 AI 接口密钥配置化、不硬编码。SMTP 授权码按同一规格处理：配置文件使用环境变量占位，本地配置不进版本库，交付时附《配置说明》文档写明 AI 密钥与 SMTP 授权码的配置方式。毕设源码需要提交存档，交付前必须执行一次全仓密钥扫描，覆盖 API 密钥前缀、密码字段与授权码字样。</p>
+
+<h1 id="section-5">五、数据真实性与内容源</h1>
+
+<h2 id="section-5-1">（一）地点数据方案</h2>
+
+<p class="body">自建地点表，字段包含真实景点名称、所属城市、经纬度、建议游玩时长与类型标签，地域范围覆盖全国著名景点，规模 400 条以上。</p>
+
+<p class="body">这个决定牵动三处设计：行程地点编排存储哪些字段、行程合理性检查的跨度过大如何判定、探索式招募揭晓后展示什么信息。若地点仅为纯文本，则无法判断跨度过大。</p>
+
+<p class="body">跨度过大的判定采用本地大圆距离计算，约 30 行 Java 代码，结合预估行程耗时阈值完成，不引入任何外部服务。论文中可写为：基于经纬度计算大圆距离并结合预估行程耗时阈值判定跨度过大，这是一处有公式、有技术含量的实现。</p>
+
+<p class="body">同一张地点表还支撑行程地点的模糊搜索与下拉选择、探索式招募揭晓后的目的地展示、行程合理性检查三项功能。</p>
+
+<p class="body">论文中可专门讨论一处取舍：为何不接入地图 API 核算路网距离——引入外部服务会削弱系统的自包含性与实验可复现性，且本科场景下直线距离结合时长阈值已足够。</p>
+
+<p class="callout-warn">&nbsp;&nbsp;执行纪律提示：经纬度不得臆造。按公开资料填写大致数值即可，不必精确到分，但景点必须真实存在且位置不能离谱。毕设注意事项明确要求系统内容真实、论文截图内容与系统相关，评审者随手核对一个景点的坐标是否落在该省境内即可发现异常。</p>
+
+<h2 id="section-5-2">（二）种子数据</h2>
+
+<p class="body">初始数据规模为：管理员 1 名、普通用户 15 至 20 名、招募 15 至 20 条（普通与探索式混合）、成团行程 3 至 5 个。</p>
+
+<p class="body">各项状态必须覆盖齐全，包括招募的草稿、待审核、招募中、待成团、已成团、已结束、已流团、已取消七态，行程的未开始、共建中、已确认锁定、进行中、已结束五态，以及候补队列、进行中与已截止的投票、待认领与已认领的准备清单。若状态覆盖不全，答辩时想演示候补递补却找不到一条候补数据，演示链会断。</p>
+
+<p class="body">论文截图必须使用这些真实种子数据，不得临时手敲假数据。</p>
+
+<h2 id="section-5-3">（三）敏感词过滤</h2>
+
+<p class="body">范围覆盖 AI 生成文案、招募标题与描述、成员档案昵称等用户输入字段。方案为自建词库加匹配拦截，不引入第三方库，保持零外部依赖。这一项是毕设注意事项中建议写进论文作为亮点的内容。</p>
+
+<h1 id="section-6">六、阶段里程碑</h1>
+
+<h2 id="section-6-1">（一）时间锚点</h2>
+
+<p class="body">任务书的进度安排为六节点且不得改动：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>时间</th><th>事项</th><th>状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2026 年 11 月 20 日前</td><td>完成毕业论文（设计）选题</td><td>即将到达</td></tr>
+    <tr><td>2026 年 12 月 5 日前</td><td>完成任务书</td><td>已于 11 月 18 日定稿</td></tr>
+    <tr><td>2026 年 12 月 20 日前</td><td>完成开题报告</td><td>待撰写，二栏与四栏可直接搬任务书</td></tr>
+    <tr><td>2027 年 3 月 5 日前</td><td>完成中期检查</td><td>目标为全部功能完成</td></tr>
+    <tr><td>2027 年 4 月 30 日前</td><td>完成学术不端行为检测</td><td>论文需 4 月 20 日前成稿</td></tr>
+    <tr><td>2027 年 5 月 15 日前</td><td>完成答辩及成绩录入</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<h2 id="section-6-2">（二）工作量与排期可行性</h2>
+
+<p class="body">按每周 8 至 15 小时投入计算，扣除论文写作后的编码净容量约为 130 至 260 小时（详见附录二）。全量功能估算需 200 至 230 小时，若要求在 2027 年 3 月 5 日前完成，所需周投入为 13 至 15 小时，<strong>处于用户预算区间的上沿</strong>；预算下沿（每周 8 小时，累计 121 小时）不足以支撑该排法。</p>
+
+<h2 id="section-6-3">（三）止损点</h2>
+
+<p class="body">设 2027 年 1 月 15 日为止损判定日。按每周 15 小时计算，至该日累计投入约 122 小时，而核心链路（招募发布、报名审批、名额并发控制、行程共建、版本回滚、编辑锁、探索式揭晓）估算需约 130 小时，占全量工作量的六成。</p>
+
+<p class="callout-warn">&nbsp;&nbsp;止损判定规则：若该日核心链路未跑通，立即降级为「核心链路完整加其余模块简化实现」，同步缩减论文章节承诺，不硬撑。理由是剩余七周按每周 15 小时计仅约 105 小时，已不足以补齐全量功能，硬撑的结果是全线七成、答辩无深点可讲。</p>
+
+<h2 id="section-6-4">（四）论文与开发的并行安排</h2>
+
+<p class="body">任务书与开题报告的内容是既有决策的自然延伸。开题报告的选题背景与意义栏直接复制任务书的第一栏，参考文献栏复制第五栏，工作目标及内容栏由任务书第二、三栏扩写，因此开题报告的实际工作量在 2 天以内可完成，压力不大。</p>
+
+<p class="body">论文章节与开发阶段的对应关系为：深档三块对应技术实现章节的主体内容，可承载机制设计说明、状态转移表、时序图与实验数据；中档对应功能设计章节；浅档在论文中仅需一句话交代。论文的推进节奏为随开发同步积累素材，3 月之后集中成文，4 月 20 日前定稿送检。</p>
+
+<h1 id="section-7">七、交付物</h1>
+
+<p class="body">任务书对交付的要求为六项，逐项对应如下：</p>
+
+<table class="data">
+  <thead>
+    <tr><th>交付物</th><th>落实方式</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>可运行的软件系统</td><td>后端 jar 包与前端 dist 产物，附一键启动脚本</td></tr>
+    <tr><td>源代码</td><td>Git 管理，提交前执行密钥扫描</td></tr>
+    <tr><td>数据库脚本</td><td>建表 SQL（17 张核心表）与种子数据 SQL（地点表加业务数据）</td></tr>
+    <tr><td>必要的配置与数据说明</td><td>《配置说明》文档，写明 AI 密钥、SMTP 授权码、MySQL 账号的配置方式，均以环境变量占位</td></tr>
+    <tr><td>测试记录</td><td>五类：并发名额不超卖、编辑锁冲突与超时释放、投票统计规则、AI 建议未确认不生效、后台统计口径</td></tr>
+    <tr><td>毕业论文</td><td>4 月 20 日成稿，4 月 30 日送检，5 月 15 日答辩</td></tr>
+  </tbody>
+</table>
+
+<p class="body">答辩演示形态为本地双机演示加录屏兜底：现场以本机运行后端与前端进行真机演示，同时准备一段三分钟录屏以应对现场意外。</p>
+
+<p class="body">演示数据包与一键启动脚本需在 4 月 15 日前固化，否则 4 月 30 日查重周将被论文占满，无暇修复缺陷。</p>
+
+<h1 id="section-8">八、风险与预案</h1>
+
+<h2 id="section-8-1">（一）主要风险</h2>
+
+<p class="body">按可能性与影响的组合排序，八项风险及其应对如下。</p>
+
+<p class="body"><strong>风险一，工时不足（最高优先级）。</strong>全量功能需 13 至 15 小时每周的投入，处于预算区间上沿；而 2026 年 12 月至 2027 年 3 月期间还叠加秋招面试与可能的实习占用。触发信号为 2027 年 1 月 15 日核心链路未跑通。应对为立即降级并同步缩减论文章节承诺。</p>
+
+<p class="body"><strong>风险二，开题报告与开发抢时间。</strong>12 月 20 日前需提交开题报告。实际压力不大，因为二栏与四栏可直接从任务书搬运，仅需扩写。应对为 12 月 5 日前用两天完成，不重新构思。</p>
+
+<p class="body"><strong>风险三，地点数据录入工时被低估。</strong>400 条以上记录按每条 3 至 5 分钟计算，需 20 至 34 小时。触发信号为 11 月 30 日前未录够 100 条。应对为优先录入有代表性的一线景点，其余分批补充，先支撑行程编排功能可用。</p>
+
+<p class="body"><strong>风险四，DeepSeek 密钥或 SMTP 授权码未就位、额度耗尽。</strong>应对为 AI 调用失败降级路径已设计（文案手填、标签手选），且核心流程不依赖 AI。需在 11 月内务必申请到位。</p>
+
+<p class="body"><strong>风险五，密钥入库。</strong>毕设源码需提交存档。应对为交付前执行一次覆盖 API 密钥前缀、密码字段、授权码字样的全仓扫描。</p>
+
+<p class="body"><strong>风险六，中期检查交付要求未知。</strong>任务书未写明交付形态，学校可能要求提交可运行系统。本计划已按全部功能完成的严标准排期，可满足最严要求；仍需向导师确认一次以消除不确定性。</p>
+
+<p class="body"><strong>风险七，并发场景难以现场演示。</strong>应对为提前编写压测脚本与断言输出，并将结果放入录屏。</p>
+
+<p class="body"><strong>风险八，论文与代码脱节。</strong>若深档三块未按期完成，技术章节将无内容支撑。应对为深档优先级为 M2 名额控制与 M5/M6 版本锁，M1 揭晓次之。</p>
+
+<h2 id="section-8-2">（二）下一步行动</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>序号</th><th>动作</th><th>产出</th><th>责任</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>向导师确认中期检查的交付要求</td><td>一句话确认结果</td><td>本人</td></tr>
+    <tr><td>2</td><td>申请 DeepSeek API 密钥与个人邮箱 SMTP 授权码</td><td>两项凭据到手</td><td>本人</td></tr>
+    <tr><td>3</td><td>搭建工程骨架：后端 Spring Boot 3 加 MyBatis-Plus 3.5.5 以上，前端 Vue 3 加 Vite</td><td>空壳项目可启动</td><td>本人</td></tr>
+    <tr><td>4</td><td>配置 D 盘环境：Maven 本地仓库与 npm 缓存</td><td>settings.xml 与 .npmrc</td><td>协助完成</td></tr>
+    <tr><td>5</td><td>设计 17 张核心表的 ER 图，含实体、属性与关系三要素</td><td>ER 图与建表 SQL</td><td>协助完成</td></tr>
+    <tr><td>6</td><td>开始地点表录入，先做 50 条样例验证字段设计</td><td>地点表样例数据</td><td>本人</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-9">附录一、17 张核心表清单</h1>
+
+<p class="body">任务书要点文档列定的核心表为：用户、招募、标签、报名申请、成员、候补队列、行程、行程天、地点、行程版本、编辑锁、投票、准备清单、通知、AI 建议、操作日志、履约记录。</p>
+
+<p class="body">其中行程天与地点构成当前态可编辑表，行程版本为只追加的快照表，编辑锁承载锁键、持有者、持有时间与过期时间，这三组是实现深档模块的关键表结构。</p>
+
+<h1 id="section-10">附录二、工时与容量计算口径</h1>
+
+<p class="body">计算以 2026 年 11 月 19 日为起算日，一周按 7 天计。</p>
+
+<table class="data">
+  <thead>
+    <tr><th>里程碑</th><th>日期</th><th>天数</th><th>周数</th><th>累计编码容量（8 至 15 小时每周）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>中期检查</td><td>2027-03-05</td><td>106</td><td>15.1</td><td>121 至 227 小时</td></tr>
+    <tr><td>论文成稿</td><td>2027-04-20</td><td>152</td><td>21.7</td><td>174 至 326 小时</td></tr>
+    <tr><td>答辩</td><td>2027-05-15</td><td>167</td><td>23.9</td><td>191 至 358 小时</td></tr>
+  </tbody>
+</table>
+
+<p class="body">扣除论文写作约 50 至 70 小时并计入协调与返工损耗后，编码净容量实用取值为 130 至 260 小时。全量功能估算 200 至 230 小时，所需周投入 13 至 15 小时，位于预算区间上沿。</p>
+
+<p class="body">止损点推导：核心链路估算约 130 小时，占总量六成；2027 年 1 月 15 日距起算 8.1 周，按每周 15 小时累计约 122 小时，故以该日作为判定日。</p>
+
+<p class="source-note">本文档依据《毕业设计（论文）任务书》草稿、课题要点文档及 11 轮需求确认过程整理，数值均可复算；结论如有变更，以增量版本追加，不覆盖既有结论。</p>
+
+</section>
+
+</body>
+</html>
