@@ -1,9 +1,9 @@
 # ARCHITECTURE.md — 架构与目录地图
 
-> 最后更新时间：2026-12-03 17:00 (GMT+8)
-> 对应 commit（HEAD）：`1218fd897b423aafaa5844a15221be9893519002`
+> 最后更新时间：2026-12-03 17:16 (GMT+8)
+> 对应 commit（HEAD）：`b953caab9cc2327d52583816b3408ce52f1c1c27`
 > 当前分支：`main`
-> ⚠️ 工作区有大量未提交变更（P3 模块），详见 `HANDOFF.md` §3。
+> ✅ 代码已提交（P3 见 commit `6345e02`），本地领先远程 2 commit 待 push，详见 `HANDOFF.md` §3。
 
 ---
 

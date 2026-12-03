@@ -1,9 +1,9 @@
 # HANDOFF.md — 项目交接总览
 
-> 最后更新时间：2026-12-03 17:00 (GMT+8)
-> 对应 commit（HEAD）：`1218fd897b423aafaa5844a15221be9893519002`
+> 最后更新时间：2026-12-03 17:16 (GMT+8)
+> 对应 commit（HEAD）：`b953caab9cc2327d52583816b3408ce52f1c1c27`
 > 当前分支：`main`
-> ⚠️ **工作区状态：存在大量未提交变更**（P3 行程共建整个模块未 commit，见 §3）
+> ✅ 代码已提交；本地领先远程 `origin/main` 2 个 commit，**待 push**（沙箱无凭据，需负责人本地执行，见 §3）
 
 ---
 
@@ -35,16 +35,21 @@
 - ✅ P3 行程共建四大机制（共建 CRUD / 版本快照 / 编辑锁 / 投票 + 回滚）已完成（**后端全量，前端仅 `TripEdit.vue` 最小增强**）；
 - ⚠️ 未上线、未部署（未发现部署配置，见 `ENV_AND_RUN.md`）。
 
-## 3. 分支 / commit / 未提交变更
+## 3. 分支 / commit / 提交与推送状态
 
 - 分支：`main`；
-- HEAD：`1218fd897b423aafaa5844a15221be9893519002`（作者 xrt-hh，2026-12-02 21:40:41 +0800，提交说明「初始提交」）；
-- **git 历史只有这 1 个 commit**；
-- 工作区未提交变更（✅ 依据：`git status --short`）：
-  - 已修改 5 个：`TravelApplication.java`（加 `@EnableScheduling`）、`ApplicationServiceImpl.java`、`web/package.json`（加 `vuedraggable`）、`web/package-lock.json`、`web/src/router/index.js`、`代码开发计划.md`；
-  - 未跟踪约 60 个：**P3 行程共建整个模块**——`Trip/TripDay/TripItem/TripVersion/EditLock/Vote/VoteOption/VoteBallot/RollbackRequest` 的实体/Mapper/Service/Controller/定时任务，`TripController/TripVersionController/EditLockController/RollbackController/VoteController`，测试 `TripTest/TripVersionTest/EditLockTest/RollbackTest/VoteTest`，前端 `web/src/api/trip.js`、`web/src/views/TripEdit.vue`。
+- git 历史共 **3 个 commit**（✅ 依据：`git log`）：
 
-⚠️ **重要**：`1218fd8` 这个 commit 里**不包含** P3 模块。若新模型基于该 commit 切新分支，会丢失全部 P3 工作。接手后第一步应先让负责人决定是否 commit 当前工作区（见 `TASKS.md` P0-1）。
+| hash（短） | 提交说明 |
+|---|---|
+| `b953caa` | docs: 新增项目交接文档包 docs/handoff |
+| `6345e02` | feat: P3 行程共建四大机制（版本快照/编辑锁/投票/回滚） |
+| `1218fd8` | 初始提交（不含 P3 模块） |
+
+- **P3 模块与交接文档已全部提交**：`6345e02` 含 P3 全部代码（实体/Mapper/Service/Controller/定时任务）+ 测试 + 前端 `TripEdit.vue`；`b953caa` 含 9 份交接文档。
+- ⚠️ **推送状态**：本地领先远程 `origin/main` **2 个 commit，尚未 push**（沙箱环境无 GitHub 凭据，`git push` 报 `could not read Username`，需负责人本地执行 `git push origin main`）。
+
+⚠️ **重要**：`1218fd8`（初始提交）**不含** P3 模块，P3 在 `6345e02`。若切分支，务必从最新 `b953caa` 切，勿基于 `1218fd8`。
 
 ## 4. 已实现功能（✅ 依据：控制器路由 + 测试文件 + 会话记录）
 
@@ -76,7 +81,7 @@
 - ⚠️ 中文路径限制：`mvn spring-boot:run` 在 `D:\WorkBuddy\旅行毕设` 下报 `ClassNotFoundException`，须用 `mvn package && java -jar`（✅ 依据：`README.md`）。
 - 🔶 集成测试直接连开发库（无独立测试库、无 testcontainers），跑 `mvn test` 会写 `travel_bishe` 库（依据：测试类用 `@SpringBootTest` + JdbcTemplate 写入/清理）。
 
-## 7. 最近 5 个重要变更（🔶 依据：`代码开发计划.md` §十一 执行记录 + 会话记录；git 仅 1 次 commit 无法还原）
+## 7. 最近 5 个重要变更（依据：`代码开发计划.md` §十一 执行记录 + 会话记录；第 1~3 项已由 commit `6345e02` 固化，第 4~5 项因初始 commit 粒度粗无法用 git 还原）
 
 1. **P3 模块 D：回滚 + 投票裁决**（2026-12-03）—— 回滚申请/批准执行/驳回 + 投票发起/一人一票/票数脱敏/相对多数结算/平票裁决/发起人 confirm 写入行程；
 2. **P3 模块 B + C：版本快照/历史/diff + 双键编辑锁**（2026-12-02）—— 版本只追加不删、字段级 diff、编辑锁 day+时段双键 + TTL 心跳；
@@ -84,11 +89,11 @@
 4. **P2 报名审批 + 名额并发控制** —— 修复 RR 隔离级别快照读导致超卖，改用 `SELECT ... FOR UPDATE` 当前读；
 5. **T5.1 + T5.2 管理员审核 + T1.12「我发布的」** —— 管理员登录/审核/驳回 + 团主查看本人全部状态招募。
 
-> 注：以上全部发生在未提交工作区，git log 无法追溯，故属「根据代码与会话记录推断」。
+> 注：第 1~3 项（P3）已固化为 commit `6345e02`；第 4~5 项（P2/T5）早于 P3，因初始提交 `1218fd8` 粒度粗，仍属「根据代码与会话记录推断」。
 
 ## 8. 下一步最优先任务（P0 / P1 / P2）
 
-- **P0-1**：提交当前 P3 未提交工作（建立干净基线）—— 由负责人执行或授权；
+- **P0-1**：✅ 已完成——P3 已提交（`6345e02`）+ 交接文档（`b953caa`）；**仅剩 push 需负责人本地执行**（`git push origin main`）；
 - **P0-2**：T3.12 / T3.13 前端版本历史页 + 回滚 / 投票 UI（补全模块 B/C/D 前端，才能端到端演示深档机制）；
 - **P1-1**：T4.3 通知系统（站内通知，作为递补的前置）；
 - **P1-2**：T2.5 递补超时顺延 / T2.6 空缺占位；
@@ -119,8 +124,8 @@ cd server && mvn test
 
 ## 10. 三类信息清单（速览）
 
-**✅ 已验证事实**：技术栈与版本（`pom.xml` / `web/package.json`）、目录结构、24 张表清单（`数据库设计/schema.sql`）、全部控制器路由（源码 grep）、鉴权拦截规则（`WebMvcConfig` / `JwtInterceptor`）、统一响应体与错误码（`Result` / `ResultCode` / `GlobalExceptionHandler`）、git 分支/commit/未提交状态、后端编译通过、前端构建通过。
+**✅ 已验证事实**：技术栈与版本（`pom.xml` / `web/package.json`）、目录结构、24 张表清单（`数据库设计/schema.sql`）、全部控制器路由（源码 grep）、鉴权拦截规则（`WebMvcConfig` / `JwtInterceptor`）、统一响应体与错误码（`Result` / `ResultCode` / `GlobalExceptionHandler`）、git 3 次 commit 与「领先远程 2 commit 待 push」状态、后端编译通过、前端构建通过。
 
 **🔶 合理推断**：探索式招募当前库演示数据状态、部分状态机流转细节（依据代码实现与会话记录，未经本次重跑）。
 
-**⚠️ 需人工确认**：`application-local.yml` 的真实密钥 / 连接串（**未读取**）、集成测试是否会污染现有演示数据（需负责人评估）、P3 未提交工作由谁 commit、AI / SMTP / 微信等第三方 key 是否已配置、集成测试「123 用例全绿」为上次会话结果（本次未重跑）。
+**⚠️ 需人工确认**：`application-local.yml` 的真实密钥 / 连接串（**未读取**）、集成测试是否会污染现有演示数据（需负责人评估）、**本地 2 个 commit 待 push（需负责人本地 `git push origin main`）**、AI / SMTP / 微信等第三方 key 是否已配置、集成测试「123 用例全绿」为上次会话结果（本次未重跑）。
