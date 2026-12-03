@@ -129,6 +129,12 @@ public class ApplicationServiceImpl implements ApplicationService {
         if (formalCount < locked.getQuota()) {
             insertMember(app.getRecruitId(), app.getUserId(), "member");
             app.setStatus("approved");
+            // 名额满：recruiting → waiting（待成团）。由 TripFormedTask 定时任务在
+            // 招募截止时间到后转 formed 并生成行程，避免满员瞬间即成团。
+            if (formalCount + 1 >= locked.getQuota() && "recruiting".equals(locked.getStatus())) {
+                locked.setStatus("waiting");
+                recruitMapper.updateById(locked);
+            }
         } else {
             insertMember(app.getRecruitId(), app.getUserId(), "backup");
             insertWaitlist(app.getRecruitId(), app.getUserId(), applicationId);

@@ -45,6 +45,12 @@ const routes = [
     name: 'my-applications',
     component: () => import('../views/MyApplications.vue'),
     meta: { requiresAuth: true }
+  },
+  {
+    path: '/trips/:tripId',
+    name: 'trip-edit',
+    component: () => import('../views/TripEdit.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 
